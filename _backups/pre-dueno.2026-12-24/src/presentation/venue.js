@@ -1,0 +1,140 @@
+// El local: dibujo del mundo y uso del ratón sobre él. Aquí no hay reglas del negocio.
+//   s.tool = lo que se tiene en la mano: { kind: 'place', def, rot } | { kind: 'move', id, def, rot } | { kind: 'zone', id }
+(function () {
+  'use strict';
+  const TF = gdjs.TF, t = TF.t, C = TF.theme, V = TF.view, K = TF.camera;
+  const ZONES = ['108;151;207', '232;163;61', '111;182;95', '224;112;90', '138;111;160', '249;213;110'];
+  const art = (o, defs) => o.def + (o.rot && defs[o.def].rotates ? '.side' : '');
+
+  Object.assign(TF.venue, {
+    // Límites de la cámara: el local y todo lo que se puede comprar.
+    bounds(ctx) {
+      const app = ctx.rt.app, areas = ctx.rt.content.areas || {};
+      const all = app.query('World.Rects').concat(app.isActive('Expansion') ? Object.keys(areas).map((id) => areas[id].rect) : []);
+      return [Math.min(...all.map((r) => r[0])), Math.min(...all.map((r) => r[1])), Math.max(...all.map((r) => r[0] + r[2])), Math.max(...all.map((r) => r[1] + r[3]))];
+    },
+
+    draw(ctx) {
+      const { ui, s, rt } = ctx, app = rt.app, cam = s.cam, z = cam.zoom, CELL = K.cell(cam), v = K.view(ui), defs = rt.content.placeables;
+      const at = (x, y) => K.toScreen(cam, ui, x, y);
+      const tile = (key, asset, x, y, opts) => {
+        const [px, py] = at(x, y);
+        if (px > v.x + v.w || py > v.y + v.h || px + CELL < v.x || py + CELL < v.y) return;
+        ui.sprite(key, asset, px, py, Object.assign({ scale: z }, opts));
+      };
+      const floor = ([rx, ry, w, h], opts) => {
+        for (let y = ry; y < ry + h; y++) for (let x = rx; x < rx + w; x++) tile('f' + x + ',' + y, (x + y) % 2 ? 'tile.floor_b' : 'tile.floor_a', x, y, opts);
+      };
+      ui.box(v.x, v.y, v.w, v.h, '36;44;48');
+      const rects = app.query('World.Rects'), door = app.query('World.Door');
+      rects.forEach((r) => floor(r));
+      rects.forEach(([rx, ry, w]) => { for (let x = rx; x < rx + w; x++) if (!app.query('World.Inside', [x, ry - 1])) tile('w' + x + ',' + ry, 'tile.wall', x, ry - 1); });
+      tile('door', 'tile.door', door[0], door[1]);
+      if (s.tab === 'local' && app.isActive('Expansion')) {
+        app.query('Expansion.ForSale').forEach((id) => {
+          const def = rt.content.areas[id], [px, py] = at(def.rect[0], def.rect[1]);
+          floor(def.rect, { opacity: 80 });
+          ui.text(t(id) + '\n' + t('ui.for_sale', { n: def.price }), px, py + (def.rect[3] * CELL) / 2 - 16, { size: 16, width: def.rect[2] * CELL, align: 'center', color: C.accent });
+        });
+      }
+
+      const things = [], held = s.tool && s.tool.kind === 'move' ? s.tool.id : 0;
+      const jobs = {};
+      if (app.isActive('Employees')) app.query('Employees.List').forEach((e) => { jobs[e.id] = e.job; });
+      app.query('Building.Objects').forEach((o) => {
+        const h = defs[o.def].size[o.rot ? 0 : 1], [px, py] = at(o.x, o.y);
+        things.push({ y: o.y + h - 0.1, draw: () => ui.sprite('o' + o.id, art(o, defs), px, py, { scale: z, color: s.selected === o.id ? '255;210;120' : undefined, opacity: held === o.id ? 90 : 255 }) });
+      });
+      app.query('Agents.List').forEach((a) => {
+        const [px, py] = at(a.x, a.y - 0.25), carry = jobs[a.id] && jobs[a.id].carry;
+        things.push({
+          y: a.y + 1,
+          draw() {
+            ui.sprite('a' + a.id, a.look + (a.path.length ? '.walk' : '.idle'), px, py, { scale: z, flip: a.flip });
+            if (carry) ui.sprite('c' + a.id, carry, px + CELL / 4, py - CELL * 0.35, { scale: z });
+          },
+        });
+      });
+      things.sort((a, b) => a.y - b.y).forEach((o) => o.draw());
+
+      if (app.isActive('Cleaning')) app.query('Cleaning.Dirty').forEach((d) => tile('d' + d.x + ',' + d.y, 'icon.dirt', d.x + 0.25, d.y + 0.2));
+      if (app.isActive('Suppliers')) {
+        const boxes = app.query('Suppliers.Boxes').filter((b) => !b.left && !b.carried);
+        boxes.slice(0, 3).forEach((b, i) => tile('box' + b.id, 'icon.box', door[0] + 0.25, door[1] + 0.3 - i * 0.3));
+      }
+      app.query('Production.Jobs').forEach((j) => {
+        const o = app.query('Building.Get', j.station);
+        if (!o) return;
+        const [px, py] = at(o.x, o.y);
+        if (j.left > 0) ui.bar(px + 2 * z, py - 6 * z, CELL - 4 * z, 5 * z, 1 - j.left / j.total, C.accent);
+        else ui.sprite('done' + j.ref, j.recipe, px + 8 * z, py - 14 * z, { scale: z });
+      });
+      app.query('Customers.List').forEach((c) => {
+        if (c.status !== 'waiting' && c.status !== 'consuming') return;
+        const a = app.query('Agents.Get', c.id), [ax, ay] = at(a.x, a.y), x = ax + CELL / 2 - 10 * z, y = ay - 31 * z;
+        ui.box(x, y, 20 * z, 23 * z, C.text);
+        ui.sprite('b' + c.id, c.recipe, x + 2 * z, y + z, { scale: z, opacity: c.status === 'consuming' ? 130 : 255 });
+        if (c.status === 'waiting') ui.bar(x + 1.5 * z, y + 18 * z, 17 * z, 4 * z, c.left / c.total, c.left / c.total < 0.35 ? C.bad : C.good);
+      });
+      if (s.tab === 'staff' && app.isActive('Employees')) {
+        app.query('Employees.List').forEach((e, i) => {
+          const a = app.query('Agents.Get', e.id), [px, py] = at(a.x, a.y);
+          ui.box(px + CELL / 2 - 6, py + CELL - 4, 12, 12, TF.venue.zoneColor(i));
+          if (e.zone) { const [zx, zy] = at(e.zone[0], e.zone[1]); ui.box(zx, zy, e.zone[2] * CELL, e.zone[3] * CELL, TF.venue.zoneColor(i), s.tool && s.tool.id === e.id ? 40 : 70); }
+        });
+      }
+    },
+    zoneColor: (i) => ZONES[i % ZONES.length],
+
+    // inView: el ratón está sobre el local y no sobre un panel.
+    input(ctx, inView) {
+      const { ui, s, rt } = ctx, app = rt.app, CELL = K.cell(s.cam), tool = s.tool, press = s.press;
+      const cell = K.toCell(s.cam, ui, ui.mouseX, ui.mouseY).map(Math.floor), [x, y] = cell;
+      const click = ui.clicked && press && !press.right && (!press.moved || (tool && tool.kind !== 'place'));
+      if (ui.rightReleased && press && press.right && !press.moved) { s.tool = null; s.selected = 0; }
+      if (!ui.down && !ui.right) s.press = null;
+      if (ui.enabled && tool && ui.key(82)) tool.rot = tool.rot ? 0 : 1; // R
+      if (!ui.enabled || !inView) return;
+
+      if (tool && tool.kind === 'zone') {
+        const from = press && !press.right ? K.toCell(s.cam, ui, press.x, press.y).map(Math.floor) : cell;
+        const zone = [Math.min(from[0], x), Math.min(from[1], y), Math.abs(from[0] - x) + 1, Math.abs(from[1] - y) + 1];
+        const [px, py] = K.toScreen(s.cam, ui, zone[0], zone[1]);
+        ui.box(px, py, zone[2] * CELL, zone[3] * CELL, C.accent, 110);
+        if (click) { V.act(ctx, 'Employees.SetZone', { id: tool.id, zone: press.moved ? zone : null }); s.tool = null; }
+        return;
+      }
+      if (tool) {
+        let free = true;
+        app.query('Building.Footprint', { def: tool.def, x, y, rot: tool.rot }).forEach(([cx, cy]) => {
+          const who = app.query('World.At', [cx, cy]), ok = app.query('World.Inside', [cx, cy]) && (!who || who === tool.id), [px, py] = K.toScreen(s.cam, ui, cx, cy);
+          free = free && ok;
+          ui.box(px, py, CELL, CELL, ok ? C.good : C.bad, 120);
+        });
+        const [px, py] = K.toScreen(s.cam, ui, x, y);
+        ui.sprite('ghost', art(tool, rt.content.placeables), px, py, { scale: s.cam.zoom, opacity: free ? 200 : 110 });
+        if (tool.kind === 'move') { if (click && V.act(ctx, 'Building.Move', { id: tool.id, x, y, rot: tool.rot }).ok) s.tool = null; return; }
+        // Mantener pulsado y arrastrar coloca varias piezas seguidas.
+        if (!ui.down || !press || press.right) { tool.last = ''; return; }
+        if (tool.last === cell.join()) return;
+        const first = !tool.last;
+        tool.last = cell.join();
+        if (first || free) V.act(ctx, 'Building.Place', { def: tool.def, x, y, rot: tool.rot });
+        return;
+      }
+      if (!click) return;
+      if (s.tab === 'build' && !app.query('Building.Locked')) { s.selected = app.query('World.At', cell); return; }
+      const door = app.query('World.Door');
+      if (app.isActive('Suppliers') && x === door[0] && y === door[1]) { TF.venue.storeBoxes(ctx); return; }
+      if (app.isActive('Cleaning') && app.query('Cleaning.IsDirty', cell)) { V.act(ctx, 'Cleaning.Clean', { x, y }); return; }
+      // Pulsar a un cliente hace el siguiente paso de su pedido.
+      const c = app.query('Customers.List').find((q) => q.order && q.seat && q.seat.x === x && q.seat.y === y);
+      const order = c && app.query('Orders.Get', c.order);
+      if (order) V.nextStep(ctx, order);
+    },
+    storeBoxes(ctx) {
+      const app = ctx.rt.app;
+      app.query('Suppliers.Boxes').filter((b) => !b.left && !b.carried).every((b) => V.act(ctx, 'Suppliers.Store', { id: b.id }).ok);
+    },
+  });
+})();

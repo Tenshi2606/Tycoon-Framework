@@ -1,0 +1,16 @@
+{
+  "vfx": {
+    "vfx.coins": { "sprite": "fx.coin", "count": 5, "life": [0.5, 0.9], "speed": [50, 90], "angle": [240, 300], "gravity": { "y": 180 }, "spread": 0.2, "text": "fx.paid", "textColor": "249;213;110" },
+    "vfx.hearts": { "sprite": "fx.heart", "count": 3, "life": [0.7, 1.1], "speed": [15, 30], "angle": [250, 290], "spread": 0.3 },
+    "vfx.angry": { "sprite": "fx.anger", "count": 2, "life": [0.7, 1], "speed": [12, 24], "angle": [250, 290], "spread": 0.25 },
+    "vfx.dust": { "sprite": "fx.smoke", "count": 8, "life": [0.3, 0.6], "speed": [15, 45], "angle": [180, 360], "spread": 0.4, "scale": [1, 2], "opacity": [170, 0], "color": "200;170;140" },
+    "vfx.thud": { "shake": 4 },
+    "vfx.ready": { "sprite": "fx.star", "count": 5, "life": [0.3, 0.6], "speed": [30, 60], "angle": [0, 360] },
+    "vfx.sparkle": { "sprite": "fx.star", "count": 6, "life": [0.4, 0.8], "speed": [10, 30], "angle": [200, 340], "spread": 0.4, "color": "190;230;255" },
+    "vfx.skill": { "sprite": "fx.star", "count": 10, "life": [0.5, 1], "speed": [30, 70], "angle": [200, 340], "text": "fx.skill", "textColor": "111;182;95" },
+    "vfx.celebrate": { "flash": { "color": "249;213;110", "opacity": 90, "seconds": 0.6 } },
+    "vfx.rain": { "sprite": "fx.drop", "rate": 420, "scale": [1.5, 1.5], "life": [0.4, 0.7], "speed": [330, 380], "angle": [98, 102], "opacity": [190, 120] },
+    "vfx.storm": { "sprite": "fx.drop", "rate": 600, "scale": [1.5, 1.5], "life": [0.3, 0.6], "speed": [430, 500], "angle": [108, 114], "opacity": [210, 130], "every": 7, "flash": { "color": "230;235;255", "opacity": 130, "seconds": 0.35 }, "shake": 3 },
+    "vfx.snow": { "sprite": "fx.flake", "rate": 90, "life": [2, 4], "speed": [22, 45], "angle": [70, 120], "opacity": [230, 60] }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "upgrades": {
+    "upgrade.advertising": { "price": 100, "max": 5, "growth": 1.6, "effects": { "customers.rate": 0.15 } },
+    "upgrade.comfort": { "price": 90, "max": 4, "growth": 1.5, "effects": { "customers.patience": 0.1, "ambience": 1 } },
+    "upgrade.tools": { "price": 120, "max": 4, "growth": 1.6, "effects": { "production.speed": 0.15 } },
+    "upgrade.storeroom": { "price": 80, "max": 5, "growth": 1.4, "effects": { "inventory.capacity": 20 } },
+    "upgrade.contracts": { "price": 150, "max": 3, "growth": 1.8, "effects": { "suppliers.discount": 0.1, "suppliers.speed": 0.25 }, "level": 2 },
+    "upgrade.training": { "price": 140, "max": 4, "growth": 1.6, "effects": { "employees.speed": 0.1 }, "research": "research.management" },
+    "upgrade.staff_room": { "price": 200, "max": 5, "growth": 1.5, "effects": { "employees.slots": 1 }, "level": 2 },
+    "upgrade.fame": { "price": 400, "max": 3, "growth": 2, "effects": { "sales.price": 0.05, "customers.rate": 0.05 }, "level": 4 }
+  }
+}

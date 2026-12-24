@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Accepted (decisión técnica delegada por el usuario en la Fase 3; revisable) |
+| Estado | Deprecated: sustituido por [ADR-0016](ADR-0016-modulos-en-archivos-javascript.md) para el código nuevo |
 | Fecha | 2026-12-11 |
 | Sustituye a / Sustituido por | Cierra D-02. Concreta la unidad física que [ADR-0003](ADR-0003-modulo-como-extension.md) dejaba abierta |
 | Validación requerida | Primera ejecución de `TF_Demo` en el editor ([guía § 2](../08-guias/uso-del-framework.md#2-cómo-probar-la-demo)); coste por llamada con POC-01 E8 cuando se ejecute |

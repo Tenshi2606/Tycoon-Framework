@@ -1,0 +1,7 @@
+{
+  "game.cash": { "resource": "assets/sounds/cash.wav", "volume": 60 },
+  "game.order": { "resource": "assets/sounds/order.wav", "volume": 60 },
+  "game.ready": { "resource": "assets/sounds/ready.wav", "volume": 60 },
+  "game.build": { "resource": "assets/sounds/build.wav", "volume": 60 },
+  "game.day_end": { "resource": "assets/sounds/day_end.wav", "volume": 80 }
+}

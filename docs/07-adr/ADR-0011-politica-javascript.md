@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Proposed |
+| Estado | Deprecated: sustituido por [ADR-0016](ADR-0016-modulos-en-archivos-javascript.md) para el código nuevo |
 | Fecha | 2026-12-11 |
 | Validación requerida | Revisión del usuario |
 

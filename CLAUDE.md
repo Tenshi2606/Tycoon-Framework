@@ -8,16 +8,18 @@ Framework reutilizable para juegos Tycoon/gestión **2D top-down, pixel art, en 
 
 ## Estado actual
 
-- **Fase 3 (construcción) en curso.** Etapa A (fundación) implementada en `Tycoon Framework.json`: extensión `TF_Core` v0.1.0 (arranque, registro, dependencias, estados, configuración, diagnóstico), módulos de ejemplo `TF_ExampleCounter` y `TF_ExampleReporter`, eventos externos `TF_Wiring`, variable global `TF_Profile` y escena inicial `TF_Demo`. **Generado y validado de forma estática; pendiente de su primera ejecución en el editor** ([guía de uso § 2](docs/08-guias/uso-del-framework.md#2-cómo-probar-la-demo)). Siguiente: Clock y Flow (Etapa B). Roadmap: [docs/06-proceso/roadmap.md](docs/06-proceso/roadmap.md).
-- El usuario delegó en la Fase 3 las decisiones técnicas internas y reversibles (incluidas D-02 y D-04: ADR-0013, ADR-0014). Las decisiones importantes se documentan en un ADR con estado **Accepted**.
-- Proyecto GDevelop: `Tycoon Framework.json`, 5.6.289, un solo archivo, dentro de OneDrive, sin Git (el usuario pidió no usar Git ni mover el proyecto por ahora). **Copia de seguridad antes de cada cambio importante** en `_backups/`. POC-01 tiene diseño y guía, sin ejecutar.
+- **v0.4.0 en JavaScript:** core, 29 módulos (gestión del local, personal, dueño opcional, creación del negocio, clima, sucesos, investigación, préstamos, encargos y más), efectos visuales con datos, intro, menú con tres partidas, opciones, dos idiomas, guardado y Bar Simulator jugable. Probado con pruebas automáticas y exportado y jugado en el navegador con GDevelop 5.7.290. Falta la vista previa desde el editor y la exportación de escritorio. Siguiente: [roadmap](docs/06-proceso/roadmap.md).
+- El usuario delegó las decisiones técnicas internas y reversibles. Las importantes van en un ADR con estado **Accepted**.
+- `Tycoon Framework.json` se guardó con 5.6.289; el editor instalado es 5.7.290. Hay repositorio Git: no tocar su historial ni su configuración, y no hacer commit sin que lo pida. **Copia en `_backups/` antes de cada cambio importante** del JSON.
+- `Lost Signal/` es una copia de solo lectura con su propio Git: no modificarla ni añadirla a este repositorio.
+- La Etapa A en eventos (`TF_Core` y demás) se quitó el 2026-12-24. Sigue en Git y en `_backups/`. Después de añadir archivos: `tools\run.cmd sync`, con GDevelop cerrado.
 - Decisiones abiertas y riesgos: [docs/06-proceso/pendientes-y-riesgos.md](docs/06-proceso/pendientes-y-riesgos.md).
 
-## Arquitectura (Proposed; ver ADR)
+## Arquitectura (ADR-0016)
 
-Capas: **Engine Layer** (escenas, eventos externos de cableado `TF_Loop`/`TF_Wiring`) → **Core** (Boot, Bus, Clock, Data, Entities, World, Save, Input, Assets, Presentation) → **Shared Modules** (Economy, Inventory, Building, Facilities, Agents, Customers, Orders, Production, Employees, Progression, Objectives, Statistics, Suppliers, CalendarEvents) → **Game Profile** (datos) → **Game Content** (datos).
-Cada módulo es **una extensión** con contrato público y estado en sus variables globales de extensión (ADR-0013, ADR-0014); el Core es la extensión `TF_Core`. `TF_Wiring` registra, inicializa y hace tick de los módulos en orden explícito. Cómo usarlo y añadir módulos: [guía de uso](docs/08-guias/uso-del-framework.md).
-Documentos: [arquitectura](docs/02-arquitectura/arquitectura-general.md) · [core](docs/02-arquitectura/core.md) · [módulos](docs/02-arquitectura/modulos.md) · [contratos](docs/02-arquitectura/contratos.md).
+`src/core` (kernel, contenido, idiomas, Clock, World) → `src/modules` (reglas reutilizables) → `src/presentation` (pantallas, dibujo, sonido, disco). Datos en `content/framework` y `content/<juego>`. La extensión `TycoonFramework` carga los `.js` y cada escena llama a `TycoonFramework::Run(perfil, pantalla)`.
+Solo `src/presentation` puede usar el motor. Ni el core ni los módulos pueden nombrar nada del bar.
+Leer antes de tocar: [implementación](docs/02-arquitectura/implementacion-js.md) (manda sobre el resto de `docs/02` a `docs/05`) · [crear un módulo](docs/08-guias/crear-un-modulo.md) · [añadir contenido](docs/08-guias/anadir-contenido.md).
 
 ## Principios obligatorios
 
@@ -37,8 +39,8 @@ Identificadores técnicos en inglés, documentación en español (ADR-0012, Appr
 
 - **No inventar** acciones, condiciones, expresiones ni métodos `gdjs`. Fuente: wiki oficial (referencia con "internal type"), código de GDevelop o instrucciones existentes en el proyecto. Comprobar que existen en la versión del proyecto. Usar la skill `gdevelop-expert` si está disponible.
 - Distinguir [DOC] / [PROBADO] / [PROPUESTA] / [HIPÓTESIS]. No apoyar una implementación en una [HIPÓTESIS] sin su POC: [investigación](docs/01-investigacion/gdevelop-capacidades.md).
-- Eventos nativos primero; JavaScript solo dentro de funciones de extensión y justificado (ADR-0011). No usar `localStorage` directo: Storage.
-- **Editar el JSON del proyecto:** el usuario puede tener el proyecto abierto en GDevelop; avisar de que lo cierre sin guardar y lo reabra. Validar siempre: JSON válido, referencias, número de parámetros y nombres de variables en su ámbito (el validador estático y el generador están fuera del proyecto, en la carpeta compartida del entorno de Claude: `tycoon-framework-build/`). Separar en los informes lo validado estáticamente de lo ejecutado en el editor.
+- La lógica va en archivos `.js` de `src/`, registrados en la extensión `TycoonFramework` (ADR-0016). No usar `localStorage` directo: Storage.
+- **Editar el JSON del proyecto:** el usuario puede tener el proyecto abierto en GDevelop; avisar de que lo cierre sin guardar y lo reabra. Validar siempre: JSON válido, referencias, número de parámetros y nombres de variables en su ámbito (`tools\run.cmd validate` y `tools\run.cmd test`, con el Node que trae GDevelop). Separar en los informes lo validado estáticamente de lo ejecutado en el editor.
 - Pathfinding: nunca "Move to a position" cada fotograma.
 - Assets: solo recursos importados en el proyecto, resueltos por el [Asset Registry](docs/04-sistemas/assets.md); no cargar archivos arbitrarios por ruta.
 - Editar el JSON del proyecto solo con parser, cambio mínimo, sin reordenar eventos ni claves, con GDevelop cerrado, y declarar que falta probarlo en el editor.

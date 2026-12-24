@@ -1,8 +1,10 @@
 # Guía de uso: arranque y gestión de módulos (Etapa A)
 
+> **Versión anterior, en eventos.** El framework actual está en JavaScript: [arquitectura](../02-arquitectura/implementacion-js.md), [crear un módulo](crear-un-modulo.md) y [añadir contenido](anadir-contenido.md).
+
 | Campo | Valor |
 |---|---|
-| Estado | Draft (implementado en `Tycoon Framework.json`; **no ejecutado todavía en el editor**) |
+| Estado | Deprecated (implementado en `Tycoon Framework.json`; **no ejecutado todavía en el editor**) |
 | Propósito | Explicar cómo arranca el framework, cómo se registra, configura, desactiva y consulta un módulo, y cómo añadir uno nuevo. |
 | Alcance | `TF_Core` v0.1.0, los dos módulos de ejemplo, `TF_Wiring`, `TF_Profile` y la escena `TF_Demo`. |
 | Decisiones | [ADR-0013](../07-adr/ADR-0013-una-extension-por-modulo.md) (empaquetado), [ADR-0014](../07-adr/ADR-0014-estado-en-variables-de-extension.md) (estado), [ADR-0015](../07-adr/ADR-0015-perfil-como-variable-global.md) (perfil) |

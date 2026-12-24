@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Accepted (decisión técnica delegada por el usuario en la Fase 3; revisable) |
+| Estado | Deprecated: sustituido por [ADR-0016](ADR-0016-modulos-en-archivos-javascript.md) para el código nuevo |
 | Fecha | 2026-12-11 |
 | Sustituye a / Sustituido por | — (no cierra D-01: definiciones de contenido) |
 | Validación requerida | Primera ejecución de `TF_Demo` (pruebas F1, F5 y F7 de la guía) |

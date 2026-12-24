@@ -1,0 +1,16 @@
+{
+  "objectives": {
+    "objective.first_serves": { "event": "Orders.Served", "count": 5, "cash": 50, "xp": 10 },
+    "objective.contract": { "event": "Contracts.Completed", "count": 1, "cash": 60, "xp": 15 },
+    "objective.research": { "event": "Research.Unlocked", "count": 1, "cash": 60, "xp": 15 },
+    "objective.first_hire": { "query": "Employees.Staff", "count": 1, "cash": 40, "xp": 10 },
+    "objective.coffee": { "event": "Orders.Served", "match": { "recipe": "recipe.coffee" }, "count": 5, "cash": 60, "xp": 15 },
+    "objective.sales": { "event": "Economy.Changed", "match": { "reason": "sales" }, "field": "amount", "count": 500, "cash": 80, "xp": 20 },
+    "objective.clean": { "event": "Cleaning.Cleaned", "count": 20, "cash": 60, "xp": 15 },
+    "objective.reputation": { "query": "Customers.Reputation", "count": 70, "cash": 120, "xp": 30 },
+    "objective.expand": { "event": "Expansion.Bought", "count": 1, "cash": 150, "xp": 40 },
+    "objective.staff": { "query": "Employees.Slots", "count": 5, "cash": 150, "xp": 40, "level": 2 },
+    "objective.mojitos": { "event": "Orders.Served", "match": { "recipe": "recipe.mojito" }, "count": 25, "cash": 250, "xp": 60, "level": 2 },
+    "objective.rich": { "query": "Economy.Cash", "count": 3000, "cash": 500, "xp": 100, "level": 3 }
+  }
+}

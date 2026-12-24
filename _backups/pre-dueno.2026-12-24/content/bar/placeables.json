@@ -1,0 +1,16 @@
+{
+  "placeables": {
+    "placeable.stool": { "category": "seating", "price": 25, "size": [1, 1], "seats": [[0, 0]] },
+    "placeable.table_two": { "category": "seating", "price": 60, "size": [3, 1], "rotates": true, "seats": [[0, 0], [2, 0]] },
+    "placeable.table_four": { "category": "seating", "price": 130, "size": [3, 3], "seats": [[1, 0], [0, 1], [2, 1], [1, 2]], "ambience": 1, "level": 2 },
+    "placeable.beer_tap": { "category": "station", "price": 120, "size": [1, 1], "station": "tap" },
+    "placeable.coffee_machine": { "category": "station", "price": 150, "size": [1, 1], "station": "coffee" },
+    "placeable.mixing_station": { "category": "station", "price": 220, "size": [1, 1], "station": "mixer", "level": 2 },
+    "placeable.shelf": { "category": "storage", "price": 60, "size": [1, 1], "storage": 20 },
+    "placeable.fridge": { "category": "storage", "price": 140, "size": [1, 1], "storage": 60, "level": 2 },
+    "placeable.counter": { "category": "decoration", "price": 30, "size": [1, 1] },
+    "placeable.plant": { "category": "decoration", "price": 25, "size": [1, 1], "ambience": 2 },
+    "placeable.lamp": { "category": "decoration", "price": 45, "size": [1, 1], "ambience": 3, "level": 2 },
+    "placeable.jukebox": { "category": "decoration", "price": 180, "size": [1, 1], "ambience": 8, "level": 3 }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "game.title": "Bar Simulator", "game.subtitle": "Juego de ejemplo de Tycoon Framework",
+  "item.beer": "Cerveza", "item.lemon": "Limones", "item.sugar": "Azúcar", "item.coffee_beans": "Café", "item.rum": "Ron", "item.mint": "Menta",
+  "recipe.beer": "Caña", "recipe.coffee": "Café", "recipe.lemonade": "Limonada", "recipe.mojito": "Mojito",
+  "placeable.table_two": "Mesa para dos", "placeable.stool": "Taburete", "placeable.beer_tap": "Grifo de cerveza", "placeable.coffee_machine": "Cafetera", "placeable.mixing_station": "Mesa de cócteles",
+  "placeable.counter": "Barra", "placeable.fridge": "Nevera (+40)", "placeable.plant": "Planta", "placeable.jukebox": "Gramola",
+  "customer.regular": "Cliente habitual", "customer.student": "Estudiante", "customer.office": "Oficinista", "customer.tourist": "Turista"
+}

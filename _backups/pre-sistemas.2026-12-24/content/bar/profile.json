@@ -1,0 +1,46 @@
+{
+  "id": "bar",
+  "content": ["content/bar/items.json", "content/bar/recipes.json", "content/bar/placeables.json", "content/bar/customers.json"],
+  "language": "es",
+  "languages": {
+    "es": ["content/framework/es.json", "content/bar/es.json"],
+    "en": ["content/framework/en.json", "content/bar/en.json"]
+  },
+  "sounds": ["content/framework/sounds.json", "content/bar/sounds.json"],
+  "scenes": { "intro": "Intro", "menu": "Menu", "game": "Game" },
+  "intro": { "sound": "intro.solarin", "hold": 2, "fade": 0.4 },
+  "menuBackground": "bg.menu",
+  "music": { "menu": "music.menu", "game": "" },
+  "eventSounds": {
+    "Economy.Changed": "game.cash",
+    "Orders.Created": "game.order",
+    "Orders.Ready": "game.ready",
+    "Building.Placed": "game.build",
+    "Business.DayEnded": "game.day_end"
+  },
+  "modules": {
+    "Clock": { "config": { "ticksPerSecond": 10, "minutesPerTick": 0.25, "speeds": [0, 1, 2, 4], "startMinute": 1080 } },
+    "World": { "config": { "width": 16, "height": 8, "door": [0, 5] } },
+    "Economy": { "config": { "startingCash": 400 } },
+    "Building": {
+      "config": {
+        "refund": 0.5,
+        "start": [
+          { "def": "placeable.beer_tap", "x": 6, "y": 0 },
+          { "def": "placeable.counter", "x": 7, "y": 0 },
+          { "def": "placeable.table_two", "x": 3, "y": 3 },
+          { "def": "placeable.table_two", "x": 8, "y": 3 },
+          { "def": "placeable.plant", "x": 0, "y": 0 }
+        ]
+      }
+    },
+    "Inventory": { "config": { "capacity": 40, "start": { "item.beer": 12 } } },
+    "Suppliers": {},
+    "Production": {},
+    "Orders": {},
+    "Agents": { "config": { "cellsPerSecond": 2.5 } },
+    "Customers": { "config": { "spawnSeconds": 7, "chooseSeconds": 2, "startReputation": 50, "reputationWeight": 0.08, "ambienceMax": 20 } },
+    "Business": { "config": { "openMinute": 1080, "closeMinute": 1440, "dailyCost": 40 } },
+    "Statistics": { "config": { "keepDays": 14 } }
+  }
+}

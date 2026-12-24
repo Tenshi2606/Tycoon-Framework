@@ -1,0 +1,12 @@
+{
+  "roles": {
+    "role.owner": { "owner": true },
+    "role.director": { "owner": false, "cash": 100, "staff": ["employee.bartender", "employee.waiter"] }
+  },
+  "looks": { "look.one": {}, "look.two": {}, "look.three": {}, "look.four": {}, "look.five": {}, "look.six": {} },
+  "difficulties": {
+    "difficulty.normal": {},
+    "difficulty.easy": { "cash": 300, "effects": { "customers.patience": 0.25 } },
+    "difficulty.hard": { "effects": { "customers.patience": -0.15, "suppliers.discount": -0.15 } }
+  }
+}

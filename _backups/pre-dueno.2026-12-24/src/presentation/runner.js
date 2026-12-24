@@ -1,0 +1,83 @@
+// Une GDevelop con el framework. Cada escena llama una vez por fotograma a la acción TycoonFramework::Run(perfil, pantalla).
+// Primero lee los JSON del perfil; después dibuja TF.screens[pantalla].
+(function () {
+  'use strict';
+  const TF = gdjs.TF;
+  // screen: { enter(ctx), draw(ctx) }. ctx.s es el estado propio de la pantalla en esta escena.
+  TF.screen = (id, def) => { TF.screens[id] = def; };
+
+  let rt = null; // dura todo el juego: { status, profile, content, settings, app }
+
+  const loadJson = (game, name) => new Promise((resolve, reject) => {
+    game.getJsonManager().loadJson(name, (error, data) => (error ? reject(new Error(name + ': ' + error.message)) : resolve(data)));
+  });
+  const load = async function (game, profileName) {
+    const profile = await loadJson(game, profileName);
+    const all = (names) => Promise.all(names.map((n) => loadJson(game, n)));
+    const merged = TF.mergeContent(await all(profile.content));
+    for (const language of Object.keys(profile.languages)) {
+      (await all(profile.languages[language])).forEach((table) => TF.i18n.load(language, table));
+    }
+    (await all(profile.sounds)).forEach((s) => Object.assign(TF.audio.sounds, s));
+    const errors = merged.errors.concat(TF.validateContent(merged.content));
+    if (errors.length) throw new Error(errors.join('\n'));
+    rt.profile = profile;
+    rt.content = merged.content;
+    rt.settings = Object.assign({ language: profile.language, sound: 80, music: 50 }, TF.storage.settings(profile.id));
+    TF.i18n.base = profile.language;
+    TF.applySettings();
+    rt.status = 'ready';
+  };
+
+  TF.applySettings = function () {
+    if (!TF.i18n.set(rt.settings.language)) TF.i18n.set(rt.profile.language);
+    TF.audio.soundVolume = rt.settings.sound;
+    TF.audio.musicVolume = rt.settings.music;
+  };
+  TF.saveSettings = () => { TF.applySettings(); TF.storage.saveSettings(rt.profile.id, rt.settings); };
+  // Partida nueva o guardada. Devuelve { ok, code }.
+  TF.startGame = function (fromSave) {
+    const app = TF.createApp(rt.profile, rt.content);
+    if (app.errors.length) return { ok: false, code: 'ERR_BOOT' };
+    const r = fromSave ? TF.storage.loadGame(app) : { ok: true, code: 'OK' };
+    if (r.ok) rt.app = app;
+    return r;
+  };
+  TF.currentApp = () => (rt && rt.app) || null;
+
+  TF.run = function (scene, profileName, screenId) {
+    if (!rt) {
+      rt = { status: 'loading', app: null };
+      load(scene.getGame(), profileName).catch((e) => { rt.status = 'error'; rt.error = e.message; TF.log.write('error', 'Boot', e.message); });
+    }
+    let ctx = scene.tfContext;
+    if (!ctx) {
+      ctx = scene.tfContext = {
+        scene, rt, ui: TF.createUI(scene), s: {}, dt: 0, entered: false,
+        // Cambia de pantalla: el nombre de cada escena está en profile.scenes
+        go: (id) => gdjs.evtTools.runtimeScene.replaceScene(scene, rt.profile.scenes[id], true),
+      };
+    }
+    const ui = ctx.ui;
+    ctx.dt = Math.min(0.1, scene.getElapsedTime() / 1000);
+    ui.begin();
+    if (rt.status === 'error') {
+      ui.text('Tycoon Framework: error de datos', 40, 40, { size: 24, color: TF.theme.bad });
+      ui.text(rt.error, 40, 90, { width: ui.width - 80 });
+    } else if (rt.status === 'ready') {
+      if (!ctx.entered) { ctx.entered = true; TF.screens[screenId].enter(ctx); }
+      TF.screens[screenId].draw(ctx);
+      if (ui.key(114)) rt.debug = !rt.debug; // F3
+      if (rt.debug) drawDebug(ctx);
+    }
+    ui.end();
+  };
+
+  const drawDebug = function ({ ui, rt: r }) {
+    const lines = ['Tycoon Framework ' + TF.version + ' · ' + r.profile.id + ' · errores ' + TF.log.errors + ' · avisos ' + TF.log.warnings];
+    if (r.app) lines.push('Módulos: ' + r.app.order.join(' > '));
+    TF.log.entries.slice(-12).forEach((e) => lines.push(e.level.toUpperCase() + ' ' + e.source + ': ' + e.text.split('\n')[0]));
+    ui.box(8, 56, 900, 24 + lines.length * 34, TF.theme.dark, 235);
+    lines.forEach((l, i) => ui.text(l, 20, 68 + i * 34, { size: 13, width: 876 }));
+  };
+})();

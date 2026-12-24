@@ -35,8 +35,10 @@
 | [0008](ADR-0008-cuadricula-y-ocupacion.md) | Cuadrícula lógica propia; movimiento libre en espacio mundo | Proposed | POC-05 |
 | [0009](ADR-0009-navegacion-por-cuadricula.md) | Navegación con pathfinding por cuadrícula alineado | Proposed | POC-05 |
 | [0010](ADR-0010-proyecto-multiarchivo-y-git.md) | Proyecto multiarchivo, fuera de OneDrive, con Git (secuencia respaldo → traslado → Git → multiarchivo) | Proposed | Acción del usuario + POC-08 |
-| [0011](ADR-0011-politica-javascript.md) | JavaScript solo en funciones de extensión y justificado | Proposed | Revisión del usuario |
+| [0011](ADR-0011-politica-javascript.md) | JavaScript solo en funciones de extensión y justificado | Deprecated (0016) | — |
 | [0012](ADR-0012-idioma-identificadores-y-documentacion.md) | Inglés para identificadores técnicos, español para documentación | Approved | — |
-| [0013](ADR-0013-una-extension-por-modulo.md) | Una extensión por módulo; Core en `TF_Core` (cierra D-02) | Accepted | Primera ejecución de `TF_Demo`; coste por llamada (R-19) |
-| [0014](ADR-0014-estado-en-variables-de-extension.md) | Estado de cada módulo en las variables globales de su extensión (cierra D-04) | Accepted | Primera ejecución de `TF_Demo` |
-| [0015](ADR-0015-perfil-como-variable-global.md) | Perfil de juego como variable global estructurada | Accepted | Primera ejecución de `TF_Demo` |
+| [0013](ADR-0013-una-extension-por-modulo.md) | Una extensión por módulo; Core en `TF_Core` (cierra D-02) | Deprecated (0016) | — |
+| [0014](ADR-0014-estado-en-variables-de-extension.md) | Estado de cada módulo en las variables globales de su extensión (cierra D-04) | Deprecated (0016) | — |
+| [0015](ADR-0015-perfil-como-variable-global.md) | Perfil de juego como variable global estructurada | Deprecated (0016) | — |
+| [0016](ADR-0016-modulos-en-archivos-javascript.md) | Framework en archivos JavaScript cargados por una extensión, y datos en JSON | Accepted | Vista previa desde el editor; exportación de escritorio |
+| [0017](ADR-0017-dueno-como-empleado.md) | El dueño es un empleado con papel propio | Accepted | — |

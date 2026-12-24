@@ -1,0 +1,10 @@
+{
+  "recipes": {
+    "recipe.beer": { "station": "tap", "seconds": 3, "ingredients": { "item.beer": 1 }, "price": 8 },
+    "recipe.coffee": { "station": "coffee", "seconds": 4, "ingredients": { "item.coffee_beans": 1, "item.sugar": 1 }, "price": 9 },
+    "recipe.lemonade": { "station": "mixer", "seconds": 5, "ingredients": { "item.lemon": 2, "item.sugar": 1 }, "price": 12 },
+    "recipe.mojito": { "station": "mixer", "seconds": 7, "ingredients": { "item.rum": 1, "item.mint": 1, "item.lemon": 1, "item.sugar": 1 }, "price": 20 },
+    "recipe.hot_chocolate": { "station": "coffee", "seconds": 5, "ingredients": { "item.cocoa": 2, "item.sugar": 1 }, "price": 11, "research": "research.hot_drinks" },
+    "recipe.sangria": { "station": "mixer", "seconds": 5, "ingredients": { "item.wine": 1, "item.lemon": 1, "item.sugar": 1 }, "price": 20, "research": "research.cocktails" }
+  }
+}

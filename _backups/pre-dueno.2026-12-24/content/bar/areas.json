@@ -1,0 +1,7 @@
+{
+  "areas": {
+    "area.terrace": { "rect": [16, 0, 6, 8], "price": 500 },
+    "area.hall": { "rect": [0, 8, 16, 5], "price": 900, "level": 3 },
+    "area.garden": { "rect": [16, 8, 6, 5], "price": 700, "needs": "area.terrace", "level": 3 }
+  }
+}
