@@ -23,7 +23,7 @@
     if (errors.length) throw new Error(errors.join('\n'));
     rt.profile = profile;
     rt.content = merged.content;
-    rt.settings = Object.assign({ language: profile.language, sound: 80, music: 50, effects: 100 }, TF.storage.settings(profile.id));
+    rt.settings = Object.assign({ language: profile.language, sound: 80, music: 50, effects: 100, lights: true, size: 'auto' }, TF.storage.settings(profile.id));
     TF.i18n.base = profile.language;
     TF.applySettings();
     rt.status = 'ready';
@@ -43,6 +43,12 @@
     if (r.ok) { rt.app = app; rt.slot = slot; }
     return r;
   };
+  // Al salir de la aplicación (en el móvil puede no volver) se guarda la partida.
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden && rt && rt.app && rt.screen === 'game') TF.saveGame(rt); });
+  TF.saveGame = function (r) {
+    const app = r.app, info = app.isActive('Company') ? app.query('Company.Info') : { name: '', logo: '' };
+    return TF.storage.saveGame(app, r.slot, { name: info.name, logo: info.logo, day: app.query('Clock.Day'), cash: Math.round(app.query('Economy.Cash')) });
+  };
   TF.currentApp = () => (rt && rt.app) || null;
 
   TF.run = function (scene, profileName, screenId) {
@@ -60,13 +66,19 @@
     }
     const ui = ctx.ui;
     ctx.dt = Math.min(0.1, scene.getElapsedTime() / 1000);
-    ui.begin();
+    ui.begin(ctx.dt, rt.settings && rt.settings.size);
     if (rt.status === 'error') {
       ui.text('Tycoon Framework: error de datos', 40, 40, { size: 24, color: TF.theme.bad });
       ui.text(rt.error, 40, 90, { width: ui.width - 80 });
     } else if (rt.status === 'ready') {
       if (!ctx.entered) { ctx.entered = true; TF.screens[screenId].enter(ctx); }
-      TF.screens[screenId].draw(ctx);
+      if (ui.portrait) {
+        // El juego espera hasta que se gire.
+        if (ctx.s.light) ctx.s.light.visible = false;
+        ui.box(0, 0, ui.width, ui.height, TF.theme.dark);
+        ui.text(TF.t('ui.rotate_phone'), 40, ui.height / 2 - 40, { size: 40, width: ui.width - 80, align: 'center', color: TF.theme.accent });
+      } else TF.screens[screenId].draw(ctx);
+      rt.screen = screenId;
       if (ui.key(114)) rt.debug = !rt.debug; // F3
       if (rt.debug) drawDebug(ctx);
     }

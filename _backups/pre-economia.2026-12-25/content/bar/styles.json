@@ -1,0 +1,13 @@
+{
+  "styles": {
+    "style.floor_wood": { "kind": "floor", "asset": "tile.floor", "price": 0 },
+    "style.floor_dark": { "kind": "floor", "asset": "tile.floor", "color": "150;130;150", "price": 80, "effects": { "ambience": 1 } },
+    "style.floor_tiles": { "kind": "floor", "asset": "tile.tiles", "price": 120, "effects": { "cleaning.dirt": -0.15 } },
+    "style.floor_blue": { "kind": "floor", "asset": "tile.tiles", "color": "150;190;225", "price": 160, "effects": { "ambience": 1, "cleaning.dirt": -0.15 }, "level": 2 },
+    "style.floor_carpet": { "kind": "floor", "asset": "tile.carpet", "price": 260, "effects": { "ambience": 4, "cleaning.dirt": 0.2 }, "level": 3 },
+    "style.wall_purple": { "kind": "wall", "asset": "tile.wall", "price": 0 },
+    "style.wall_green": { "kind": "wall", "asset": "tile.wall_plain", "color": "130;175;140", "price": 80, "effects": { "ambience": 1 } },
+    "style.wall_cream": { "kind": "wall", "asset": "tile.wall_plain", "color": "235;215;180", "price": 80, "effects": { "ambience": 1 } },
+    "style.wall_brick": { "kind": "wall", "asset": "tile.wall_brick", "price": 180, "effects": { "ambience": 3 }, "level": 2 }
+  }
+}

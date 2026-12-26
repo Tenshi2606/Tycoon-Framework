@@ -2,7 +2,7 @@
   "employees": {
     "employee.owner": { "hire": 0, "wage": 0, "speed": 1.15, "tasks": ["serve", "prepare", "restock", "clean"], "owner": true },
     "employee.bartender": { "hire": 80, "wage": 25, "speed": 1, "tasks": ["prepare"] },
-    "employee.waiter": { "hire": 80, "wage": 25, "speed": 1.1, "tasks": ["serve", "clean"] },
+    "employee.waiter": { "hire": 80, "wage": 25, "speed": 1.1, "tasks": ["serve", "clean", "prepare"] },
     "employee.porter": { "hire": 50, "wage": 15, "speed": 1, "tasks": ["restock", "clean"] },
     "employee.expert": { "hire": 300, "wage": 55, "speed": 1.4, "tasks": ["serve", "prepare", "clean", "restock"], "level": 4 }
   }

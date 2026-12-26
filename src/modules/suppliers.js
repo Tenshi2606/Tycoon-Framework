@@ -8,7 +8,7 @@
   const get = (m, id) => m.state.boxes.find((b) => b.id === id);
   const drop = (m, id) => { m.state.boxes = m.state.boxes.filter((b) => b.id !== id); };
   const incoming = (m, item) => m.state.boxes.reduce((n, b) => n + (!item || b.item === item ? b.qty : 0), 0);
-  const cost = (m, item) => { const d = m.data('items')[item]; return Math.ceil(d.price * d.pack * (1 - Math.min(0.9, m.bonus('suppliers.discount')))); };
+  const cost = (m, item) => { const d = m.data('items')[item]; return Math.ceil(d.price * d.pack * (m.active('Market') ? m.query('Market.Factor', item) : 1) * (1 - Math.min(0.9, m.bonus('suppliers.discount')))); };
   const canBuy = (m, item) => {
     const def = m.data('items')[item];
     if (!def) return 'ERR_UNKNOWN_DEF';
@@ -20,7 +20,8 @@
   const buy = (m, item) => {
     const def = m.data('items')[item], id = m.newId();
     m.call('Economy.Debit', { amount: cost(m, item), reason: 'supplies' });
-    m.state.boxes.push({ id, item, qty: def.pack, left: m.query('Clock.Ticks', m.cfg.deliverySeconds / (1 + m.bonus('suppliers.speed'))), carried: false });
+    if (m.active('Market')) m.call('Market.Take', { item, qty: def.pack });
+    m.state.boxes.push({ id, item, qty: def.pack, left: m.query('Clock.Ticks', m.cfg.deliverySeconds / Math.max(0.2, 1 + m.bonus('suppliers.speed'))), carried: false });
     m.emit('Bought', { item, qty: def.pack });
     return id;
   };
@@ -30,6 +31,7 @@
     version: 2,
     migrations: { 2: () => ({ boxes: [], rules: {} }) },
     requires: ['Economy', 'Inventory', 'Clock'],
+    optional: ['Market'],
     defaults: { deliverySeconds: 5, rules: {} }, // rules: { item: mínimo } al empezar
     state: (m) => ({ boxes: [], rules: Object.assign({}, m.cfg.rules) }), // boxes: { id, item, qty, left, carried }   left 0 = ya llegó
     restored(m) {

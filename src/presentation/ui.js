@@ -19,7 +19,19 @@
   TF.createUI = function (scene) {
     const T = TF.theme;
     const pools = { TF_Box: [], TF_Text: [] }, used = { TF_Box: 0, TF_Text: 0 }, sprites = {}, inputs = {};
-    let z = 0, frame = 0;
+    let z = 0, frame = 0, shape = '', lastTouch = 0;
+    // El alto lógico manda: en pantallas pequeñas hay menos sitio y todo se ve más grande. El ancho se adapta a la pantalla.
+    // size: 'auto', 'normal' o 'large' (opciones).
+    const adapt = function (game, size) {
+      const R = gdjs.RuntimeGameRenderer, w = R.getWindowInnerWidth(), h = R.getWindowInnerHeight(), now = w + 'x' + h + size;
+      if (now === shape || !w || !h) return;
+      shape = now;
+      ui.compact = size === 'large' || (size !== 'normal' && Math.min(w, h) < 540);
+      ui.portrait = h > w * 1.1 && Math.min(w, h) < 540;
+      if (game.getGameResolutionResizeMode() !== 'adaptWidth') game.setGameResolutionResizeMode('adaptWidth');
+      const least = ui.compact ? 800 : 1180; // ancho lógico mínimo para que quepa todo
+      game.setGameResolutionSize(least, Math.round(Math.max(ui.compact ? 440 : 720, (least * h) / w)));
+    };
     const next = function (name) {
       const list = pools[name], i = used[name]++;
       if (!list[i]) { list[i] = scene.createObject(name); list[i].tf = {}; }
@@ -39,15 +51,38 @@
       right: false, rightReleased: false, // botón derecho o central
       enabled: true, // false: se dibuja, pero no responde (hay un diálogo delante)
       over: false, // el ratón está sobre algún panel
-      begin() {
+      compact: false, portrait: false, // pantalla pequeña; móvil en vertical
+      touch: false, multi: false, pinch: 1, // se juega con el dedo; hay (o ha habido) dos dedos; cuánto se han separado desde el fotograma anterior
+      from: [0, 0], hold: 0, // dónde empezó la pulsación y cuántos segundos dura
+      begin(dt, size) {
         const game = scene.getGame(), input = game.getInputManager();
+        adapt(game, size || 'auto');
         z = 0; frame++; used.TF_Box = 0; used.TF_Text = 0;
-        ui.width = game.getGameResolutionWidth(); ui.height = game.getGameResolutionHeight();
-        ui.mouseX = input.getCursorX(); ui.mouseY = input.getCursorY();
-        ui.clicked = input.isMouseButtonReleased(0);
-        const down = input.isMouseButtonPressed(0);
-        ui.pressed = down && !ui.down;
+        ui.width = Math.floor(game.getGameResolutionWidth()); ui.height = Math.floor(game.getGameResolutionHeight());
+        const fingers = input.getAllTouchIdentifiers().filter((id) => id !== 1), x = input.getCursorX(), y = input.getCursorY(); // el 1 es el ratón
+        lastTouch = fingers.length ? 0 : lastTouch + dt;
+        if (fingers.length) ui.touch = true;
+        else if (lastTouch > 0.5 && ui.cursor && (ui.cursor[0] !== x || ui.cursor[1] !== y)) ui.touch = false;
+        ui.cursor = [x, y];
+        const released = input.isMouseButtonReleased(0), down = input.isMouseButtonPressed(0);
+        ui.pressed = (down || released) && !ui.down; // un toque muy corto empieza y acaba en el mismo fotograma
+        if (ui.pressed) { ui.from = [x, y]; ui.hold = 0; } else if (down) ui.hold += dt;
         ui.down = down;
+        // Con dos dedos no se pulsa nada: se mueve y acerca la cámara.
+        ui.pinch = 1;
+        if (fingers.length > 1) {
+          const [a, b] = fingers.slice(0, 2).map((id) => [input.getTouchX(id), input.getTouchY(id)]), gap = Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1]));
+          ui.pinch = ui.multi && ui.gap ? gap / ui.gap : 1;
+          ui.gap = gap; ui.multi = true;
+          ui.mouseX = (a[0] + b[0]) / 2; ui.mouseY = (a[1] + b[1]) / 2;
+        } else {
+          ui.gap = 0;
+          if (!ui.touch || (ui.pressed && !released)) ui.multi = false;
+          // Sin dedo en la pantalla no hay nada debajo del ratón. Al levantar uno de los dos dedos, el otro tampoco cuenta.
+          const away = ui.multi || (ui.touch && !down && !released);
+          ui.mouseX = away ? -9999 : x; ui.mouseY = away ? -9999 : y;
+        }
+        ui.clicked = released && !ui.multi;
         ui.right = input.isMouseButtonPressed(1) || input.isMouseButtonPressed(2);
         ui.rightReleased = input.isMouseButtonReleased(1);
         ui.wheel = Math.sign(input.getMouseWheelDelta());
@@ -56,7 +91,7 @@
       end() {
         if (ui.hint) {
           const lines = ui.hint.split('\n'), w = Math.min(300, Math.max(...lines.map((l) => l.length)) * 8 + 20), h = lines.reduce((n, l) => n + Math.ceil((l.length * 8) / 280 || 1), 0) * 16 + 14;
-          const x = Math.max(4, Math.min(ui.width - w - 4, ui.mouseX + 16)), y = ui.mouseY + 20 + h > ui.height ? ui.mouseY - h - 6 : ui.mouseY + 20;
+          const x = Math.max(4, Math.min(ui.width - w - 4, ui.mouseX + 16)), y = ui.touch ? Math.max(4, ui.mouseY - h - 34) : ui.mouseY + 20 + h > ui.height ? ui.mouseY - h - 6 : ui.mouseY + 20;
           ui.box(x, y, w, h, T.dark, 240);
           ui.text(ui.hint, x + 10, y + 7, { size: 13, width: w - 12 });
         }
@@ -109,8 +144,20 @@
         o.setPosition(x, y);
         o.setZOrder(++z);
       },
-      // Texto de ayuda junto al ratón
-      tip(text) { ui.hint = text; },
+      // Texto de ayuda junto al ratón. Con el dedo, al mantenerlo un momento.
+      tip(text) { if (!ui.touch || ui.hold > 0.4) ui.hint = text; },
+      // ¿Se acaba de pulsar aquí? La pulsación tiene que haber empezado también dentro.
+      hit(x, y, w, h) {
+        const [fx, fy] = ui.from;
+        if (!ui.enabled || !ui.clicked || !ui.inside(x, y, w, h) || fx < x || fy < y || fx >= x + w || fy >= y + h) return false;
+        ui.clicked = false;
+        return true;
+      },
+      // Añade un objeto propio de Pixi en el orden de dibujo que toca.
+      native(object) {
+        if (!object.parent) scene.getLayer('').getRenderer().addRendererObject(object, ++z);
+        else object.zIndex = ++z;
+      },
       // Campo para escribir. Devuelve lo escrito; value solo se usa al aparecer.
       input(key, x, y, w, h, value, max) {
         let o = inputs[key];
@@ -134,9 +181,9 @@
         }
         const left = p.icon ? 44 : 4;
         if (label && !p.stacked) ui.text(label, x + left, y + (h - size) / 2 + 1, { size, width: w - left - 4, align: p.icon ? 'left' : 'center', color: p.disabled ? T.dim : T.text });
-        if (hot && p.tip) ui.hint = p.tip;
-        if (!hot || !ui.clicked) return false;
-        ui.clicked = false;
+        if (hot && p.tip) ui.tip(p.tip);
+        if (p.tip && ui.touch && ui.hold > 0.6) return false; // era para leer la ayuda
+        if (!ui.hit(x, y, w, h)) return false;
         if (p.disabled) { TF.audio.play(scene, 'ui.denied'); return false; }
         TF.audio.play(scene, p.sound || 'ui.click');
         return true;

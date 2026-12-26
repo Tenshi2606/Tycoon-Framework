@@ -11,6 +11,8 @@
     "vfx.celebrate": { "flash": { "color": "249;213;110", "opacity": 90, "seconds": 0.6 } },
     "vfx.rain": { "sprite": "fx.drop", "rate": 420, "scale": [1.5, 1.5], "life": [0.4, 0.7], "speed": [330, 380], "angle": [98, 102], "opacity": [190, 120] },
     "vfx.storm": { "sprite": "fx.drop", "rate": 600, "scale": [1.5, 1.5], "life": [0.3, 0.6], "speed": [430, 500], "angle": [108, 114], "opacity": [210, 130], "every": 7, "flash": { "color": "230;235;255", "opacity": 130, "seconds": 0.35 }, "shake": 3 },
-    "vfx.snow": { "sprite": "fx.flake", "rate": 90, "life": [2, 4], "speed": [22, 45], "angle": [70, 120], "opacity": [230, 60] }
+    "vfx.snow": { "sprite": "fx.flake", "rate": 90, "life": [2, 4], "speed": [22, 45], "angle": [70, 120], "opacity": [230, 60] },
+    "vfx.fog": { "sprite": "fx.fog", "rate": 5, "scale": [2, 3], "life": [4, 7], "speed": [8, 18], "angle": [-10, 10], "opacity": [70, 0] },
+    "vfx.leaves": { "sprite": "fx.leaf", "rate": 14, "life": [1.5, 3], "speed": [120, 190], "angle": [5, 30], "opacity": [255, 120], "gravity": { "y": 15 } }
   }
 }

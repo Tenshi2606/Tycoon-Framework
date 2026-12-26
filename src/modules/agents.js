@@ -7,6 +7,7 @@
   const route = (m, a) => {
     const path = m.query('World.Path', { from: [a.x, a.y], goals: a.goals, near: a.near });
     a.path = path || [];
+    a.lost = !path;
     // Si le cortan el paso ya dentro de la última celda, le falta llegar a su centro.
     if (path && !path.length && !a.near && (a.x % 1 || a.y % 1)) a.path = [cell(a)];
     return !!path;

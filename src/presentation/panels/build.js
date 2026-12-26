@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const TF = gdjs.TF, t = TF.t, C = TF.theme, V = TF.view;
-  const about = (d) => [d.seats && t('ui.attr.seats', { n: d.seats.length }), d.storage && t('ui.attr.storage', { n: d.storage }), d.ambience && t('ui.attr.ambience', { n: d.ambience }), d.rest && t('ui.attr.rest'), d.walkable && t('ui.attr.walkable')].filter(Boolean).join(', ');
+  const about = (d) => [d.seats && t('ui.attr.seats', { n: d.seats.length }), d.storage && t('ui.attr.storage', { n: d.storage }), d.ambience && t('ui.attr.ambience', { n: d.ambience }), d.rest && t('ui.attr.rest'), d.light && t('ui.attr.light'), d.power && t('ui.attr.power', { n: d.power }), d.walkable && t('ui.attr.walkable')].filter(Boolean).join(', ');
   TF.panel('build', {
     icon: 'icon.build', needs: ['Building'],
     draw(ctx, x, y) {
@@ -26,7 +26,7 @@
       const categories = Object.keys(defs).map((id) => defs[id].category).filter((c, i, all) => all.indexOf(c) === i);
       const category = V.choice(ctx, x, y, 'category', categories.map((c) => [c, t('category.' + c)])), top = y + Math.ceil(categories.length / 2) * 34 + 6;
       const selling = s.tool && s.tool.kind === 'sell';
-      if (ui.button('demolish', x, ui.height - 98, V.WIDTH, 30, t('ui.demolish'), { size: 13, disabled: locked, color: selling ? C.accent : C.bad, tip: t('ui.tip.demolish') })) s.tool = selling ? null : { kind: 'sell' };
+      if (ui.button('demolish', x, ui.height - (ui.compact ? 38 : 98), V.WIDTH, 30, t('ui.demolish'), { size: 13, disabled: locked, color: selling ? C.accent : C.bad, tip: t('ui.tip.demolish') })) s.tool = selling ? null : { kind: 'sell' };
       V.pages(ctx, x, top, Object.keys(defs).filter((id) => defs[id].category === category), 5, 62, (id, ry) => {
         const d = defs[id], why = V.locked(ctx, d), on = s.tool && s.tool.def === id;
         if (ui.button('p' + id, x, ry, V.WIDTH, 56, '', { disabled: !!why || d.price > cash, color: on ? C.accent : C.panelLight })) s.tool = on ? null : { kind: 'place', def: id, rot: 0 };
@@ -34,9 +34,9 @@
         ui.sprite('t' + id, id, x + 6 + (48 - 32 * d.size[0] * scale) / 2, ry + (56 - 32 * d.size[1] * scale) / 2, { scale, opacity: why ? 110 : 255 });
         ui.text(t(id), x + 60, ry + 5, { size: 14, width: 168 });
         ui.text(why || V.money(d.price), x + 60, ry + 22, { size: 14, color: why ? C.dim : d.price > cash ? C.bad : on ? C.dark : C.accent });
-        ui.text(about(d), x + 60, ry + 39, { size: 11, color: on ? C.dark : C.dim });
-      });
-      ui.text(t(s.tool ? 'ui.tip.place' : locked ? 'ui.build_locked' : 'ui.tip.build'), x, ui.height - 60, { size: 12, width: V.WIDTH, color: C.dim });
+        ui.text(about(d), x + 60, ry + 39, { size: 10, width: 170, color: on ? C.dark : C.dim });
+      }, ui.compact ? 36 : 96);
+      if (!ui.compact) ui.text(t(s.tool ? (ui.touch ? 'ui.tip.place_touch' : 'ui.tip.place') : locked ? 'ui.build_locked' : 'ui.tip.build'), x, ui.height - 60, { size: 12, width: V.WIDTH, color: C.dim });
     },
   });
 })();

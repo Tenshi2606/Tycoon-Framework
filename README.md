@@ -10,7 +10,7 @@ Abre `Tycoon Framework.json` en GDevelop y pulsa Vista previa. Empieza en la int
 
 | Quiero | Guía |
 |---|---|
-| Añadir productos, recetas, muebles, clientes, empleados, mejoras, ampliaciones, objetivos, papeles, estilos, clima, efectos, sucesos, campañas, idiomas, dibujos o sonidos | [Añadir contenido](docs/08-guias/anadir-contenido.md) |
+| Añadir productos, recetas, muebles, clientes, empleados, mejoras, ampliaciones, objetivos, papeles, estilos, clima, efectos, noticias del mercado, rivales, rasgos, sucesos, campañas, idiomas, dibujos o sonidos | [Añadir contenido](docs/08-guias/anadir-contenido.md) |
 | Añadir una regla nueva | [Crear un módulo](docs/08-guias/crear-un-modulo.md) |
 | Entender cómo está hecho | [Arquitectura implementada](docs/02-arquitectura/implementacion-js.md) |
 

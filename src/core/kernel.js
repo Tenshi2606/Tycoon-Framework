@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const TF = (gdjs.TF = {
-    version: '0.4.0',
+    version: '0.5.0',
     modules: {}, // id -> definición (la registra TF.module)
     contentTypes: {}, // tipo -> esquema (lo registra TF.contentType)
     contentArt: {}, // tipo -> dibujos que necesita: 'one' (su id), 'walk' (id.idle e id.walk) o 'none'

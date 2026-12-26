@@ -1,4 +1,5 @@
 // El local: dibujo del mundo y uso del ratón sobre él. Aquí no hay reglas del negocio.
+//   Con el dedo, colocar y mover se hacen en dos pasos: tocar el sitio (tool.at) y confirmar. Los muros se pintan arrastrando.
 //   s.tool = lo que se tiene en la mano: { kind: 'place', def, rot } | { kind: 'move', id, def, rot } | { kind: 'zone', id } | { kind: 'sell' }
 (function () {
   'use strict';
@@ -76,6 +77,7 @@
         });
       });
       things.sort((a, b) => a.y - b.y).forEach((o) => o.draw());
+      TF.lights.draw(ctx); // lo que viene después (avisos y barras) no se oscurece
 
       if (app.isActive('Cleaning')) app.query('Cleaning.Dirty').forEach((d) => tile('d' + d.x + ',' + d.y, 'icon.dirt', d.x + 0.25, d.y + 0.2));
       if (app.isActive('Suppliers')) {
@@ -105,15 +107,47 @@
         });
       }
     },
+    // ¿Esta herramienta se confirma con un botón?
+    confirms: ({ ui, s, rt }) => ui.touch && !!s.tool && (s.tool.kind === 'move' || (s.tool.kind === 'place' && !rt.content.placeables[s.tool.def].joins)),
+    // Pone o mueve lo que se tiene en la mano. Devuelve true si se pudo.
+    apply(ctx, x, y) {
+      const { s } = ctx, tool = s.tool;
+      if (tool.kind === 'place') return V.act(ctx, 'Building.Place', { def: tool.def, x, y, rot: tool.rot }).ok;
+      const ok = V.act(ctx, 'Building.Move', { id: tool.id, x, y, rot: tool.rot }).ok;
+      if (ok) s.tool = null;
+      return ok;
+    },
+    // Botones de lo que se tiene en la mano: sirven sin teclado ni botón derecho.
+    toolbar(ctx) {
+      const { ui, s, rt } = ctx, tool = s.tool;
+      if (!tool) return;
+      const confirm = TF.venue.confirms(ctx) && tool.at, turns = tool.def && rt.content.placeables[tool.def].rotates;
+      const list = [confirm && ['place_here', C.good, () => TF.venue.apply(ctx, tool.at[0], tool.at[1])], turns && ['turn', undefined, () => { tool.rot = tool.rot ? 0 : 1; }], ['cancel', C.bad, () => { s.tool = null; s.selected = 0; }]].filter(Boolean);
+      const w = 118, v = K.view(ui), x = v.x + v.w / 2 - (list.length * w) / 2;
+      list.forEach(([id, color, fn], i) => { if (ui.button('tool' + id, x + i * w, v.y + v.h - 50, w - 6, 42, t('ui.' + id), { color, size: 15 })) fn(); });
+    },
     zoneColor: (i) => ZONES[i % ZONES.length],
 
+    // Dibuja lo que se va a colocar en esa celda. Devuelve true si cabe.
+    ghost(ctx, [x, y]) {
+      const { ui, s, rt } = ctx, app = rt.app, tool = s.tool, CELL = K.cell(s.cam);
+      let free = true;
+      app.query('Building.Footprint', { def: tool.def, x, y, rot: tool.rot }).forEach(([cx, cy]) => {
+        const who = app.query('World.At', [cx, cy]), ok = app.query('World.Inside', [cx, cy]) && (!who || who === tool.id), [px, py] = K.toScreen(s.cam, ui, cx, cy);
+        free = free && ok;
+        ui.box(px, py, CELL, CELL, ok ? C.good : C.bad, 120);
+      });
+      const [px, py] = K.toScreen(s.cam, ui, x, y);
+      ui.sprite('ghost', art(tool, rt.content.placeables), px, py, { scale: s.cam.zoom, opacity: free ? 200 : 110 });
+      return free;
+    },
     // Ayuda sobre lo que hay bajo el ratón
     describe(ctx, x, y) {
-      const app = ctx.rt.app, near = (id) => { const a = app.query('Agents.Get', id); return Math.round(a.x) === x && Math.round(a.y) === y; };
+      const { rt } = ctx, app = rt.app, near = (id) => { const a = app.query('Agents.Get', id); return Math.round(a.x) === x && Math.round(a.y) === y; };
       const c = app.query('Customers.List').find((q) => near(q.id));
       if (c) return t(c.type) + '\n' + t('ui.state.' + c.status) + (c.recipe ? ': ' + t(c.recipe) : '');
       const e = app.isActive('Employees') && app.query('Employees.List').find((q) => near(q.id));
-      if (e) return (e.name || t(e.type)) + '\n' + (e.job ? t('task.' + e.job.task) : t('ui.idle')) + '\n' + t('ui.energy', { n: Math.round(e.energy) });
+      if (e) return (e.name || t(e.type)) + '\n' + (e.job ? t('task.' + e.job.task) : t('ui.idle')) + '\n' + t('ui.energy', { n: Math.round(e.energy) }) + (rt.content.employees[e.type].owner ? '' : '\n' + t('ui.mood', { n: Math.round(e.mood) })) + (e.traits.length ? '\n' + e.traits.map((id) => t(id)).join(', ') : '');
       if (app.isActive('Cleaning') && app.query('Cleaning.IsDirty', [x, y])) return t('ui.dirty');
       const o = app.query('Building.Get', app.query('World.At', [x, y]));
       return o ? t(o.def) : '';
@@ -121,12 +155,19 @@
 
     // inView: el ratón está sobre el local y no sobre un panel.
     input(ctx, inView) {
-      const { ui, s, rt } = ctx, app = rt.app, CELL = K.cell(s.cam), tool = s.tool, press = s.press;
+      const { ui, s, rt } = ctx, app = rt.app, CELL = K.cell(s.cam), tool = s.tool, press = s.press, confirm = TF.venue.confirms(ctx);
+      if (confirm && !tool.at) { const v = K.view(ui); tool.at = K.toCell(s.cam, ui, v.x + v.w / 2, v.y + v.h / 2).map(Math.floor); }
+      if (!confirm && tool) tool.at = null;
       const cell = K.toCell(s.cam, ui, ui.mouseX, ui.mouseY).map(Math.floor), [x, y] = cell;
-      const click = ui.clicked && press && !press.right && (!press.moved || (tool && tool.kind !== 'place'));
+      const click = ui.clicked && press && !press.right && (!press.moved || (tool && tool.kind !== 'place' && !confirm)) && !(ui.touch && !tool && ui.hold > 0.5); // mantener el dedo solo enseña la ayuda
       if (ui.rightReleased && press && press.right && !press.moved) { s.tool = null; s.selected = 0; }
       if (!ui.down && !ui.right) s.press = null;
       if (ui.enabled && tool && ui.key(82)) tool.rot = tool.rot ? 0 : 1; // R
+      if (confirm && ui.enabled) {
+        if (click && inView) tool.at = cell;
+        TF.venue.ghost(ctx, tool.at);
+        return;
+      }
       if (!ui.enabled || !inView) return;
 
       if (tool && tool.kind === 'zone') {
@@ -145,24 +186,20 @@
         return;
       }
       if (tool) {
-        let free = true;
-        app.query('Building.Footprint', { def: tool.def, x, y, rot: tool.rot }).forEach(([cx, cy]) => {
-          const who = app.query('World.At', [cx, cy]), ok = app.query('World.Inside', [cx, cy]) && (!who || who === tool.id), [px, py] = K.toScreen(s.cam, ui, cx, cy);
-          free = free && ok;
-          ui.box(px, py, CELL, CELL, ok ? C.good : C.bad, 120);
-        });
-        const [px, py] = K.toScreen(s.cam, ui, x, y);
-        ui.sprite('ghost', art(tool, rt.content.placeables), px, py, { scale: s.cam.zoom, opacity: free ? 200 : 110 });
-        if (tool.kind === 'move') { if (click && V.act(ctx, 'Building.Move', { id: tool.id, x, y, rot: tool.rot }).ok) s.tool = null; return; }
-        // Mantener pulsado y arrastrar coloca varias piezas seguidas.
-        if (!ui.down || !press || press.right) { tool.last = ''; return; }
-        if (tool.last === cell.join()) return;
-        const first = !tool.last;
-        tool.last = cell.join();
-        if (first || free) V.act(ctx, 'Building.Place', { def: tool.def, x, y, rot: tool.rot });
+        const free = TF.venue.ghost(ctx, cell);
+        if (tool.kind === 'move') { if (click) TF.venue.apply(ctx, x, y); return; }
+        // Mantener pulsado y arrastrar coloca varias piezas seguidas, sin huecos aunque se mueva deprisa.
+        if ((!ui.down && !ui.clicked) || !press || press.right) { tool.last = null; return; }
+        const from = tool.last || cell, steps = Math.max(Math.abs(x - from[0]), Math.abs(y - from[1]));
+        if (!tool.last) TF.venue.apply(ctx, x, y);
+        for (let i = 1; i <= steps; i++) {
+          const next = [0, 1].map((k) => Math.round(from[k] + ((cell[k] - from[k]) * i) / steps));
+          if (i < steps ? TF.venue.ghost(ctx, next) : free) TF.venue.apply(ctx, next[0], next[1]);
+        }
+        tool.last = cell;
         return;
       }
-      if (!click) { const hint = !ui.down && TF.venue.describe(ctx, x, y); if (hint) ui.tip(hint); return; }
+      if (!click) { const hint = (ui.touch ? ui.down && !(press && press.moved) : !ui.down) && TF.venue.describe(ctx, x, y); if (hint) ui.tip(hint); return; }
       if (s.tab === 'build' && !app.query('Building.Locked')) { s.selected = app.query('World.At', cell); return; }
       const door = app.query('World.Door');
       if (app.isActive('Suppliers') && x === door[0] && y === door[1]) { TF.venue.storeBoxes(ctx); return; }

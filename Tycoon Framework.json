@@ -1903,6 +1903,148 @@
         "metadata": "",
         "name": "src/presentation/panels/research.js",
         "userAdded": true
+      },
+      {
+        "file": "src/modules/demand.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/demand.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/modules/finance.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/finance.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/modules/hiring.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/hiring.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/modules/lighting.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/lighting.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/modules/market.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/market.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/modules/rivals.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/rivals.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/presentation/lights.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/presentation/lights.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/presentation/panels/market.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/presentation/panels/market.js",
+        "userAdded": true
+      },
+      {
+        "file": "content/bar/market.json",
+        "kind": "json",
+        "metadata": "",
+        "name": "content/bar/market.json",
+        "userAdded": true
+      },
+      {
+        "file": "content/bar/traits.json",
+        "kind": "json",
+        "metadata": "",
+        "name": "content/bar/traits.json",
+        "userAdded": true
+      },
+      {
+        "file": "assets/sprites/fx.fog.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/fx.fog.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/fx.leaf.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/fx.leaf.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/icon.close.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/icon.close.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/icon.market.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/icon.market.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/icon.mood.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/icon.mood.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/placeable.candle.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/placeable.candle.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/placeable.lantern.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/placeable.lantern.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/weather.fog.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/weather.fog.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/weather.wind.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/weather.wind.png",
+        "userAdded": true,
+        "smoothed": false
       }
     ]
   },
@@ -5623,6 +5765,267 @@
               ]
             }
           ]
+        },
+        {
+          "name": "fx.fog",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/fx.fog.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fx.leaf",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/fx.leaf.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "icon.close",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/icon.close.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "icon.market",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/icon.market.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "icon.mood",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/icon.mood.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "placeable.candle",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/placeable.candle.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "placeable.lantern",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/placeable.lantern.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "weather.fog",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/weather.fog.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "weather.wind",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/weather.wind.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -7021,6 +7424,30 @@
           "includePosition": "last"
         },
         {
+          "resourceName": "src/modules/demand.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/modules/finance.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/modules/hiring.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/modules/lighting.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/modules/market.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/modules/rivals.js",
+          "includePosition": "last"
+        },
+        {
           "resourceName": "src/presentation/ui.js",
           "includePosition": "last"
         },
@@ -7098,6 +7525,14 @@
         },
         {
           "resourceName": "src/presentation/panels/research.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/presentation/lights.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/presentation/panels/market.js",
           "includePosition": "last"
         }
       ]

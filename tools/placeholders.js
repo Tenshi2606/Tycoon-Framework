@@ -125,6 +125,15 @@ all['weather.rain'] = cloud('ml', 'm').rect(4, 11, 1, 3, 'bl').rect(8, 12, 1, 3,
 all['weather.storm'] = cloud('m', 'k').rect(8, 9, 2, 3, 'yl').rect(6, 11, 3, 2, 'yl').rect(6, 13, 2, 2, 'y').rect(12, 11, 1, 3, 'bl');
 all['weather.snow'] = cloud('mh', 'ml').rect(4, 11, 2, 2, '#ffffff').rect(8, 13, 2, 2, '#ffffff').rect(11, 11, 2, 2, '#ffffff');
 all['weather.heat'] = I(16, 16).oval(8, 8, 6, 6, 'r').oval(8, 8, 4, 4, 'y').oval(8, 8, 2, 2, 'yl');
+all['weather.fog'] = I(16, 16).rect(2, 4, 10, 2, 'mh').rect(4, 7, 11, 2, 'ml').rect(1, 10, 11, 2, 'mh').rect(5, 13, 9, 1, 'ml');
+all['weather.wind'] = I(16, 16).rect(1, 5, 10, 1, 'mh').rect(10, 2, 1, 3, 'mh').rect(8, 2, 2, 1, 'mh').rect(1, 8, 13, 1, 'c').rect(13, 9, 1, 3, 'c').rect(11, 12, 2, 1, 'c').rect(3, 11, 6, 1, 'ml');
+all['fx.fog'] = I(48, 20).oval(24, 10, 22, 7, '#e8ecf2').oval(14, 9, 11, 8, '#f2f5f8').oval(33, 11, 12, 7, '#f2f5f8');
+all['fx.leaf'] = I(5, 4).rect(1, 0, 3, 2, 'y').rect(0, 1, 4, 2, 'y').px(4, 3, 'w').px(2, 1, 'yl');
+all['placeable.candle'] = I(32, 32).oval(16, 26, 7, 3, 'k').oval(16, 25, 6, 2, 'y').rect(12, 13, 8, 12, 'k').rect(13, 14, 6, 10, 'c').rect(13, 14, 2, 10, '#ffffff').rect(15, 10, 2, 4, 'k').oval(16, 8, 2, 4, 'y').rect(15, 7, 2, 4, 'yl');
+all['placeable.lantern'] = I(32, 32).oval(16, 29, 7, 2, 'k').rect(15, 14, 2, 15, 'm').block(10, 2, 12, 13, 'k', 'm', 'k').rect(12, 5, 8, 8, 'y').rect(14, 6, 4, 6, 'yl').rect(13, 0, 6, 2, 'k');
+all['icon.market'] = I(16, 16).rect(1, 14, 14, 1, 'c').rect(1, 2, 1, 13, 'c').rect(3, 10, 2, 2, 'rl').rect(5, 8, 2, 2, 'rl').rect(7, 9, 2, 2, 'yl').rect(9, 6, 2, 2, 'gl').rect(11, 4, 2, 2, 'gl').rect(12, 2, 3, 2, 'gl').rect(13, 2, 2, 4, 'gl');
+all['icon.mood'] = I(16, 16).oval(8, 8, 6, 6, 'k').oval(8, 8, 5, 5, 'yl').rect(5, 6, 2, 2, 'k').rect(9, 6, 2, 2, 'k').rect(5, 10, 1, 1, 'k').rect(6, 11, 4, 1, 'k').rect(10, 10, 1, 1, 'k');
+all['icon.close'] = (() => { const i = I(16, 16); for (let n = 3; n < 12; n++) i.rect(n, n, 2, 2, 'c').rect(13 - n + 1, n, 2, 2, 'c'); return i; })();
 all['fx.coin'] = I(6, 6).rect(1, 0, 4, 6, 'y').rect(0, 1, 6, 4, 'y').rect(2, 1, 2, 4, 'yl');
 all['fx.heart'] = I(7, 6).rect(0, 1, 7, 2, 'rl').rect(1, 0, 2, 1, 'rl').rect(4, 0, 2, 1, 'rl').rect(1, 3, 5, 1, 'rl').rect(2, 4, 3, 1, 'r').px(3, 5, 'r');
 all['fx.anger'] = I(7, 7).rect(2, 0, 1, 3, 'r').rect(0, 2, 3, 1, 'r').rect(4, 0, 1, 3, 'r').rect(4, 2, 3, 1, 'r').rect(2, 4, 1, 3, 'r').rect(0, 4, 3, 1, 'r').rect(4, 4, 1, 3, 'r').rect(4, 4, 3, 1, 'r');

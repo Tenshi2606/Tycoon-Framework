@@ -1,5 +1,5 @@
 // Validación de definiciones. La usan el arranque del juego y tools/validate.js.
-// Esquema: { campo: 'number' | 'string' | 'boolean' | 'size' | 'cells' | 'rect' | 'object' | 'effects' | 'ref:<tipo>' | 'amounts:<tipo>' | 'list:<registro de TF>' | 'refs:<tipo>' | 'range' | 'options' }, con '?' al final si es opcional.
+// Esquema: { campo: 'number' | 'signed' (admite negativos) | 'string' | 'boolean' | 'size' | 'cells' | 'rect' | 'object' | 'effects' | 'ref:<tipo>' | 'amounts:<tipo>' | 'list:<registro de TF>' | 'refs:<tipo>' | 'range' | 'options' }, con '?' al final si es opcional.
 (function () {
   'use strict';
   const TF = gdjs.TF;
@@ -13,6 +13,7 @@
   const check = function (rule, value, content) {
     const [kind, type] = rule.split(':');
     if (kind === 'number') return positive(value) ? '' : 'debe ser un número de 0 en adelante';
+    if (kind === 'signed') return typeof value === 'number' && isFinite(value) ? '' : 'debe ser un número';
     if (kind === 'string' || kind === 'boolean') return typeof value === kind ? '' : 'debe ser ' + kind;
     if (kind === 'size') return pair(value) && value[0] > 0 && value[1] > 0 ? '' : 'debe ser [ancho, alto] en celdas';
     if (kind === 'cells') return Array.isArray(value) && value.every(pair) ? '' : 'debe ser una lista de [x, y]';

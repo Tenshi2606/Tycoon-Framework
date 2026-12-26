@@ -7,6 +7,8 @@
     "upgrade.contracts": { "price": 150, "max": 3, "growth": 1.8, "effects": { "suppliers.discount": 0.1, "suppliers.speed": 0.25 }, "level": 2 },
     "upgrade.training": { "price": 140, "max": 4, "growth": 1.6, "effects": { "employees.speed": 0.1 }, "research": "research.management" },
     "upgrade.staff_room": { "price": 200, "max": 5, "growth": 1.5, "effects": { "employees.slots": 1 }, "level": 2 },
-    "upgrade.fame": { "price": 400, "max": 3, "growth": 2, "effects": { "sales.price": 0.05, "customers.rate": 0.05 }, "level": 4 }
+    "upgrade.fame": { "price": 400, "max": 3, "growth": 2, "effects": { "sales.price": 0.05, "customers.rate": 0.05 }, "level": 4 },
+    "upgrade.efficiency": { "price": 110, "max": 4, "growth": 1.5, "effects": { "finance.power": -0.15 } },
+    "upgrade.cold_room": { "price": 130, "max": 3, "growth": 1.5, "effects": { "inventory.spoil": -0.3 }, "level": 2 }
   }
 }

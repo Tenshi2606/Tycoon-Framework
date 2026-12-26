@@ -2,7 +2,8 @@
   "id": "bar",
   "content": ["content/bar/items.json", "content/bar/recipes.json", "content/bar/placeables.json", "content/bar/customers.json",
     "content/bar/employees.json", "content/bar/upgrades.json", "content/bar/areas.json", "content/bar/objectives.json",
-    "content/bar/roles.json", "content/bar/styles.json", "content/bar/weather.json", "content/bar/vfx.json", "content/bar/campaigns.json", "content/bar/incidents.json", "content/bar/research.json"],
+    "content/bar/roles.json", "content/bar/styles.json", "content/bar/weather.json", "content/bar/vfx.json", "content/bar/campaigns.json", "content/bar/incidents.json", "content/bar/research.json",
+    "content/bar/market.json", "content/bar/traits.json"],
   "language": "es",
   "languages": {
     "es": ["content/framework/es.json", "content/bar/es.json"],
@@ -28,7 +29,8 @@
     "Research.Unlocked": "game.ready",
     "Incidents.Happened": "game.order"
   },
-  "eventToasts": ["Suppliers.Arrived", "Progression.LevelUp", "Objectives.Completed", "Weather.Changed", "Weather.SeasonChanged", "Trends.Changed", "Contracts.Completed", "Contracts.Failed", "Research.Unlocked", "Loans.Repaid", "Loans.Late", "Boosts.Ended"],
+  "eventToasts": ["Suppliers.Arrived", "Progression.LevelUp", "Objectives.Completed", "Weather.Changed", "Weather.SeasonChanged", "Trends.Changed", "Contracts.Completed", "Contracts.Failed", "Research.Unlocked", "Loans.Repaid", "Loans.Late", "Boosts.Ended",
+    "Market.News", "Market.CycleChanged", "Rivals.Opened", "Rivals.Closed", "Rivals.Promo", "Rivals.Bought", "Finance.Taxed", "Finance.Late", "Inventory.Spoiled", "Employees.Quit"],
   "eventVfx": {
     "Customers.Paid": ["vfx.coins", "vfx.hearts"],
     "Customers.Left": ["vfx.angry"],
@@ -39,7 +41,8 @@
     "Employees.Improved": ["vfx.skill"],
     "Agents.Rescued": ["vfx.dust"],
     "Progression.LevelUp": ["vfx.celebrate"],
-    "Contracts.Completed": ["vfx.celebrate"]
+    "Contracts.Completed": ["vfx.celebrate"],
+    "Rivals.Bought": ["vfx.celebrate"]
   },
   "modules": {
     "Clock": { "config": { "ticksPerSecond": 10, "minutesPerTick": 0.25, "speeds": [0, 1, 2, 4], "startMinute": 1080 } },
@@ -59,10 +62,17 @@
     },
     "Inventory": { "config": { "capacity": 50, "start": { "item.beer": 15 } } },
     "Suppliers": { "config": { "deliverySeconds": 5 } },
+    "Market": { "config": { "supply": 80, "elasticity": 0.6, "recovery": 0.6, "shockChance": 0.35 } },
     "Expansion": {},
     "Menu": { "config": { "maxFactor": 2.5 } },
     "Cleaning": { "config": { "chance": 0.4 } },
     "Employees": { "config": { "slots": 3 } },
+    "Hiring": {
+      "config": {
+        "candidates": 4, "traits": [1, 2], "search": 15,
+        "names": ["Alba", "Bruno", "Carla", "Dani", "Elena", "Fran", "Gala", "Hugo", "Inés", "Joel", "Kira", "Leo", "Marta", "Nico", "Olga", "Pau", "Quique", "Rita", "Saúl", "Tina", "Unai", "Vera", "Yago", "Zoe"]
+      }
+    },
     "Owner": { "config": { "at": [5, 1] } },
     "Company": {
       "config": {
@@ -72,6 +82,20 @@
       }
     },
     "Weather": { "config": { "hours": [2, 4] } },
+    "Lighting": {
+      "config": {
+        "day": [[0, 0.12, "90;100;170"], [360, 0.35, "255;180;150"], [540, 1, "255;250;240"], [1080, 0.75, "255;215;170"], [1170, 0.4, "235;140;130"], [1260, 0.18, "110;115;190"], [1440, 0.12, "90;100;170"]],
+        "indoor": 0.4, "windows": 0.35, "comfort": 0.5, "weight": 16
+      }
+    },
+    "Demand": {
+      "config": {
+        "hours": [[1080, -0.25], [1170, 0.05], [1260, 0.3], [1350, 0.1], [1440, -0.35]],
+        "week": [-0.1, -0.1, 0, 0, 0.15, 0.25, 0.05]
+      }
+    },
+    "Rivals": {},
+    "Finance": { "config": { "rent": 14, "perCell": 0.1, "powerPrice": 1, "tax": 0.15, "taxDays": 7 } },
     "Boosts": {},
     "Campaigns": {},
     "Incidents": { "config": { "chance": 0.5, "firstDay": 2 } },
@@ -91,7 +115,7 @@
     "Orders": {},
     "Agents": { "config": { "cellsPerSecond": 2.5 } },
     "Customers": { "config": { "spawnSeconds": 7, "chooseSeconds": 2, "startReputation": 50, "reputationWeight": 0.08, "ambienceMax": 20 } },
-    "Business": { "config": { "openMinute": 1080, "closeMinute": 1440, "dailyCost": 40 } },
+    "Business": { "config": { "openMinute": 1080, "closeMinute": 1440, "dailyCost": 0 } },
     "Statistics": { "config": { "keepDays": 14 } }
   }
 }

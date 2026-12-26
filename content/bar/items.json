@@ -1,12 +1,12 @@
 {
   "items": {
-    "item.beer": { "price": 2, "pack": 10 },
-    "item.lemon": { "price": 1, "pack": 10 },
-    "item.sugar": { "price": 1, "pack": 10 },
-    "item.coffee_beans": { "price": 1, "pack": 10 },
-    "item.rum": { "price": 4, "pack": 5 },
-    "item.mint": { "price": 1, "pack": 10 },
-    "item.wine": { "price": 5, "pack": 5, "research": "research.cocktails" },
-    "item.cocoa": { "price": 1, "pack": 10, "research": "research.hot_drinks" }
+    "item.beer": { "price": 2, "pack": 10, "supply": 140 },
+    "item.lemon": { "price": 1, "pack": 10, "supply": 90, "spoils": 0.1 },
+    "item.sugar": { "price": 1, "pack": 10, "supply": 120 },
+    "item.coffee_beans": { "price": 1, "pack": 10, "supply": 90 },
+    "item.rum": { "price": 4, "pack": 5, "supply": 40 },
+    "item.mint": { "price": 1, "pack": 10, "supply": 60, "spoils": 0.15 },
+    "item.wine": { "price": 5, "pack": 5, "supply": 40, "research": "research.cocktails" },
+    "item.cocoa": { "price": 1, "pack": 10, "supply": 70, "research": "research.hot_drinks" }
   }
 }

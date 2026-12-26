@@ -1,6 +1,7 @@
 // Building: muebles y estaciones colocados en la cuadrícula. Un mueble nuevo es una entrada en "placeables".
 //   seats: celdas (dentro del mueble) donde se sienta alguien. station: qué tipo de recetas prepara.
 //   storage y ambience: números que suman todos los muebles colocados (Building.Sum).
+//   power: consumo eléctrico al día (lo cobra Finance). light: radio que alumbra, en celdas, y lightColor (lo usa Lighting).
 //   rest: energía por segundo que recupera el personal ahí. walkable: se puede pasar (puertas, alfombras).
 //   joins: se une a los de su clase (muros); con otro justo debajo usa el dibujo "<id>.top".
 //   rotates: se puede girar 90 grados (rot 1); su dibujo girado es "<id>.side".
@@ -8,7 +9,7 @@
   'use strict';
   const TF = gdjs.TF;
   TF.contentType('placeables', {
-    category: 'string', price: 'number', size: 'size', rotates: 'boolean?', seats: 'cells?', station: 'string?', storage: 'number?', ambience: 'number?',
+    category: 'string', price: 'number', size: 'size', rotates: 'boolean?', seats: 'cells?', station: 'string?', storage: 'number?', ambience: 'number?', power: 'number?', light: 'number?', lightColor: 'string?',
     rest: 'number?', walkable: 'boolean?', joins: 'boolean?',
   });
   const turn = ([x, y], rot) => (rot ? [y, x] : [x, y]);

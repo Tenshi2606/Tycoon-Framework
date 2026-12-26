@@ -11,6 +11,8 @@
     "objective.expand": { "event": "Expansion.Bought", "count": 1, "cash": 150, "xp": 40 },
     "objective.staff": { "query": "Employees.Slots", "count": 5, "cash": 150, "xp": 40, "level": 2 },
     "objective.mojitos": { "event": "Orders.Served", "match": { "recipe": "recipe.mojito" }, "count": 25, "cash": 250, "xp": 60, "level": 2 },
-    "objective.rich": { "query": "Economy.Cash", "count": 3000, "cash": 500, "xp": 100, "level": 3 }
+    "objective.rich": { "query": "Economy.Cash", "count": 3000, "cash": 500, "xp": 100, "level": 3 },
+    "objective.share": { "query": "Rivals.Share", "count": 60, "cash": 300, "xp": 60, "level": 2 },
+    "objective.branch": { "event": "Rivals.Bought", "count": 1, "cash": 400, "xp": 120, "level": 3 }
   }
 }

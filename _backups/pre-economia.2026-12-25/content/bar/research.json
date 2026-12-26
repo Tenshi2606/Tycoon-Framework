@@ -1,0 +1,9 @@
+{
+  "research": {
+    "research.hot_drinks": { "cost": 20 },
+    "research.cocktails": { "cost": 35 },
+    "research.comfort": { "cost": 30 },
+    "research.brand": { "cost": 50, "needs": "research.comfort" },
+    "research.management": { "cost": 70, "needs": "research.comfort" }
+  }
+}

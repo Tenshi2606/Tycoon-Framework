@@ -16,15 +16,23 @@
   TF.panel('stats', {
     icon: 'icon.stats', needs: ['Statistics'],
     draw(ctx, x, y) {
-      const { ui, rt } = ctx, today = rt.app.query('Statistics.Today');
-      ui.text(t('ui.today'), x, y, { color: C.accent });
-      V.day(ctx, today, x, y + 26, V.WIDTH);
-      ui.text(t('ui.expense_list'), x, y + 184, { color: C.accent });
+      const { ui, rt } = ctx, today = rt.app.query('Statistics.Today'), view = V.choice(ctx, x, y, 'stats', [['today', t('ui.today')], ['history', t('ui.last_days')]]);
+      y += 40;
+      if (view === 'history') {
+        const days = rt.app.query('Statistics.History').slice(-10), net = (d) => V.sum(d.income) - V.sum(d.expenses), most = Math.max(1, ...days.map((d) => Math.abs(net(d)))), step = Math.floor((ui.height - y - 20) / 10);
+        days.reverse().forEach((d, i) => {
+          const n = net(d), h = Math.min(34, step - 4), top = y + i * Math.min(38, step);
+          ui.box(x, top, V.WIDTH, h, C.panelLight);
+          ui.box(x, top, Math.max(2, (V.WIDTH * Math.abs(n)) / most), h, n < 0 ? C.bad : C.good, 110);
+          ui.text(t('ui.day_line', { day: d.day, n: Math.round(n) }), x + 8, top + h / 2 - 7, { size: 13 });
+          ui.text(d.satisfaction + '%', x, top + h / 2 - 7, { size: 13, width: V.WIDTH - 8, align: 'right', color: C.accent });
+        });
+        return;
+      }
+      V.day(ctx, today, x, y, V.WIDTH);
+      ui.text(t('ui.expense_list'), x, y + 156, { color: C.accent });
       const spent = Object.keys(today.expenses).sort((a, b) => today.expenses[b] - today.expenses[a]);
-      lines(ui, x, y + 210, V.WIDTH, spent.map((k) => [t('reason.' + k), V.money(today.expenses[k])]));
-      const top = y + 220 + spent.length * 24;
-      ui.text(t('ui.last_days'), x, top, { color: C.accent });
-      rt.app.query('Statistics.History').slice(-5).reverse().forEach((d, i) => ui.text(t('ui.day_line', { day: d.day, n: Math.round(V.sum(d.income) - V.sum(d.expenses)) }), x, top + 26 + i * 22, { size: 14 }));
+      lines(ui, x, y + 180, V.WIDTH, spent.slice(0, Math.floor((ui.height - y - 184) / 24)).map((k) => [t('reason.' + k), V.money(today.expenses[k])]));
     },
   });
 })();

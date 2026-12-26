@@ -5,7 +5,7 @@ const { TF, loadProfile } = require('./lib');
 const { profile, content } = loadProfile('content/bar/profile.json');
 const copy = (v) => JSON.parse(JSON.stringify(v));
 // Partida sin lo que añade azar o hace el trabajo solo, para probar cada regla por separado. fullApp es el juego tal cual.
-const QUIET = ['Owner', 'Weather', 'Incidents', 'Trends'];
+const QUIET = ['Owner', 'Weather', 'Incidents', 'Trends', 'Market', 'Demand', 'Rivals', 'Lighting'];
 const newApp = (seed, change) => { const p = copy(profile); QUIET.forEach((id) => { p.modules[id].enabled = false; }); if (change) change(p); return TF.createApp(p, content, seed === undefined ? 1 : seed); };
 const fullApp = (seed, setup, change) => { const p = copy(profile); if (change) change(p); return TF.createApp(p, content, seed === undefined ? 1 : seed, setup); };
 const code = (app, name, args) => app.call(name, args).code;
@@ -266,7 +266,7 @@ const tests = {
   },
   'cada módulo opcional se puede quitar sin romper la jornada'() {
     Object.keys(profile.modules).filter((id) => !Object.keys(profile.modules).some((o) => TF.modules[o].requires.indexOf(id) >= 0) && id !== 'Business').concat(['Employees', 'Boosts']).forEach((id) => {
-      const off = [id, ...{ Employees: ['Owner'], Boosts: ['Campaigns'] }[id] || []];
+      const off = [id, ...{ Employees: ['Owner', 'Hiring'],Boosts: ['Campaigns'] }[id] || []];
       const app = fullApp(4, { role: 'role.director' }, (p) => { off.forEach((o) => { p.modules[o].enabled = false; }); });
       assert.strictEqual(app.errors.length, 0, id);
       app.call('Business.Open');
@@ -305,6 +305,12 @@ const tests = {
     assert.strictEqual(app.query('Employees.List').find((e) => e.id === who).type, 'employee.waiter');
     assert.strictEqual(code(app, 'Owner.Order', { task: 'restock', ref: 1 }), 'ERR_NOBODY');
     assert.strictEqual(code(app, 'Owner.Walk', { x: 5, y: 5 }), 'ERR_NOBODY');
+  },
+  'un camarero sin barman también atiende las mesas'() {
+    const app = fullApp(3, { role: 'role.director' });
+    app.call('Employees.Fire', { id: app.query('Employees.List').find((e) => e.type === 'employee.bartender').id });
+    day(app, (a) => { const p = a.query('Incidents.Pending'); if (p) a.call('Incidents.Choose', { option: content.incidents[p].options.find((o) => !(o.cash < 0)).id }); });
+    assert(app.query('Statistics.History')[0].happy > 8, 'atendidos: ' + app.query('Statistics.History')[0].happy);
   },
   'el personal se cansa, descansa en el sofá y se forma pagando'() {
     const app = rich(2), id = hire(app, 'employee.waiter'), me = () => app.query('Employees.List')[0];
@@ -441,6 +447,153 @@ const tests = {
     ['customers.rate', 'customers.patience', 'ambience'].forEach((s) => assert.strictEqual(b.bonus(s), app.bonus(s), s));
     ticks(app, 400); ticks(b, 400);
     same(b.snapshot(), app.snapshot());
+  },
+  'comprar mucho sube el precio y el mercado se recupera; una noticia cambia la oferta'() {
+    const app = rich(5, (p) => { p.modules.Market.enabled = true; p.modules.Market.config.shockChance = 0; p.modules.Market.config.noise = 0; p.modules.Inventory.config.capacity = 1000; });
+    const f = () => app.query('Market.Factor', 'item.beer'), start = f(), cost = app.query('Suppliers.Cost', 'item.beer');
+    for (let i = 0; i < 8; i++) assert.strictEqual(code(app, 'Suppliers.Buy', { item: 'item.beer' }), 'OK');
+    const high = f();
+    assert(high > start * 1.3 && app.query('Suppliers.Cost', 'item.beer') > cost, start + ' -> ' + high);
+    ticks(app, 100, store);
+    day(app, play); day(app, play);
+    assert(f() < high * 0.85, 'se recupera: ' + f());
+    const snap = copy(app.snapshot());
+    snap.modules.Market.state.shock = 'shock.beer_strike'; snap.modules.Market.state.shockLeft = 5;
+    const calm = f();
+    app.restore(snap);
+    day(app, play); day(app, play);
+    assert(f() > calm * 1.2, 'huelga: ' + calm + ' -> ' + f());
+  },
+  'la demanda cambia con la hora y la carta repetida cansa'() {
+    const app = newApp(2, (p) => { p.modules.Demand.enabled = true; });
+    assert(app.query('Demand.At', 1260) > app.query('Demand.At', 1085));
+    const before = app.query('Demand.Appetite', 'recipe.beer');
+    day(app, play);
+    const after = app.query('Demand.Appetite', 'recipe.beer');
+    assert(after < before && after >= 0.4);
+    ticks(app, 5);
+    assert.strictEqual(app.bonus('customers.rate'), app.query('Demand.Rate'));
+  },
+  'los rivales reaccionan, cierran sin dinero y se pueden comprar'() {
+    const app = rich(6, (p) => { p.modules.Rivals.enabled = true; }), one = () => app.query('Rivals.List').find((r) => r.id === 'rival.tavern'), share = app.query('Rivals.Share');
+    app.call('Menu.SetPrice', { recipe: 'recipe.beer', price: 16 });
+    assert(app.query('Rivals.Share') < share, 'caro: menos parte');
+    app.call('Menu.SetPrice', { recipe: 'recipe.beer', price: 4 });
+    assert(app.query('Rivals.Share') > share, 'barato: más parte');
+    const price = one().price;
+    for (let i = 0; i < 6; i++) day(app, play);
+    assert(one().price < price || one().wait || one().quality > 34, 'reacciona');
+    const snap = copy(app.snapshot());
+    Object.assign(snap.modules.Rivals.state.list[0], { cash: -500, wait: 0 });
+    app.restore(snap);
+    day(app, play);
+    assert(one().wait > 0, 'cierra');
+    const open = app.query('Rivals.List').find((r) => !r.wait);
+    assert.strictEqual(code(app, 'Rivals.Buy', { id: open.id }), 'OK');
+    assert.strictEqual(code(app, 'Rivals.Buy', { id: open.id }), 'ERR_WRONG_STATUS');
+    day(app, play);
+    assert(app.query('Statistics.History').slice(-1)[0].income.branches > 0);
+  },
+  'alquiler, luz e impuestos se pagan; lo que falta es deuda y nunca hay caja negativa'() {
+    const app = newApp(3, (p) => { p.modules.Finance.config.taxDays = 1; });
+    day(app, play);
+    const spent = app.query('Statistics.History')[0].expenses;
+    assert(spent.rent > 0 && spent.power === 3 && spent.taxes > 0, JSON.stringify(spent));
+    app.call('Economy.Debit', { amount: app.query('Economy.Cash') });
+    app.call('Business.Open'); app.call('Business.Close');
+    ticks(app, 5);
+    const debt = app.query('Finance.Debt');
+    assert(debt > 0 && app.query('Economy.Cash') === 0);
+    app.call('Economy.Credit', { amount: 5000, reason: 'loan' });
+    app.call('Business.Open'); app.call('Business.Close');
+    ticks(app, 5);
+    assert.strictEqual(app.query('Finance.Debt'), 0);
+  },
+  'los candidatos traen rasgos que cambian a cada uno, y el ánimo decide si se queda'() {
+    const app = rich(8), list = () => app.query('Hiring.List');
+    assert.strictEqual(list().length, 4);
+    for (let i = 0; i < 40; i++) {
+      list().forEach((c) => c.traits.forEach((id) => assert(!c.traits.some((o) => (content.traits[id].against || []).indexOf(o) >= 0), c.traits.join())));
+      assert.strictEqual(code(app, 'Hiring.Search'), 'OK');
+    }
+    const c = list()[0], wage = app.query('Employees.Wages');
+    assert.strictEqual(code(app, 'Hiring.Hire', { id: c.id }), 'OK');
+    assert.strictEqual(app.query('Employees.Wages') - wage, c.wage);
+    assert.strictEqual(list().length, 3);
+    const speed = (traits) => { const a = rich(9), id = a.call('Employees.Hire', { type: 'employee.waiter', traits }).value; a.call('Employees.Walk', { id, x: 10, y: 5 }); return a.query('Agents.Get', id).speed; };
+    assert(speed(['trait.fast']) > speed([]) && speed([]) > speed(['trait.slow']));
+    app.call('Employees.Hire', { type: 'employee.waiter', traits: ['trait.tidy'] });
+    assert(app.bonus('cleaning.dirt') < 0);
+    const e = app.query('Employees.List')[0], snap = copy(app.snapshot());
+    snap.modules.Employees.state.list.forEach((o) => { o.mood = 0; o.traits = []; });
+    app.restore(snap);
+    assert.strictEqual(app.bonus('cleaning.dirt'), 0);
+    assert.strictEqual(code(app, 'Employees.Raise', { id: e.id }), 'OK');
+    assert(app.query('Employees.List')[0].mood === 25 && app.query('Employees.List')[0].wage > e.wage);
+    for (let i = 0; i < 8; i++) { app.restore(Object.assign(copy(app.snapshot()), {})); const s = copy(app.snapshot()); s.modules.Employees.state.list.forEach((o) => { o.mood = 0; }); app.restore(s); day(app, play); }
+    assert.strictEqual(app.query('Employees.Staff'), 0, 'sin ánimo se marchan');
+  },
+  'a quien mandas andar llega antes de volver a buscar trabajo'() {
+    const app = fullApp(2, { role: 'role.owner' }), id = app.query('Owner.Id');
+    app.call('Suppliers.Buy', { item: 'item.beer' });
+    ticks(app, 52);
+    app.call('Owner.Walk', { x: 14, y: 7 });
+    ticks(app, 5);
+    assert(!app.query('Employees.List')[0].job, 'sigue andando');
+    ticks(app, 200);
+    assert(app.query('Agents.Get', id) && !app.query('Suppliers.Boxes').length, 'después guarda la caja');
+  },
+  'de noche hay menos luz, una lámpara la mejora y un sitio iluminado gusta más'() {
+    const app = rich(4, (p) => { p.modules.Lighting.enabled = true; p.modules.Clock.config.startMinute = 1400; }), at = [4, 2], dark = app.query('Lighting.At', at);
+    assert.strictEqual(code(app, 'Building.Place', { def: 'placeable.candle', x: 4, y: 1 }), 'OK');
+    assert(app.query('Lighting.At', at) > dark + 0.2);
+    assert(app.query('Lighting.Comfort', at) > 0 && app.query('Lighting.Comfort', [15, 7]) <= 0);
+    assert(rich(4, (p) => { p.modules.Lighting.enabled = true; }).query('Lighting.Sky').level > app.query('Lighting.Sky').level);
+  },
+  'lo que caduca se estropea al cerrar'() {
+    const app = rich(1);
+    app.call('Inventory.Add', { item: 'item.lemon', qty: 20 });
+    day(app, play);
+    assert.strictEqual(app.query('Inventory.Count', 'item.lemon'), 18);
+  },
+  'una partida de la 0.4 con personal se carga con ánimo, sueldo y rasgos'() {
+    const old = copy(fullApp(5, { role: 'role.director' }).snapshot());
+    ['Market', 'Demand', 'Rivals', 'Finance', 'Hiring', 'Lighting'].forEach((id) => { delete old.modules[id]; });
+    old.modules.Employees.version = 2;
+    old.modules.Employees.state.list.forEach((e) => { ['traits', 'wage', 'mood', 'walking'].forEach((k) => { delete e[k]; }); });
+    const app = fullApp(6);
+    assert.strictEqual(app.restore(old).code, 'OK');
+    assert.strictEqual(app.query('Employees.Wages'), 50);
+    assert(app.query('Hiring.List').length && app.query('Finance.Tax').days === 7);
+    day(app, (a) => { const p = a.query('Incidents.Pending'); if (p) a.call('Incidents.Choose', { option: content.incidents[p].options.find((o) => !(o.cash < 0)).id }); });
+    assert(app.query('Statistics.History')[0].happy > 5);
+  },
+  'pulsar de todo al azar durante varios días no rompe nada'() {
+    for (let seed = 1; seed <= 4; seed++) {
+      const errors = TF.log.errors, app = fullApp(seed, { role: seed % 2 ? 'role.owner' : 'role.director' }), q = app.query, r = (n) => Math.floor(Math.abs(Math.sin(++count * 12.9898 + seed) * 43758.5453) % 1 * n), any = (list) => list[r(list.length)];
+      let count = 0;
+      const keys = (type) => any(Object.keys(content[type])), who = () => (any(q('Employees.List')) || {}).id, cell = () => ({ x: r(24) - 4, y: r(16) - 4 });
+      app.call('Economy.Credit', { amount: 3000, reason: 'loan' });
+      const acts = [
+        () => ['Business.Open'], () => (r(20) ? ['Business.Open'] : ['Business.Close']), () => ['Suppliers.Buy', { item: keys('items') }], () => ['Suppliers.SetRule', { item: keys('items'), min: r(20) }],
+        () => ['Building.Place', { def: keys('placeables'), rot: r(2), ...cell() }], () => ['Building.Move', { id: (any(q('Building.Objects')) || {}).id, rot: r(2), ...cell() }], () => (r(6) ? ['Clock.SetSpeed', { speed: 1 }] : ['Building.Remove', { id: (any(q('Building.Objects')) || {}).id }]),
+        () => ['Hiring.Hire', { id: (any(q('Hiring.List')) || {}).id }], () => (r(5) ? ['Employees.Raise', { id: who() }] : ['Employees.Fire', { id: who() }]), () => ['Employees.SetZone', { id: who(), zone: r(2) ? [r(10), r(5), 5, 4] : null }], () => ['Employees.SetAuto', { id: who(), auto: r(4) > 0 }],
+        () => ['Employees.Train', { id: who() }], () => ['Owner.Walk', cell()], () => ['Upgrades.Buy', { id: keys('upgrades') }], () => ['Expansion.Buy', { id: keys('areas') }], () => ['Menu.SetPrice', { recipe: keys('recipes'), price: 1 + r(25) }], () => ['Menu.SetEnabled', { recipe: keys('recipes'), enabled: r(4) > 0 }],
+        () => ['Campaigns.Start', { id: keys('campaigns') }], () => ['Loans.Take', { id: keys('loans') }], () => ['Loans.Repay'], () => ['Contracts.Accept', { id: any(q('Contracts.Offers')) }], () => ['Research.Unlock', { id: keys('research') }], () => ['Company.SetStyle', { id: keys('styles') }], () => ['Rivals.Buy', { id: keys('rivals') }],
+        () => { const o = any(q('Orders.List')); return ['Owner.Order', { task: r(2) ? 'prepare' : 'serve', ref: o && o.id }]; }, () => { const p = q('Incidents.Pending'); return ['Incidents.Choose', { option: p && any(content.incidents[p].options).id }]; },
+      ];
+      for (let i = 0; i < 9000; i++) {
+        app.tick();
+        if (i % 6 === 0) { const [name, args] = any(acts)(); app.call(name, args); }
+        if (i % 500) continue;
+        const text = JSON.stringify(app.snapshot());
+        assert(q('Economy.Cash') >= 0 && !/:null|NaN/.test(text.replace(/"(seat|zone|job|at)":null/g, '')), 'semilla ' + seed + ', tick ' + i + ': ' + (text.match(/.{60}:null.{20}/) || [''])[0]);
+        const again = fullApp(99);
+        assert.strictEqual(again.restore(JSON.parse(text)).code, 'OK');
+      }
+      assert(q('Clock.Day') > 2, 'avanza: día ' + q('Clock.Day'));
+      assert.strictEqual(TF.log.errors, errors, (TF.log.entries.filter((e) => e.level === 'error').pop() || {}).text);
+    }
   },
   'el reloj respeta pausa y velocidad'() {
     const app = newApp();

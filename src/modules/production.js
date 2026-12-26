@@ -24,7 +24,7 @@
       Start({ recipe, ref, station }, m) {
         const code = canStart(m, recipe);
         if (code !== 'OK') return m.fail(code);
-        const def = m.data('recipes')[recipe], total = m.query('Clock.Ticks', def.seconds / (1 + m.bonus('production.speed')));
+        const def = m.data('recipes')[recipe], total = m.query('Clock.Ticks', def.seconds / Math.max(0.2, 1 + m.bonus('production.speed')));
         const list = free(m, def.station), at = station ? list.find((s) => s.id === station) : list[0];
         if (!at) return m.fail('ERR_STATION_BUSY');
         m.call('Inventory.Remove', { items: def.ingredients });

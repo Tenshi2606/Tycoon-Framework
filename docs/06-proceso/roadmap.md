@@ -6,13 +6,13 @@
 | Propósito | Ordenar las fases respetando dependencias técnicas. |
 | Alcance | Desde la documentación hasta el primer juego. Sin fechas: se avanza por criterios de salida. |
 
-## Estado a 2026-12-24
+## Estado a 2026-12-25
 
 | Hecho | Siguiente |
 |---|---|
-| Core y 29 módulos en JavaScript, con pruebas automáticas | Probar en el editor y ajustar el equilibrio jugando |
+| Core y 35 módulos en JavaScript, con pruebas automáticas | Probar en el editor y ajustar el equilibrio jugando |
 | Intro, menú, opciones, dos idiomas, guardado | Probar la zona de trabajo y los empleados en partidas largas |
-| Empleados, almacén, mejoras, niveles, objetivos, ampliaciones y cámara; en v0.4.0, dueño, creación del negocio, muros, clima, efectos, investigación, préstamos, encargos y sucesos | Arte definitivo, música de juego y exportación de escritorio |
+| Empleados, almacén, mejoras, niveles, objetivos, ampliaciones y cámara; en v0.4.0, dueño, creación del negocio, muros, clima, efectos, investigación, préstamos, encargos y sucesos; en v0.5.0, mercado, demanda, rivales, cuentas, candidatos con rasgos, iluminación y control táctil | Probar en un teléfono, arte definitivo, música de juego y exportación de escritorio |
 
 Las fases 3 a 6 se construyeron juntas, por petición del usuario. La tabla de abajo es el plan original.
 

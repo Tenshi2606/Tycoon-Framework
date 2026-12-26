@@ -3,6 +3,13 @@
   'use strict';
   const TF = gdjs.TF, t = TF.t, C = TF.theme;
   const V = Object.assign(TF.view, {
+    // Medidas según la pantalla; se llama al empezar cada fotograma. s.open: el panel lateral está abierto.
+    layout({ ui, s }) {
+      const side = s.open ? 256 : 0;
+      if (s.side !== undefined && side !== s.side) s.cam.x += (s.side - side) / 2 / s.cam.zoom; // el local no salta al abrir o cerrar el panel
+      s.side = V.SIDE = side;
+      V.BOTTOM = ui.compact ? 58 : 80;
+    },
     TOP: 48, SIDE: 256, BOTTOM: 80, WIDTH: 232, // WIDTH: ancho útil de un panel
     money: (n) => t('ui.money', { n: Math.round(n) }),
     sum: (map) => Object.values(map).reduce((a, b) => a + b, 0),
@@ -32,7 +39,9 @@
     // { "customers.rate": 0.15 } -> "+15 % clientes"
     effects: (map) => Object.keys(map).map((id) => (map[id] < 0 ? '' : '+') + (TF.stats[id] === 'percent' ? Math.round(map[id] * 100) + '%' : map[id]) + ' ' + t('stat.' + id)).join('\n'),
     // Lista por páginas. row(id, y) dibuja una fila.
-    pages({ ui, s }, x, y, ids, perPage, height, row) {
+    // perPage: filas como mucho; si la pantalla es baja, las que quepan. reserve: píxeles que hay que dejar libres abajo.
+    pages({ ui, s }, x, y, ids, most, height, row, reserve) {
+      const room = ui.height - 6 - (reserve || 0) - y, perPage = Math.max(1, Math.min(most, Math.floor((ids.length * height <= room + 6 ? room + 6 : room - 34) / height)));
       const last = Math.max(0, Math.ceil(ids.length / perPage) - 1), page = Math.min(s.page, last);
       ids.slice(page * perPage, (page + 1) * perPage).forEach((id, i) => row(id, y + i * height, i));
       if (last < 1) return;

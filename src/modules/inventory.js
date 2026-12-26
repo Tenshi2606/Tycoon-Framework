@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   const TF = gdjs.TF;
-  TF.contentType('items', { price: 'number', pack: 'number' }); // price por unidad; pack = unidades por compra
+  TF.contentType('items', { price: 'number', pack: 'number', supply: 'number?', spoils: 'number?' });
+  // price por unidad; pack = unidades por compra; supply: lo que hay en el mercado (Market); spoils: parte que se estropea cada día
+  TF.stat('inventory.spoil', 'percent');
   const used = (m) => Object.values(m.state.stock).reduce((a, b) => a + b, 0);
   TF.stat('inventory.capacity', 'number');
   const capacity = (m) => m.cfg.capacity + m.bonus('inventory.capacity') + (m.active('Building') ? m.query('Building.Sum', 'storage') : 0);
@@ -19,6 +21,16 @@
         m.warn('Se quita ' + id + ' de la partida: ya no existe');
         delete m.state.stock[id];
       });
+    },
+    on: {
+      'Business.DayEnded'(d, m) {
+        Object.keys(m.state.stock).forEach((item) => {
+          const qty = Math.floor(m.state.stock[item] * (m.data('items')[item].spoils || 0) * Math.max(0, 1 + m.bonus('inventory.spoil')));
+          if (!qty) return;
+          m.state.stock[item] -= qty;
+          m.emit('Spoiled', { item, qty });
+        });
+      },
     },
     commands: {
       Add({ item, qty }, m) {

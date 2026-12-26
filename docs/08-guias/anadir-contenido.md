@@ -42,6 +42,10 @@ Si has añadido archivos (dibujos, sonidos, JSON o JavaScript), regístralos ant
 | Efecto visual | `vfx.json` | `"vfx.bubbles": { "sprite": "fx.smoke", "count": 6, "life": [0.5, 1], "speed": [10, 30], "angle": [250, 290] }` |
 | Campaña | `campaigns.json`, en `campaigns` | `"campaign.tv": { "price": 600, "days": 4, "effects": { "customers.rate": 0.6 } }` |
 | Suceso | `incidents.json` | `"incident.power_cut": { "weight": 2, "options": [{ "id": "generator", "cash": -70 }, { "id": "candles", "reputation": 2 }] }` |
+| Rasgo del personal | `traits.json` | `"trait.strong": { "speed": 0.1, "wage": 0.1, "against": ["trait.clumsy"] }` |
+| Noticia del mercado | `market.json`, en `shocks` | `"shock.mint_plague": { "weight": 2, "days": 3, "supply": { "item.mint": 0.3 } }` |
+| Ciclo económico | `market.json`, en `cycles` | `"cycle.tourism": { "weight": 2, "days": [3, 5], "effects": { "customers.rate": 0.2 } }` |
+| Rival | `market.json`, en `rivals` | `"rival.pub": { "quality": 50, "price": 1.1, "cash": 500, "from": 6, "income": 40 }` |
 | Investigación | `research.json` | `"research.snacks": { "cost": 25, "needs": "research.comfort" }` |
 
 - `price` es el coste por unidad en productos y el precio de venta en recetas. `pack` es cuántas unidades se compran juntas.
@@ -51,7 +55,11 @@ Si has añadido archivos (dibujos, sonidos, JSON o JavaScript), regístralos ant
 - `level` y `research` funcionan en cualquier definición: no está disponible hasta ese nivel o hasta terminar esa investigación.
 - `weight` es la frecuencia con la que aparece un cliente. `patience` y `consume` son segundos a velocidad x1. `tip` es la propina: 0.1 es un 10 %.
 - `tasks` de un empleado va por prioridad. Existen `prepare`, `serve`, `restock` y `clean`. Descansar lo hacen todos si hay un mueble con `rest`.
-- `growth` multiplica el precio de una mejora en cada compra. `effects` admite `customers.rate`, `customers.patience`, `ambience`, `production.speed`, `inventory.capacity`, `suppliers.discount`, `suppliers.speed`, `employees.speed`, `employees.slots`, `cleaning.dirt` y `sales.price`. Sirven igual en mejoras, estilos, tiempo, campañas, sucesos y dificultades.
+- Más campos de un mueble: `light` (radio de luz en celdas), `lightColor` (como `"255;200;120"`) y `power` (gasto de luz al día).
+- `spoils` en un producto es la parte que se estropea cada noche: 0.1 es un 10 %. `budget` en un cliente es lo que está dispuesto a pagar respecto al precio recomendado.
+- En un rasgo, `speed`, `effort` (cansancio), `learn` y `wage` son partes: 0.1 es un 10 % más. `effects` vale para todo el local y `against` son rasgos incompatibles.
+- En `supply`, 0.3 deja el 30 % de lo normal y 2 el doble. En un rival, `quality` va de 0 a 100, `price` 1 es el precio recomendado, `from` es el día en que abre e `income` lo que da cada día si lo compras.
+- `growth` multiplica el precio de una mejora en cada compra. `effects` admite `customers.rate`, `customers.patience`, `ambience`, `production.speed`, `inventory.capacity`, `suppliers.discount`, `suppliers.speed`, `employees.speed`, `employees.slots`, `cleaning.dirt`, `sales.price`, `market.prices`, `customers.budget`, `inventory.spoil`, `finance.rent` y `finance.power`. Sirven igual en mejoras, estilos, tiempo, campañas, sucesos y dificultades.
 - `rect` de una ampliación es columna, fila, ancho y alto en celdas. Debe tocar el local.
 - Un objetivo cuenta un evento (`event`) o mira un valor (`query`, como `Economy.Cash`). `match` filtra el evento y `field` suma un campo en lugar de contar uno.
 
@@ -93,6 +101,8 @@ Tamaños originales: 32x32 por celda. El juego los muestra al doble. Para sustit
 ## Reglas del juego
 
 `profile.json` tiene los valores: dinero inicial, tamaño del local, puerta, horario, coste diario, muebles iniciales, frecuencia de clientes, plantilla máxima, tiempo de entrega, experiencia por nivel y por evento. Con `"enabled": false` se desactiva un módulo que nadie necesite, como `Cleaning` o `Employees`; su panel desaparece solo.
+
+- `Market`: `supply` es cuánto hay de cada producto y `elasticity` cuánto cambia el precio al faltar. `Demand`: `hours` (minuto y cambio) y `week` (de lunes a domingo). `Finance`: `rent`, `perCell`, `powerPrice`, `tax` y `taxDays`. `Lighting`: `day` (minuto, luz de 0 a 1 y color del cielo).
 
 ## Interfaz
 

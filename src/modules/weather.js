@@ -1,12 +1,12 @@
 // Weather: tiempo y estaciones. Solo avanza con el calendario en marcha.
 //   weather: { weight, effects, indoors, likes, vfx, tint }   effects: valores de TF.stat. indoors: nadie se sienta fuera. likes: recetas que apetecen más.
-//   vfx y tint son para la presentación.
-//   seasons: { days, weather: { id: peso }, ground }   en el orden del archivo. Sin estaciones se usa el "weight" de cada tiempo.
+//   vfx y tint son para la presentación. light: parte de la luz del cielo que deja pasar (Lighting).
+//   seasons: { days, weather: { id: peso }, ground, supply }   supply: abundancia de cada producto (Market). En el orden del archivo. Sin estaciones se usa el "weight" de cada tiempo.
 (function () {
   'use strict';
   const TF = gdjs.TF;
-  TF.contentType('weather', { weight: 'number?', effects: 'effects?', indoors: 'boolean?', likes: 'amounts:recipes?', vfx: 'ref:vfx?', tint: 'string?', tintOpacity: 'number?' });
-  TF.contentType('seasons', { days: 'number', weather: 'amounts:weather', ground: 'string?' }, 'none');
+  TF.contentType('weather', { weight: 'number?', effects: 'effects?', indoors: 'boolean?', likes: 'amounts:recipes?', vfx: 'ref:vfx?', tint: 'string?', tintOpacity: 'number?', light: 'number?' });
+  TF.contentType('seasons', { days: 'number', weather: 'amounts:weather', ground: 'string?', supply: 'amounts:items?' }, 'none');
   const season = (m) => {
     const defs = m.data('seasons'), ids = Object.keys(defs);
     let day = (m.query('Clock.Day') - 1) % (ids.reduce((n, id) => n + defs[id].days, 0) || 1);
