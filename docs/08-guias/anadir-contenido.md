@@ -46,11 +46,15 @@ Si has añadido archivos (dibujos, sonidos, JSON o JavaScript), regístralos ant
 | Noticia del mercado | `market.json`, en `shocks` | `"shock.mint_plague": { "weight": 2, "days": 3, "supply": { "item.mint": 0.3 } }` |
 | Ciclo económico | `market.json`, en `cycles` | `"cycle.tourism": { "weight": 2, "days": [3, 5], "effects": { "customers.rate": 0.2 } }` |
 | Rival | `market.json`, en `rivals` | `"rival.pub": { "quality": 50, "price": 1.1, "cash": 500, "from": 6, "income": 40 }` |
+| Logro | `achievements.json` | `"achievement.beers": { "event": "Orders.Served", "match": { "recipe": "recipe.beer" }, "count": 300, "xp": 40 }` |
+| Cinemática | `cinematics.json` | Ver [Cinemáticas](#cinemáticas) |
 | Investigación | `research.json` | `"research.snacks": { "cost": 25, "needs": "research.comfort" }` |
 
 - `price` es el coste por unidad en productos y el precio de venta en recetas. `pack` es cuántas unidades se compran juntas.
 - `station` une recetas y muebles: una receta solo se pide si hay un mueble con esa estación.
 - Campos opcionales de un mueble: `seats` (celdas donde se sientan, desde la esquina), `station`, `storage` (capacidad extra), `ambience` (mejora la satisfacción), `rest` (energía por segundo que recupera el personal), `walkable` (se puede pasar: puertas, alfombras), `joins` (muro que se une a los demás; necesita otro dibujo llamado `<id>.top`) y `rotates` (se puede girar; necesita otro dibujo llamado `<id>.side`).
+- `gaps` son las celdas del mueble que quedan libres, como las esquinas de la mesa grande. `opens` es para puertas: necesita otro dibujo llamado `<id>.closed`.
+- `trim`, en un estilo de pared, es el color de los muros laterales.
 - `category` crea la pestaña en Construir. Su nombre es el texto `category.<nombre>`.
 - `level` y `research` funcionan en cualquier definición: no está disponible hasta ese nivel o hasta terminar esa investigación.
 - `weight` es la frecuencia con la que aparece un cliente. `patience` y `consume` son segundos a velocidad x1. `tip` es la propina: 0.1 es un 10 %.
@@ -70,8 +74,29 @@ Si has añadido archivos (dibujos, sonidos, JSON o JavaScript), regístralos ant
 ## Inicio de la partida
 
 - `roles`: con un papel con `owner`, el jugador tiene personaje; sin él, solo dirige. Si dejas un solo papel, no se pregunta.
-- `create` en `profile.json`: número de partidas (`slots`) y páginas de la historia (`story`). Una lista vacía quita la introducción.
+- `create` en `profile.json`: número de partidas (`slots`) y el id de la cinemática de introducción (`story`). Sin `story` se va directo a crear el negocio.
+- `help`: los temas de la Ayuda, en orden. Cada uno necesita los textos `help.<tema>` y `help.<tema>.text`.
+- `doorSound`: sonido al abrirse la puerta. `Regulars` en `modules`: `names` son los nombres de los clientes fieles, y `happy`, `chance`, `max`, `visit` y `tip`, cuándo aparecen y qué aportan.
 - `Company` en `profile.json`: logos y colores que se pueden elegir. `looks` en `roles.json`: aspectos del dueño.
+
+## Cinemáticas
+
+```json
+"cinematic.first_mojito": { "on": "Orders.Served", "match": { "recipe": "recipe.mojito" }, "steps": [
+  { "camera": "owner", "zoom": 2, "title": "movie.mojito.title", "seconds": 2 },
+  { "actor": { "id": "fan", "look": "customer.student", "from": "entry", "to": [3, 5] } },
+  { "who": "customer.student", "art": "customer.student.idle", "text": "movie.mojito.1" }
+] }
+```
+
+- `on` es `start` (partida nueva) o cualquier evento, y `match` filtra sus datos. Sale una vez por partida, salvo con `"repeat": true`.
+- Sin `seconds`, un paso con texto espera a que el jugador pulse. Todos los campos de un paso están explicados al principio de `src/presentation/movie.js`.
+- Los textos admiten `{company}`, `{owner}` y los datos del evento, como `{id}`.
+- El jugador puede saltarlas o quitarlas en Opciones.
+
+## El barrio
+
+`scenery` en `profile.json` dice qué se dibuja alrededor del local: `houses` (dibujos de 96x96), `plants` (dibujo de 32x56 y su peso), `lamp` (32x64) y `density` (de 0 a 1). Sin `scenery` solo hay césped.
 
 ## Efectos visuales
 

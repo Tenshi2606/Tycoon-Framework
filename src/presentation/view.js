@@ -5,15 +5,34 @@
   const V = Object.assign(TF.view, {
     // Medidas según la pantalla; se llama al empezar cada fotograma. s.open: el panel lateral está abierto.
     layout({ ui, s }) {
-      const side = s.open ? 256 : 0;
+      const side = s.open && !s.movie ? 256 : 0;
       if (s.side !== undefined && side !== s.side) s.cam.x += (s.side - side) / 2 / s.cam.zoom; // el local no salta al abrir o cerrar el panel
       s.side = V.SIDE = side;
-      V.BOTTOM = ui.compact ? 58 : 80;
+      V.TOP = s.movie ? 0 : 48;
+      V.BOTTOM = s.movie ? 0 : ui.compact ? 58 : 80;
     },
     TOP: 48, SIDE: 256, BOTTOM: 80, WIDTH: 232, // WIDTH: ancho útil de un panel
     money: (n) => t('ui.money', { n: Math.round(n) }),
     sum: (map) => Object.values(map).reduce((a, b) => a + b, 0),
-    toast(ctx, text, bad) { ctx.s.toasts.push({ text, bad, left: 3 }); if (ctx.s.toasts.length > 4) ctx.s.toasts.shift(); },
+    // Los avisos duran unos segundos; los últimos se pueden releer en Pausa > Avisos.
+    toast(ctx, text, bad) {
+      const { s, rt } = ctx, app = rt.app;
+      s.log.unshift({ text, bad, day: app.query('Clock.Day'), minute: app.query('Business.Phase') === 'closed' ? -1 : app.query('Clock.Minute') });
+      if (s.log.length > 40) s.log.pop();
+      s.toasts.push({ text, bad, left: 3 }); if (s.toasts.length > 4) s.toasts.shift();
+    },
+    clock: (minute) => { const n = Math.floor(minute) % 1440; return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); },
+    // "Limones x2, Azúcar x1"
+    amounts: (map) => Object.keys(map).map((id) => t(id) + ' x' + map[id]).join(', '),
+    missing: (ctx, recipe) => V.amounts(ctx.rt.app.query('Production.Missing', recipe)),
+    // Lo que habría que comprar para tener al menos esas unidades de cada producto: [id, ...], un pack por entrada
+    shopping(app, content, want) {
+      const list = [];
+      Object.keys(want).forEach((id) => { for (let n = app.query('Inventory.Count', id) + app.query('Suppliers.Incoming', id); n < want[id]; n += content.items[id].pack) list.push(id); });
+      return list;
+    },
+    // Compra una lista de shopping hasta donde alcance el dinero o el sitio.
+    buy(ctx, list) { if (list.every((item) => V.act(ctx, 'Suppliers.Buy', { item }).ok)) V.toast(ctx, t('ui.bought', { n: list.length })); },
     // Ejecuta un command y avisa si no se pudo.
     act(ctx, name, args) {
       const r = ctx.rt.app.call(name, args);
@@ -27,7 +46,7 @@
     // Siguiente paso de un pedido que pulsa el jugador.
     nextStep(ctx, order) {
       const code = order.status === 'pending' ? ctx.rt.app.query('Production.CanStart', order.recipe) : 'OK';
-      if (code !== 'OK' && code !== 'ERR_STATION_BUSY') { V.toast(ctx, t('error.' + code), true); return; }
+      if (code !== 'OK' && code !== 'ERR_STATION_BUSY') { V.toast(ctx, code === 'ERR_NO_STOCK' ? t('ui.missing', { list: V.missing(ctx, order.recipe) }) : t('error.' + code), true); return; }
       if (order.status === 'pending') V.order(ctx, 'prepare', order.id, 'Orders.Prepare', { id: order.id });
       else if (order.status === 'ready') V.order(ctx, 'serve', order.id, 'Orders.Serve', { id: order.id });
     },

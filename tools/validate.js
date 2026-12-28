@@ -33,6 +33,7 @@ sources.forEach((s) => {
   const text = fs.readFileSync(path.join(ROOT, s), 'utf8'), id = (text.match(/TF\.module\(\{\s*id: '(\w+)'/) || [])[1];
   if (id) emits[id] = [...text.matchAll(/emit\('(\w+)'/g)].map((m) => id + '.' + m[1]);
 });
+Object.keys(TF.modules).forEach((id) => { emits[id] = (emits[id] || []).concat(TF.modules[id].emits.map((e) => id + '.' + e)); });
 
 profiles.forEach((file) => {
   needs(file, 'json', 'Una escena');
@@ -44,7 +45,7 @@ profiles.forEach((file) => {
 
   // Textos: cada definición, cada clave escrita en el código y las mismas claves en todos los idiomas
   const ids = Object.values(content).flatMap((defs) => Object.keys(defs));
-  const named = Object.keys(content).filter((type) => type !== 'vfx' && type !== 'looks').flatMap((type) => Object.keys(content[type])); // efectos y aspectos no se nombran
+  const named = Object.keys(content).filter((type) => ['vfx', 'looks', 'cinematics'].indexOf(type) < 0).flatMap((type) => Object.keys(content[type])); // efectos y aspectos no se nombran
   const keys = new Set(named.concat(inCode(/\bt\('([a-z_.A-Z]+[a-zA-Z_])'/g), inCode(/'(ERR_[A-Z_]+)'/g).map((c) => 'error.' + c)));
   const events = new Set(Object.values(emits).flat());
   Object.values(content.placeables || {}).forEach((d) => keys.add('category.' + d.category));
@@ -57,15 +58,26 @@ profiles.forEach((file) => {
   Object.keys(content.incidents || {}).forEach((id) => { keys.add(id + '.text'); content.incidents[id].options.forEach((o) => keys.add(id + '.' + o.id)); });
   Object.keys(content.roles || {}).concat(Object.keys(content.difficulties || {}), Object.keys(content.research || {})).forEach((id) => keys.add(id + '.text'));
   Object.values(content.vfx || {}).forEach((d) => { if (d.text) keys.add(d.text); });
-  const story = (profile.create && profile.create.story) || [];
-  story.forEach((s) => { keys.add(s.text); if (s.art && !art.has(s.art)) fail('Falta el dibujo ' + s.art); });
+  const films = content.cinematics || {}, story = (profile.create || {}).story;
+  if (story && !films[story]) fail('create.story usa ' + story + ', que no existe en cinematics');
+  Object.keys(films).forEach((id) => films[id].steps.forEach((s) => {
+    [s.text, s.title].filter(Boolean).forEach((k) => keys.add(k));
+    if (s.who && s.who !== 'owner') keys.add(s.who);
+    if (s.sound && !sounds[s.sound]) fail(id + ': sonido sin definir ' + s.sound);
+    [s.art, s.picture, s.actor && s.actor.look && s.actor.look + '.walk'].filter((a) => a && a !== 'owner').forEach((a) => { if (!art.has(a)) fail(id + ': falta el dibujo ' + a); });
+  }));
+  (profile.help || []).forEach((id) => { keys.add('help.' + id); keys.add('help.' + id + '.text'); });
+  if (profile.doorSound && !sounds[profile.doorSound]) fail('Sonido sin definir: ' + profile.doorSound);
+  const view = profile.scenery || {};
+  (view.houses || []).concat(Object.keys(view.plants || {}), view.lamp || []).forEach((a) => { if (!art.has(a)) fail('scenery: falta el dibujo ' + a); });
 
   // Eventos y consultas nombrados en los datos
-  Object.keys(profile.eventSounds).concat(profile.eventToasts || [], Object.keys(profile.eventVfx || {}), Object.keys(((profile.modules.Research || {}).config || {}).points || {}), Object.values(content.contracts || {}).map((c) => c.event), Object.keys((profile.modules.Progression || { config: {} }).config.xp || {}), Object.values(content.objectives || {}).map((o) => o.event).filter(Boolean))
+  Object.keys(profile.eventSounds).concat(profile.eventToasts || [], Object.keys(profile.eventVfx || {}), Object.keys(((profile.modules.Research || {}).config || {}).points || {}), Object.values(content.contracts || {}).map((c) => c.event), Object.keys((profile.modules.Progression || { config: {} }).config.xp || {}), Object.values(content.objectives || {}).concat(Object.values(content.achievements || {})).map((o) => o.event).filter(Boolean), Object.values(films).map((c) => c.on).filter((e) => e && e !== 'start'))
     .forEach((e) => { if (!events.has(e)) fail('Los datos usan el evento ' + e + ', que ningún módulo publica'); });
   Object.values(profile.eventVfx || {}).flat().forEach((id) => { if (!(content.vfx || {})[id]) fail('eventVfx usa ' + id + ', que no existe'); });
-  Object.keys(content.objectives || {}).forEach((id) => {
-    const o = content.objectives[id], [mod, query] = (o.query || '.').split('.');
+  const goals = Object.assign({}, content.objectives, content.achievements);
+  Object.keys(goals).forEach((id) => {
+    const o = goals[id], [mod, query] = (o.query || '.').split('.');
     if (!o.event === !o.query) fail(id + ': necesita "event" o "query", uno de los dos');
     if (o.query && !(TF.modules[mod] && TF.modules[mod].queries[query])) fail(id + ': no existe la consulta ' + o.query);
   });
@@ -75,7 +87,7 @@ profiles.forEach((file) => {
   // Dibujos y sonidos
   Object.keys(content).forEach((type) => Object.keys(content[type]).forEach((id) => {
     const def = content[type][id];
-    const names = { walk: [id + '.idle', id + '.walk'], none: [] }[TF.contentArt[type]] || [id].concat(def.rotates ? id + '.side' : [], def.joins ? id + '.top' : []);
+    const names = { walk: [id + '.idle', id + '.walk'], none: [] }[TF.contentArt[type]] || [id].concat(def.rotates ? id + '.side' : [], def.joins ? id + '.top' : [], def.opens ? id + '.closed' : []);
     if (type === 'styles') names.push(...(def.kind === 'floor' ? [def.asset + '_a', def.asset + '_b'] : [def.asset]));
     if (type === 'vfx' && def.sprite) names.push(def.sprite);
     names.forEach((a) => { if (!art.has(a)) fail('Falta el dibujo ' + a + ' (animación de TF_Art)'); });

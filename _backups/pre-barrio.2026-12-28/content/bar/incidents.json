@@ -1,0 +1,11 @@
+{
+  "incidents": {
+    "incident.inspector": { "weight": 3, "options": [{ "id": "clean", "cash": -60, "reputation": 6 }, { "id": "ignore", "reputation": -8 }] },
+    "incident.band": { "weight": 3, "options": [{ "id": "hire", "cash": -80, "effects": { "customers.rate": 0.4, "ambience": 5 }, "days": 1 }, { "id": "refuse" }] },
+    "incident.critic": { "weight": 2, "options": [{ "id": "invite", "cash": -40, "reputation": 10, "xp": 10 }, { "id": "normal", "reputation": 2 }] },
+    "incident.pipe": { "weight": 3, "options": [{ "id": "plumber", "cash": -90 }, { "id": "bucket", "effects": { "cleaning.dirt": 0.8, "ambience": -5 }, "days": 2 }] },
+    "incident.supplier": { "weight": 2, "options": [{ "id": "accept", "effects": { "suppliers.discount": 0.25, "suppliers.speed": -0.4 }, "days": 3 }, { "id": "refuse" }] },
+    "incident.lost_wallet": { "weight": 2, "options": [{ "id": "return", "reputation": 6 }, { "id": "keep", "cash": 70, "reputation": -10 }] },
+    "incident.tour_bus": { "weight": 2, "level": 2, "options": [{ "id": "welcome", "effects": { "customers.rate": 0.8, "customers.patience": -0.2 }, "days": 1 }, { "id": "decline", "reputation": -2 }] }
+  }
+}

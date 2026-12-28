@@ -66,6 +66,20 @@
       });
     } },
   };
+  views.Regulars = { name: 'regulars', draw(ctx, x, y) {
+    const { ui, rt } = ctx, app = rt.app, list = app.query('Regulars.List'), levels = app.query('Regulars.Levels');
+    if (!list.length) { ui.text(t('ui.no_regulars'), x, y, { size: 13, width: V.WIDTH, color: C.dim }); return; }
+    V.pages(ctx, x, y, list.map((p) => p.id), 8, 58, (id, top) => {
+      const p = list.find((q) => q.id === id);
+      ui.box(x, top, V.WIDTH, 54, C.panelLight);
+      ui.sprite('rg' + id, p.type + '.idle', x + 4, top + 8, { scale: 1.25 });
+      ui.text(p.name, x + 48, top + 5, { size: 14 });
+      ui.sprite('rf' + id, p.favourite, x + 48, top + 22, { scale: 1.5 });
+      for (let i = 0; i < levels; i++) ui.sprite('rh' + id + i, 'fx.heart', x + 80 + i * 18, top + 27, { scale: 2, opacity: i < p.trust ? 255 : 60 });
+      ui.text(t(p.today ? 'ui.visited' : 'ui.visits', { n: p.visits }), x, top + 6, { size: 11, width: V.WIDTH - 8, align: 'right', color: p.today ? C.good : C.dim });
+      if (ui.inside(x, top, V.WIDTH, 54)) ui.tip(t('ui.tip.regular', { name: p.name, recipe: t(p.favourite), n: Math.round(app.query('Regulars.Tip', id) * 100) }));
+    });
+  } };
   TF.panel('market', {
     icon: 'icon.market', needs: ['Economy'],
     draw(ctx, x, y) {

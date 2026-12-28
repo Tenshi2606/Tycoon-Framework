@@ -1,0 +1,18 @@
+{
+  "weather": {
+    "weather.sunny": { "effects": { "customers.rate": 0.1 }, "tint": "255;210;120", "tintOpacity": 14 },
+    "weather.cloudy": { "light": 0.85, "tint": "90;100;130", "tintOpacity": 30 },
+    "weather.rain": { "effects": { "customers.rate": -0.2, "cleaning.dirt": 0.4 }, "indoors": true, "light": 0.75, "likes": { "recipe.coffee": 3 }, "vfx": "vfx.rain", "tint": "50;70;120", "tintOpacity": 55 },
+    "weather.storm": { "effects": { "customers.rate": -0.35, "cleaning.dirt": 0.6, "suppliers.speed": -0.3 }, "indoors": true, "likes": { "recipe.coffee": 3 }, "light": 0.5, "vfx": "vfx.storm", "tint": "30;40;90", "tintOpacity": 80 },
+    "weather.snow": { "effects": { "customers.rate": -0.15, "cleaning.dirt": 0.3 }, "indoors": true, "likes": { "recipe.coffee": 4, "recipe.hot_chocolate": 5 }, "vfx": "vfx.snow", "tint": "190;210;255", "tintOpacity": 35 },
+    "weather.heat": { "effects": { "customers.patience": -0.1, "customers.rate": 0.15 }, "likes": { "recipe.beer": 2, "recipe.lemonade": 5 }, "tint": "255;150;60", "tintOpacity": 35 },
+    "weather.fog": { "effects": { "customers.rate": -0.1, "suppliers.speed": -0.2 }, "light": 0.65, "likes": { "recipe.coffee": 2, "recipe.hot_chocolate": 2 }, "vfx": "vfx.fog", "tint": "200;205;215", "tintOpacity": 45 },
+    "weather.wind": { "effects": { "cleaning.dirt": 0.25, "customers.rate": -0.05 }, "vfx": "vfx.leaves" }
+  },
+  "seasons": {
+    "season.spring": { "days": 5, "weather": { "weather.sunny": 4, "weather.cloudy": 3, "weather.rain": 3, "weather.wind": 2 }, "supply": { "item.mint": 1.3 }, "ground": "150;190;120" },
+    "season.summer": { "days": 5, "weather": { "weather.sunny": 5, "weather.heat": 4, "weather.storm": 1 }, "supply": { "item.lemon": 1.4, "item.mint": 1.3, "item.beer": 0.85 }, "ground": "200;190;110" },
+    "season.autumn": { "days": 5, "weather": { "weather.cloudy": 4, "weather.rain": 4, "weather.storm": 2, "weather.fog": 3, "weather.wind": 3, "weather.sunny": 1 }, "supply": { "item.wine": 1.5 }, "ground": "200;140;80" },
+    "season.winter": { "days": 5, "weather": { "weather.snow": 5, "weather.cloudy": 3, "weather.fog": 2, "weather.sunny": 1 }, "supply": { "item.lemon": 0.7, "item.mint": 0.6, "item.cocoa": 1.3 }, "ground": "225;235;250" }
+  }
+}

@@ -2,7 +2,7 @@
   "placeables": {
     "placeable.stool": { "category": "seating", "price": 25, "size": [1, 1], "seats": [[0, 0]] },
     "placeable.table_two": { "category": "seating", "price": 60, "size": [3, 1], "rotates": true, "seats": [[0, 0], [2, 0]] },
-    "placeable.table_four": { "category": "seating", "price": 130, "size": [3, 3], "seats": [[1, 0], [0, 1], [2, 1], [1, 2]], "ambience": 1, "level": 2 },
+    "placeable.table_four": { "category": "seating", "price": 130, "size": [3, 3], "seats": [[1, 0], [0, 1], [2, 1], [1, 2]], "gaps": [[0, 0], [2, 0], [0, 2], [2, 2]], "ambience": 1, "level": 2 },
     "placeable.beer_tap": { "category": "station", "price": 120, "size": [1, 1], "station": "tap", "power": 3 },
     "placeable.coffee_machine": { "category": "station", "price": 150, "size": [1, 1], "station": "coffee", "power": 5 },
     "placeable.mixing_station": { "category": "station", "price": 220, "size": [1, 1], "station": "mixer", "power": 4, "level": 2 },
@@ -21,6 +21,6 @@
     "placeable.wall": { "category": "walls", "price": 5, "size": [1, 1], "joins": true },
     "placeable.window": { "category": "walls", "price": 15, "size": [1, 1], "joins": true, "ambience": 1 },
     "placeable.fence": { "category": "walls", "price": 4, "size": [1, 1] },
-    "placeable.door": { "category": "walls", "price": 25, "size": [1, 1], "walkable": true }
+    "placeable.door": { "category": "walls", "price": 25, "size": [1, 1], "walkable": true, "opens": true }
   }
 }

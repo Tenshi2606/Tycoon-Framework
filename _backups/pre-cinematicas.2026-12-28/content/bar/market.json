@@ -1,0 +1,22 @@
+{
+  "shocks": {
+    "shock.lemon_frost": { "weight": 3, "days": 3, "supply": { "item.lemon": 0.3 }, "seasons": ["season.winter", "season.spring"] },
+    "shock.lemon_harvest": { "weight": 3, "days": 3, "supply": { "item.lemon": 2.2, "item.mint": 1.6 }, "seasons": ["season.spring", "season.summer"] },
+    "shock.beer_strike": { "weight": 2, "days": 2, "supply": { "item.beer": 0.35 } },
+    "shock.beer_festival": { "weight": 2, "days": 3, "supply": { "item.beer": 2 } },
+    "shock.coffee_drought": { "weight": 2, "days": 4, "supply": { "item.coffee_beans": 0.4, "item.cocoa": 0.5 } },
+    "shock.sugar_surplus": { "weight": 2, "days": 4, "supply": { "item.sugar": 2.5 } },
+    "shock.port_closed": { "weight": 2, "days": 3, "supply": { "item.rum": 0.35, "item.wine": 0.6 } }
+  },
+  "cycles": {
+    "cycle.stable": { "weight": 5, "days": [4, 7] },
+    "cycle.boom": { "weight": 2, "days": [3, 5], "effects": { "customers.rate": 0.15, "customers.budget": 0.2, "market.prices": 0.1 } },
+    "cycle.recession": { "weight": 2, "days": [3, 5], "effects": { "customers.rate": -0.1, "customers.budget": -0.15, "market.prices": -0.1 } },
+    "cycle.inflation": { "weight": 2, "days": [3, 5], "effects": { "market.prices": 0.25, "customers.budget": 0.1 } }
+  },
+  "rivals": {
+    "rival.tavern": { "quality": 34, "price": 0.95, "cash": 300, "income": 25 },
+    "rival.cafe": { "quality": 42, "price": 1, "cash": 400, "from": 4, "income": 35 },
+    "rival.lounge": { "quality": 62, "price": 1.25, "cash": 900, "from": 10, "income": 60 }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "ui.click": { "resource": "assets/sounds/ui_click.wav", "volume": 70 },
+  "ui.back": { "resource": "assets/sounds/ui_back.wav", "volume": 70 },
+  "ui.denied": { "resource": "assets/sounds/ui_denied.wav", "volume": 60 },
+  "intro.solarin": { "resource": "assets/intro/sfx_intro_solarin.wav", "volume": 100 },
+  "music.menu": { "resource": "assets/sounds/music_menu.wav", "volume": 70 }
+}

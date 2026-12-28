@@ -1,5 +1,5 @@
 // Validación de definiciones. La usan el arranque del juego y tools/validate.js.
-// Esquema: { campo: 'number' | 'signed' (admite negativos) | 'string' | 'boolean' | 'size' | 'cells' | 'rect' | 'object' | 'effects' | 'ref:<tipo>' | 'amounts:<tipo>' | 'list:<registro de TF>' | 'refs:<tipo>' | 'range' | 'options' }, con '?' al final si es opcional.
+// Esquema: { campo: 'number' | 'signed' (admite negativos) | 'string' | 'boolean' | 'size' | 'cells' | 'rect' | 'object' | 'effects' | 'ref:<tipo>' | 'amounts:<tipo>' | 'list:<registro de TF>' | 'refs:<tipo>' | 'range' | 'options' | 'steps' }, con '?' al final si es opcional.
 (function () {
   'use strict';
   const TF = gdjs.TF;
@@ -7,6 +7,8 @@
   const COMMON = { level: 'number?', research: 'ref:research?' };
   // Una decisión de un suceso
   const OPTION = ['id', 'cash', 'reputation', 'xp', 'effects', 'days'];
+  // Un paso de una cinemática (presentation/movie.js)
+  const STEP = { text: 'string', who: 'string', art: 'string', title: 'string', picture: 'string', dark: 'number', camera: '', zoom: 'number', seconds: 'number', fade: 'range', actor: 'object', vfx: 'ref:vfx', sound: 'string' };
   const pair = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isInteger);
   const positive = (v) => typeof v === 'number' && isFinite(v) && v >= 0;
 
@@ -28,6 +30,14 @@
       const bad = value.find((o) => !o.id || Object.keys(o).some((k) => OPTION.indexOf(k) < 0) || check('effects', o.effects, content));
       if (bad) return 'tiene una decisión incorrecta: ' + JSON.stringify(bad);
       return value.some((o) => !(o.cash < 0)) ? '' : 'necesita una decisión que no cueste dinero';
+    }
+    if (kind === 'steps') {
+      if (!Array.isArray(value) || !value.length) return 'debe ser una lista de pasos';
+      for (const s of value) for (const k of Object.keys(s)) {
+        const why = STEP[k] === undefined ? 'no se conoce' : k === 'camera' ? (typeof s[k] === 'string' || pair(s[k]) ? '' : 'debe ser un sitio o [x, y]') : check(STEP[k], s[k], content);
+        if (why) return 'tiene un paso incorrecto: "' + k + '" ' + why;
+      }
+      return '';
     }
     if (kind === 'object') return value && typeof value === 'object' && !Array.isArray(value) ? '' : 'debe ser { campo: valor }';
     if (kind === 'effects') {

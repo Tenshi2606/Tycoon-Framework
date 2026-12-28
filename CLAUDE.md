@@ -8,7 +8,7 @@ Framework reutilizable para juegos Tycoon/gestión **2D top-down, pixel art, en 
 
 ## Estado actual
 
-- **v0.5.0 en JavaScript:** core, 35 módulos (gestión del local, personal con rasgos, dueño opcional, mercado con oferta y demanda, rivales, cuentas, clima, iluminación, sucesos, investigación y más), efectos visuales con datos, interfaz para PC y móvil, intro, menú con tres partidas, opciones, dos idiomas, guardado y Bar Simulator jugable. Probado con pruebas automáticas y exportado y jugado en el navegador con GDevelop 5.7.290. Falta la vista previa desde el editor, un teléfono real y la exportación de escritorio. Siguiente: [roadmap](docs/06-proceso/roadmap.md).
+- **v0.6.0 en JavaScript:** core, 38 módulos (gestión del local, personal con rasgos, dueño opcional, mercado con oferta y demanda, rivales, cuentas, clima, iluminación, sucesos, investigación, clientes fieles, logros, cinemáticas y más), efectos visuales con datos, interfaz para PC y móvil, intro, menú con tres partidas, opciones, dos idiomas, guardado y Bar Simulator jugable. Probado con pruebas automáticas y exportado y jugado en el navegador con GDevelop 5.7.290. Falta la vista previa desde el editor, un teléfono real y la exportación de escritorio. Siguiente: [roadmap](docs/06-proceso/roadmap.md).
 - El usuario delegó las decisiones técnicas internas y reversibles. Las importantes van en un ADR con estado **Accepted**.
 - `Tycoon Framework.json` se guardó con 5.6.289; el editor instalado es 5.7.290. Hay repositorio Git: no tocar su historial ni su configuración, y no hacer commit sin que lo pida. **Copia en `_backups/` antes de cada cambio importante** del JSON.
 - `Lost Signal/` es una copia de solo lectura con su propio Git: no modificarla ni añadirla a este repositorio.

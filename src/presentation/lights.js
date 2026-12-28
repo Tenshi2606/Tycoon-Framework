@@ -29,8 +29,8 @@
       c.fillStyle = css([255, 240, 222], bright(app.query('Lighting.Base', false)));
       app.query('World.Rects').forEach(([rx, ry, rw, rh]) => {
         if (app.isActive('Expansion') && app.query('Expansion.Outdoor', [rx, ry])) return;
-        const [px, py] = at(rx, ry - 1);
-        c.fillRect(px, py, rw * unit, (rh + 1) * unit);
+        const [px, py] = at(rx, ry - 1), edge = 0.32 * unit; // también los muros
+        c.fillRect(px - edge, py, rw * unit + edge * 2, (rh + 1) * unit + edge);
       });
       c.globalCompositeOperation = 'lighter';
       s.lightTime = (s.lightTime || 0) + (app.paused ? 0 : dt);

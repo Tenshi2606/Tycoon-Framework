@@ -43,3 +43,4 @@
 | [0016](ADR-0016-modulos-en-archivos-javascript.md) | Framework en archivos JavaScript cargados por una extensión, y datos en JSON | Accepted | Vista previa desde el editor; exportación de escritorio |
 | [0017](ADR-0017-dueno-como-empleado.md) | El dueño es un empleado con papel propio | Accepted | — |
 | [0018](ADR-0018-economia-por-modulos.md) | Economía viva repartida en módulos opcionales | Accepted | Equilibrio jugando |
+| [0019](ADR-0019-cinematicas-como-datos.md) | Cinemáticas como datos | Accepted | Vista previa del editor |

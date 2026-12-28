@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const TF = (gdjs.TF = {
-    version: '0.5.0',
+    version: '0.6.0',
     modules: {}, // id -> definición (la registra TF.module)
     contentTypes: {}, // tipo -> esquema (lo registra TF.contentType)
     contentArt: {}, // tipo -> dibujos que necesita: 'one' (su id), 'walk' (id.idle e id.walk) o 'none'
@@ -19,7 +19,7 @@
   TF.module = function (def) {
     if (TF.modules[def.id]) throw new Error('Módulo duplicado: ' + def.id);
     TF.modules[def.id] = Object.assign(
-      { version: 1, requires: [], optional: [], defaults: {}, commands: {}, queries: {}, on: {}, migrations: {} },
+      { version: 1, requires: [], optional: [], emits: [], defaults: {}, commands: {}, queries: {}, on: {}, migrations: {} },
       def
     );
   };

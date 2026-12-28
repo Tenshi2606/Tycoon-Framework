@@ -1,0 +1,8 @@
+{
+  "customers": {
+    "customer.regular": { "weight": 5, "patience": 30, "consume": 8, "tip": 0.1, "likes": { "recipe.beer": 3 } },
+    "customer.student": { "weight": 3, "patience": 38, "consume": 10, "tip": 0, "budget": 0.85, "likes": { "recipe.coffee": 2, "recipe.lemonade": 1 } },
+    "customer.office": { "weight": 3, "patience": 22, "consume": 6, "tip": 0.3, "budget": 1.2, "likes": { "recipe.coffee": 2, "recipe.mojito": 1 } },
+    "customer.tourist": { "weight": 2, "patience": 26, "consume": 9, "tip": 0.4, "budget": 1.35, "likes": { "recipe.mojito": 4 } }
+  }
+}

@@ -3,7 +3,7 @@
   "content": ["content/bar/items.json", "content/bar/recipes.json", "content/bar/placeables.json", "content/bar/customers.json",
     "content/bar/employees.json", "content/bar/upgrades.json", "content/bar/areas.json", "content/bar/objectives.json",
     "content/bar/roles.json", "content/bar/styles.json", "content/bar/weather.json", "content/bar/vfx.json", "content/bar/campaigns.json", "content/bar/incidents.json", "content/bar/research.json",
-    "content/bar/market.json", "content/bar/traits.json"],
+    "content/bar/market.json", "content/bar/traits.json", "content/bar/cinematics.json", "content/bar/achievements.json"],
   "language": "es",
   "languages": {
     "es": ["content/framework/es.json", "content/bar/es.json"],
@@ -12,7 +12,15 @@
   "sounds": ["content/framework/sounds.json", "content/bar/sounds.json"],
   "scenes": { "intro": "Intro", "menu": "Menu", "game": "Game" },
   "intro": { "sound": "intro.solarin", "hold": 2, "fade": 0.4 },
-  "create": { "slots": 3, "story": [{ "text": "story.1", "art": "tile.door" }, { "text": "story.2", "art": "placeable.beer_tap" }, { "text": "story.3", "art": "employee.waiter.idle" }] },
+  "create": { "slots": 3, "story": "cinematic.story" },
+  "help": ["start", "controls", "build", "recipes", "team", "money"],
+  "doorSound": "game.door",
+  "scenery": {
+    "houses": ["scenery.house_red", "scenery.house_blue", "scenery.house_green"],
+    "plants": { "scenery.tree": 3, "scenery.pine": 2, "scenery.bush": 3, "scenery.flowers": 3, "scenery.rock": 1 },
+    "lamp": "scenery.lamppost",
+    "density": 0.16
+  },
   "menuBackground": "bg.menu",
   "music": { "menu": "music.menu", "game": "" },
   "eventSounds": {
@@ -27,10 +35,13 @@
     "Objectives.Completed": "game.ready",
     "Contracts.Completed": "game.day_end",
     "Research.Unlocked": "game.ready",
-    "Incidents.Happened": "game.order"
+    "Incidents.Happened": "game.order",
+    "Regulars.Joined": "game.ready",
+    "Achievements.Completed": "game.day_end"
   },
   "eventToasts": ["Suppliers.Arrived", "Progression.LevelUp", "Objectives.Completed", "Weather.Changed", "Weather.SeasonChanged", "Trends.Changed", "Contracts.Completed", "Contracts.Failed", "Research.Unlocked", "Loans.Repaid", "Loans.Late", "Boosts.Ended",
-    "Market.News", "Market.CycleChanged", "Rivals.Opened", "Rivals.Closed", "Rivals.Promo", "Rivals.Bought", "Finance.Taxed", "Finance.Late", "Inventory.Spoiled", "Employees.Quit"],
+    "Market.News", "Market.CycleChanged", "Rivals.Opened", "Rivals.Closed", "Rivals.Promo", "Rivals.Bought", "Finance.Taxed", "Finance.Late", "Inventory.Spoiled", "Employees.Quit",
+    "Regulars.Joined", "Regulars.Lost", "Achievements.Completed"],
   "eventVfx": {
     "Customers.Paid": ["vfx.coins", "vfx.hearts"],
     "Customers.Left": ["vfx.angry"],
@@ -85,7 +96,7 @@
     "Lighting": {
       "config": {
         "day": [[0, 0.12, "90;100;170"], [360, 0.35, "255;180;150"], [540, 1, "255;250;240"], [1080, 0.75, "255;215;170"], [1170, 0.4, "235;140;130"], [1260, 0.18, "110;115;190"], [1440, 0.12, "90;100;170"]],
-        "indoor": 0.4, "windows": 0.35, "comfort": 0.5, "weight": 16
+        "indoor": 0.52, "windows": 0.35, "comfort": 0.62, "weight": 16
       }
     },
     "Demand": {
@@ -94,6 +105,9 @@
         "week": [-0.1, -0.1, 0, 0, 0.15, 0.25, 0.05]
       }
     },
+    "Regulars": { "config": { "names": ["Abril", "Adrián", "Bea", "César", "Clara", "Diego", "Emma", "Gael", "Irene", "Iván", "Julia", "Lara", "Lola", "Mateo", "Noa", "Óscar", "Paula", "Rubén", "Sofía", "Tomás"] } },
+    "Cinematics": {},
+    "Achievements": {},
     "Rivals": {},
     "Finance": { "config": { "rent": 14, "perCell": 0.1, "powerPrice": 1, "tax": 0.15, "taxDays": 7 } },
     "Boosts": {},

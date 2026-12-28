@@ -82,7 +82,7 @@
     if (e.auto) defOf(m, e).tasks.some((task) => start(m, e, task));
   };
   const join = (m, type, name, look, free, extra) => {
-    const [x, y] = free || m.query('World.Door'), id = m.call('Agents.Spawn', { look: look || type, x, y }).value;
+    const [x, y] = free || m.query('World.Entry'), id = m.call('Agents.Spawn', { look: look || type, x, y }).value;
     m.state.list.push({ id, type, name: name || '', zone: null, job: null, queue: [], auto: true, xp: 0, energy: 100, traits: [], wage: defOf(m, { type }).wage, mood: m.cfg.mood, walking: false, ...extra });
     apply(m);
     return id;
@@ -236,7 +236,7 @@
         if (e.job || a.path.length) return;
         // Quien no hace nada deja libres los asientos y no se pone encima de otro.
         const here = [Math.round(a.x), Math.round(a.y)], k = here.join();
-        if (m.query('World.Blocked', here) || standing[k]) {
+        if (!m.query('World.Inside', here) || m.query('World.Blocked', here) || standing[k]) {
           const free = m.query('World.Nearest', { from: here, avoid: [here, m.query('World.Door')].concat(Object.values(standing)) });
           m.call('Agents.MoveTo', { id: e.id, goals: [free] });
           standing[free.join()] = free;

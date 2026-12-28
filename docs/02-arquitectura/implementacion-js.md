@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Draft (implementada en v0.5.0) |
+| Estado | Draft (implementada en v0.6.0) |
 | Propósito | Describir lo que existe hoy: dónde está cada cosa, qué hace cada módulo y cómo se comunican. |
 | Alcance | `src/`, `content/`, `assets/`, `tools/` y la extensión `TycoonFramework`. Si otro documento de `docs/02` a `docs/05` lo contradice, manda este. |
 
@@ -46,14 +46,14 @@ Un módulo que usa otro sin declararlo en `requires` u `optional` provoca un err
 | Módulo | Responsabilidad | Necesita | Commands | Queries |
 |---|---|---|---|---|
 | Clock | Velocidad, pausa, día y hora | ninguno | SetSpeed, StartCalendar, StopCalendar, NextDay | Speed, Speeds, TicksPerSecond, Day, Minute, Ticks |
-| World | Terreno, celdas ocupadas y caminos | ninguno | AddArea, Occupy, Release | Rects, Inside, Door, At, Blocked, Rev, Reachable, Touchable, Nearest, Path |
+| World | Terreno, celdas ocupadas y caminos | ninguno | AddArea, Occupy, Release | Rects, Inside, Door, Entry, Street, Plan, At, Blocked, Rev, Reachable, Touchable, Nearest, Path |
 | Economy | Dinero | ninguno | Credit, Debit | Cash |
-| Building | Muebles: colocar, mover, girar, vender y qué aportan | World, Economy | Place, Move, Remove, SetLocked | Objects, Get, Cells, Footprint, Seats, Stations, Storages, With, Sum, Refund, Locked |
+| Building | Muebles: colocar, mover, girar, vender y qué aportan | World, Economy | Place, Move, Remove, Undo, SetLocked | Check, CanUndo, Value, Objects, Get, Cells, Footprint, Seats, Stations, Storages, With, Sum, Refund, Locked |
 | Expansion | Terreno que se compra | World, Economy | Buy | Owned, ForSale, CanBuy, Outdoor |
 | Inventory | Existencias y capacidad | Building (opcional) | Add, Remove | Count, Has, Used, Capacity |
 | Market | Precio de compra según oferta y demanda, noticias y ciclos económicos | ninguno | Take | Factor, History, News, Cycle |
 | Suppliers | Pedidos con entrega, cajas y reposición por mínimo | Economy, Inventory, Clock | Buy, SetRule, PickUp, Store | Boxes, Incoming, Rule, Cost, CanBuy |
-| Production | Recetas y ocupación de estaciones | Clock, Building, Inventory | Start, Clear | Jobs, CanStart, InStock, FreeStations, Menu |
+| Production | Recetas y ocupación de estaciones | Clock, Building, Inventory | Start, Clear | Jobs, CanStart, InStock, Servings, Missing, FreeStations, Menu |
 | Menu | Precio y disponibilidad de cada receta | Production | SetPrice, SetEnabled | List, Enabled, Price, Value |
 | Orders | Vida de un pedido | Production | Create, Prepare, PickUp, Serve, Cancel | List, Get |
 | Agents | Personajes que caminan | World, Clock | Spawn, MoveTo, Stop, Remove | List, Get, IsAt |
@@ -78,6 +78,9 @@ Un módulo que usa otro sin declararlo en `requires` u `optional` provoca un err
 | Upgrades | Mejoras permanentes | Economy | Buy | Level, Cost, CanBuy |
 | Progression | Experiencia, niveles y bloqueo de contenido | ninguno | AddXp | Level, Xp, Range |
 | Objectives | Objetivos con premio | Economy | ninguno | Active, Done |
+| Achievements | Metas para toda la partida, seguidas todas a la vez | ninguno | ninguno | Active, Done |
+| Regulars | Clientes fieles con nombre, favorita y propina propia | Customers | ninguno | List, Get, Tip, Levels |
+| Cinematics | Qué cinemáticas toca ver y cuáles se han visto | ninguno | Play, Finish | Pending, Seen |
 | Business | Abrir, cerrar y fin de jornada | Clock, Building, Production, Customers, Economy | Open, Close | Phase |
 | Statistics | Resumen de cada día | ninguno (escucha eventos) | ninguno | Today, History |
 
@@ -85,10 +88,19 @@ Se puede desactivar en el perfil cualquier módulo que otro activo no necesite. 
 
 ### Personajes que no se quedan atrapados
 
-- Construir falla con `ERR_BLOCKS_PATH` si un asiento, estación, almacén o sofá deja de ser accesible.
+- Construir falla con `ERR_BLOCKS_PATH` si una estación, un almacén o un sofá deja de ser accesible.
+- De cada mesa basta con un asiento accesible. Los que quedan sin paso, por ejemplo contra la pared, no se usan. Con el local abierto no se puede cerrar el paso a un asiento que ya se usaba.
+- `Building.Check` prueba una colocación sin cambiar nada y dice qué asientos servirían. Lo usa la silueta al construir.
 - Al cambiar el terreno, cada personaje comprueba su camino y busca otro si está cortado.
 - Quien queda encerrado pasa a la celda libre más cercana y se publica `Agents.Rescued`.
 - Un cliente que ya no puede llegar a su asiento se va; no bloquea el cierre.
+
+### El edificio y la calle
+
+- `World` añade unas celdas de calle delante de la puerta (`porch`). La gente aparece en `World.Entry`, entra y sale andando. Nadie construye en ellas.
+- `presentation/shell.js` dibuja muros, ventanas y puerta a partir del terreno, también al ampliar. La puerta se abre cuando alguien se acerca: solo es dibujo.
+- Los peatones de la acera son decoración y no son clientes.
+- `presentation/scenery.js` dibuja el barrio: calzada, acera de enfrente, casas y plantas. El reparto depende solo de la celda y deja libre el local; no tiene reglas ni se guarda.
 
 Una prueba coloca muebles al azar con clientes y personal dentro y comprueba que la jornada termina.
 
@@ -112,6 +124,7 @@ Motivos y alternativas: [ADR-0018](../07-adr/ADR-0018-economia-por-modulos.md).
 | Efecto temporal, `Boosts.Add` | Cambia valores mejorables durante unos días | `campaigns.js`, `incidents.js` |
 | Efecto visual | Una entrada de `vfx` unida a un evento en `eventVfx` del perfil | `src/presentation/vfx.js` |
 | Tarea, `TF.task` | Algo que sabe hacer el personal | `tasks.js` |
+| Cinemática | Una entrada de `cinematics` unida a un evento | `cinematics.js`, `src/presentation/movie.js` |
 | Panel, `TF.panel` | Una pestaña del juego | `src/presentation/panels/` |
 
 ### Pantalla y móvil
@@ -147,4 +160,4 @@ El ID de un dibujo es el nombre de una animación del objeto global `TF_Art`. El
 - Los rivales son números: no tienen local ni clientes que se vean.
 
 ## Relacionado
-[ADR-0016](../07-adr/ADR-0016-modulos-en-archivos-javascript.md) · [ADR-0017](../07-adr/ADR-0017-dueno-como-empleado.md) · [ADR-0018](../07-adr/ADR-0018-economia-por-modulos.md) · [Bar Simulator](../05-perfiles/bar-simulator.md) · [Auditoría de Lost Signal](../06-proceso/auditoria-lost-signal.md)
+[ADR-0016](../07-adr/ADR-0016-modulos-en-archivos-javascript.md) · [ADR-0017](../07-adr/ADR-0017-dueno-como-empleado.md) · [ADR-0018](../07-adr/ADR-0018-economia-por-modulos.md) · [ADR-0019](../07-adr/ADR-0019-cinematicas-como-datos.md) · [Bar Simulator](../05-perfiles/bar-simulator.md) · [Auditoría de Lost Signal](../06-proceso/auditoria-lost-signal.md)

@@ -23,7 +23,7 @@
     if (errors.length) throw new Error(errors.join('\n'));
     rt.profile = profile;
     rt.content = merged.content;
-    rt.settings = Object.assign({ language: profile.language, sound: 80, music: 50, effects: 100, lights: true, size: 'auto' }, TF.storage.settings(profile.id));
+    rt.settings = Object.assign({ language: profile.language, sound: 80, music: 50, effects: 100, lights: true, cinematics: true, size: 'auto' }, TF.storage.settings(profile.id));
     TF.i18n.base = profile.language;
     TF.applySettings();
     rt.status = 'ready';

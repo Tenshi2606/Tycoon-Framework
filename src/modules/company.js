@@ -1,10 +1,10 @@
 // Company: identidad del negocio. Nombre, logo, color, dificultad y estilos de suelo y pared.
-//   styles: { kind: 'floor' | 'wall', asset, color, price, effects }. El suelo usa los dibujos "<asset>_a" y "<asset>_b".
+//   styles: { kind: 'floor' | 'wall', asset, color, trim, price, effects }. trim: color de los muros laterales (por defecto, color). El suelo usa los dibujos "<asset>_a" y "<asset>_b".
 //   difficulties: { effects, cash }.
 (function () {
   'use strict';
   const TF = gdjs.TF;
-  TF.contentType('styles', { kind: 'string', asset: 'string', color: 'string?', price: 'number', effects: 'effects?' }, 'none');
+  TF.contentType('styles', { kind: 'string', asset: 'string', color: 'string?', trim: 'string?', price: 'number', effects: 'effects?' }, 'none');
   TF.contentType('difficulties', { effects: 'effects?', cash: 'number?' }, 'none');
   const first = (m, kind) => Object.keys(m.data('styles')).find((id) => m.data('styles')[id].kind === kind);
   const apply = (m) => {

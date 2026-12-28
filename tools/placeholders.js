@@ -103,6 +103,41 @@ all['placeable.wall'] = wallFace(); all['placeable.wall.top'] = wallTop();
 all['placeable.window'] = wallFace().block(5, 13, 22, 9, 'bl', 'mh', 'b').rect(15, 13, 2, 9, 'k'); all['placeable.window.top'] = wallTop().rect(12, 6, 8, 20, 'bl');
 all['placeable.fence'] = I(32, 32).rect(0, 14, 32, 3, 'w').rect(0, 22, 32, 3, 'w').block(3, 9, 6, 20, 'wl', 'wh', 'wd').block(13, 9, 6, 20, 'wl', 'wh', 'wd').block(23, 9, 6, 20, 'wl', 'wh', 'wd');
 all['placeable.door'] = I(32, 32).rect(0, 0, 4, 32, 'k').rect(1, 0, 2, 32, 'wl').rect(28, 0, 4, 32, 'k').rect(29, 0, 2, 32, 'wl').rect(4, 24, 24, 7, 'wd').rect(4, 25, 24, 1, 'w');
+all['placeable.door.closed'] = I(32, 32).rect(0, 0, 32, 32, 'k').rect(1, 0, 30, 32, 'wl').rect(3, 2, 26, 29, 'k').rect(4, 3, 24, 28, 'w').rect(4, 3, 24, 1, 'wh').block(8, 6, 16, 9, 'bl', 'mh', 'b').rect(8, 19, 16, 9, 'wd').rect(24, 17, 2, 3, 'yl');
+// El edificio (presentation/shell.js). Los muros laterales y bajos son grises: los tiñe el estilo.
+all['tile.path'] = I(32, 32).rect(0, 0, 32, 32, '#8d8f9c').rect(0, 0, 32, 1, '#a3a5b1').rect(0, 0, 1, 32, '#a3a5b1').rect(0, 31, 32, 1, '#6d6f7c').rect(31, 0, 1, 32, '#6d6f7c').rect(7, 9, 3, 1, '#7d7f8c').rect(21, 20, 4, 1, '#7d7f8c').rect(14, 25, 2, 1, '#9b9da9');
+// El barrio (presentation/scenery.js)
+const road = () => I(32, 32).rect(0, 0, 32, 32, '#4a4c58').rect(5, 7, 3, 1, '#565866').rect(20, 22, 4, 1, '#40424c').rect(12, 28, 2, 1, '#565866');
+all['tile.road'] = road();
+all['tile.road_v'] = road().rect(15, 4, 2, 16, '#d8d2b8');
+all['tile.road_h'] = road().rect(4, 15, 16, 2, '#d8d2b8');
+const house = (wall, light, roof, roofLight) => {
+  const i = I(96, 96).rect(10, 90, 76, 4, '#3a4a30').block(12, 44, 72, 48, wall, light, 'wd').block(62, 6, 10, 22, 'm', 'ml', 'k');
+  for (let y = 0; y < 36; y++) { const half = 14 + y; i.rect(48 - half, 10 + y, half * 2, 1, y % 6 === 5 ? 'k' : roof).px(48 - half, 10 + y, 'k').px(47 + half, 10 + y, 'k').rect(49 - half, 10 + y, 3, 1, roofLight); }
+  i.rect(34, 10, 28, 1, 'k').rect(2, 45, 92, 2, 'k').block(40, 64, 16, 28, 'w', 'wh', 'wd').rect(52, 78, 2, 3, 'yl');
+  [18, 64].forEach((x) => i.block(x, 56, 16, 16, 'bl', 'mh', 'b').rect(x + 7, 57, 2, 14, 'k').rect(x + 1, 63, 14, 2, 'k').rect(x - 1, 72, 18, 3, 'wl'));
+  return i;
+};
+all['scenery.house_red'] = house('#d9c3a0', '#f0e0c0', '#a8433f', '#d0665a');
+all['scenery.house_blue'] = house('#b9c4d6', '#d8e0ee', '#3b5b92', '#6c97cf');
+all['scenery.house_green'] = house('#d6a98a', '#ecc7ac', '#3f7d4e', '#6fb65f');
+all['scenery.tree'] = I(32, 56).oval(16, 52, 10, 3, '#3a4a30').block(13, 34, 7, 20, 'w', 'wl', 'wd').oval(16, 22, 14, 16, 'k').oval(16, 22, 13, 15, 'g').oval(11, 15, 5, 5, 'gl').oval(21, 25, 4, 5, '#35683f').oval(18, 10, 3, 2, 'gl');
+all['scenery.pine'] = (() => { const i = I(32, 56).oval(16, 52, 9, 3, '#3a4a30').block(13, 42, 6, 12, 'w', 'wl', 'wd'); [[4, 10], [15, 13], [27, 15]].forEach(([top, w]) => { for (let y = 0; y < 18; y++) { const half = 1 + Math.round((y * w) / 17); i.rect(16 - half, top + y, half * 2, 1, y > 15 ? 'k' : '#2f5e42').px(15 - half, top + y, 'k').px(16 + half, top + y, 'k').px(16 - half, top + y, 'gl'); } }); return i; })();
+all['scenery.bush'] = I(32, 56).oval(16, 50, 11, 4, '#3a4a30').oval(16, 44, 12, 8, 'k').oval(16, 44, 11, 7, 'g').oval(12, 41, 4, 3, 'gl').oval(21, 45, 3, 3, '#35683f');
+all['scenery.flowers'] = (() => { const i = I(32, 56); [[7, 40, 'rl'], [16, 45, 'yl'], [24, 39, 'c'], [11, 50, '#c78ad0'], [23, 50, 'rl']].forEach(([x, y, c]) => i.rect(x, y, 1, 5, 'g').rect(x - 2, y + 3, 2, 1, 'gl').oval(x, y, 2, 2, c).px(x, y, 'y')); return i; })();
+all['scenery.rock'] = I(32, 56).oval(17, 50, 9, 3, '#3a4a30').oval(16, 46, 9, 6, 'k').oval(16, 46, 8, 5, 'm').oval(13, 44, 4, 2, 'ml');
+all['scenery.lamppost'] = I(32, 64).oval(16, 60, 6, 2, '#3a3a44').rect(14, 14, 4, 47, 'k').rect(15, 14, 2, 46, 'm').block(9, 2, 14, 13, 'yl', 'c', 'y').rect(8, 1, 16, 2, 'k').rect(12, 58, 8, 3, 'k');
+all['tile.wall_side'] = I(10, 32).rect(0, 0, 10, 32, 'k').rect(1, 0, 8, 32, '#f0f0f0').rect(1, 0, 2, 32, '#c4c4c4');
+all['tile.wall_low'] = I(32, 14).rect(0, 0, 32, 14, 'k').rect(0, 1, 32, 5, '#f0f0f0').rect(0, 7, 32, 6, '#a8a8a8').rect(0, 11, 32, 2, '#808080');
+all['tile.wall_corner'] = I(10, 14).rect(0, 0, 10, 14, 'k').rect(1, 0, 8, 6, '#f0f0f0').rect(1, 7, 8, 6, '#a8a8a8').rect(1, 11, 8, 2, '#808080');
+all['tile.fence_side'] = I(6, 32).rect(1, 0, 4, 32, 'k').rect(2, 0, 2, 32, 'w').block(0, 2, 6, 9, 'wl', 'wh', 'wd').block(0, 18, 6, 9, 'wl', 'wh', 'wd');
+all['tile.door_side'] = I(10, 32).rect(0, 0, 10, 32, 'k').rect(1, 0, 8, 2, 'wl').rect(1, 30, 8, 2, 'wl').rect(3, 2, 5, 28, 'w').rect(3, 2, 2, 28, 'wh').rect(4, 10, 3, 12, 'bl').rect(6, 24, 2, 3, 'yl');
+all['tile.door_side_open'] = I(28, 40).rect(18, 4, 10, 2, 'k').rect(19, 4, 8, 2, 'wl').rect(18, 34, 10, 2, 'k').rect(19, 34, 8, 2, 'wl').rect(0, 2, 26, 8, 'k').rect(1, 3, 24, 2, 'wh').rect(1, 5, 24, 4, 'w').rect(7, 5, 11, 3, 'bl').rect(2, 5, 2, 2, 'yl');
+all['tile.door_low'] = I(32, 14).rect(0, 0, 32, 14, 'k').rect(1, 1, 30, 4, 'wh').rect(1, 6, 30, 7, 'w').rect(8, 7, 16, 4, 'bl').rect(27, 8, 2, 2, 'yl');
+all['tile.door_low_open'] = I(32, 26).rect(0, 0, 2, 14, 'wl').rect(30, 0, 2, 14, 'wl').rect(0, 0, 8, 26, 'k').rect(1, 1, 3, 24, 'wh').rect(4, 1, 3, 24, 'w').rect(4, 8, 2, 10, 'bl');
+all['tile.door_front'] = I(32, 32).rect(2, 0, 28, 32, 'k').rect(3, 1, 26, 31, 'wl').rect(5, 3, 22, 29, 'k').rect(6, 4, 20, 28, 'w').rect(6, 4, 20, 1, 'wh').block(9, 7, 14, 9, 'bl', 'mh', 'b').rect(9, 20, 14, 9, 'wd').rect(23, 17, 2, 3, 'yl');
+all['tile.door_front_open'] = I(32, 32).rect(2, 0, 28, 32, 'k').rect(3, 1, 26, 31, 'wl').rect(5, 3, 22, 29, 'k').rect(5, 3, 6, 29, 'w').rect(5, 3, 2, 29, 'wh').rect(8, 8, 2, 8, 'bl');
+all['tile.window'] = I(32, 32).rect(5, 4, 22, 13, '#30283c').rect(6, 5, 20, 11, '#8c7a60').rect(7, 6, 18, 9, '#9cc4f0').rect(15, 6, 2, 9, '#8c7a60').rect(8, 7, 5, 1, '#ffffff').rect(18, 7, 5, 1, '#ffffff').rect(4, 17, 24, 2, '#8c7a60');
 all['placeable.rug'] = I(32, 32).rect(2, 4, 28, 24, 'k').rect(3, 5, 26, 22, 'r').rect(5, 7, 22, 18, 'rl').rect(7, 9, 18, 14, 'r').oval(16, 16, 5, 4, 'yl');
 all['placeable.neon'] = I(32, 32).block(3, 2, 26, 22, 'k', 'm', 'k').rect(7, 6, 18, 2, '#ff5fa8').rect(7, 18, 18, 2, '#5fe0ff').rect(7, 8, 2, 10, '#ff5fa8').rect(23, 8, 2, 10, '#5fe0ff').oval(16, 13, 4, 3, 'yl').rect(15, 24, 2, 7, 'm');
 all['placeable.staff_sofa'] = I(64, 32).block(2, 5, 60, 14, 'b', 'bl', 'k').block(2, 14, 60, 13, 'b', 'bl', 'k').rect(31, 15, 1, 10, 'k').block(1, 10, 7, 17, 'b', 'bl', 'k').block(56, 10, 7, 17, 'b', 'bl', 'k').rect(6, 27, 3, 4, 'k').rect(55, 27, 3, 4, 'k');

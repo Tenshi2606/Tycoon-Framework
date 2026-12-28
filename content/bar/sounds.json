@@ -3,5 +3,6 @@
   "game.order": { "resource": "assets/sounds/order.wav", "volume": 60 },
   "game.ready": { "resource": "assets/sounds/ready.wav", "volume": 60 },
   "game.build": { "resource": "assets/sounds/build.wav", "volume": 60 },
+  "game.door": { "resource": "assets/sounds/door.wav", "volume": 35 },
   "game.day_end": { "resource": "assets/sounds/day_end.wav", "volume": 80 }
 }

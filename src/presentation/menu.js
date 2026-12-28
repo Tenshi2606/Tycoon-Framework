@@ -3,29 +3,27 @@
   'use strict';
   const TF = gdjs.TF, t = TF.t;
 
-  // Opciones: idioma y volúmenes. Devuelve true al pulsar Volver.
-  TF.drawOptions = function ({ ui, rt }) {
-    const S = rt.settings, step = ui.compact ? 50 : 56, h = 76 + step * 7, x = ui.width / 2 - 240, y = Math.max(4, (ui.height - h) / 2 + (ui.compact ? 0 : 60)), row = (i) => y + 64 + i * step;
-    ui.panel(x, y, 480, h);
-    ui.text(t('ui.options'), x, y + 18, { size: 24, width: 480, align: 'center', color: TF.theme.accent });
-    ui.text(t('ui.language'), x + 24, row(0) + 12);
-    if (ui.button('language', x + 220, row(0), 236, 44, t('language.name'))) {
-      const list = TF.i18n.languages();
-      S.language = list[(list.indexOf(S.language) + 1) % list.length];
-      TF.saveSettings();
-    }
+  // Opciones, en dos columnas. Devuelve true al pulsar Volver.
+  TF.drawOptions = function ({ ui, rt, scene }) {
+    const S = rt.settings, step = 56, h = 84 + step * 5, W = 768, x = ui.width / 2 - W / 2, y = Math.max(4, (ui.height - h) / 2 + (ui.compact ? 0 : 60)), row = (i) => y + 68 + (i % 4) * step, col = (i) => x + 20 + (i < 4 ? 0 : 372), w = 356;
+    const label = (i, k) => ui.text(t('ui.' + k), col(i), row(i) + 13, { size: 14, width: 150 });
+    const pick = (i, k, text, on, act) => { label(i, k); if (ui.button(k, col(i) + 150, row(i), w - 150, 44, text, { color: on ? TF.theme.good : undefined, size: 14 })) { act(); TF.saveSettings(); } };
+    ui.panel(x, y, W, h);
+    ui.text(t('ui.options'), x, y + 18, { size: 24, width: W, align: 'center', color: TF.theme.accent });
+    const languages = TF.i18n.languages(), sizes = ['auto', 'normal', 'large'];
+    pick(0, 'language', t('language.name'), false, () => { S.language = languages[(languages.indexOf(S.language) + 1) % languages.length]; });
     ['sound', 'music', 'effects'].forEach((k, i) => {
-      ui.text(t('ui.' + k), x + 24, row(i + 1) + 12);
-      if (ui.button(k + '-', x + 220, row(i + 1), 44, 44, '-')) { S[k] = Math.max(0, S[k] - 10); TF.saveSettings(); }
-      ui.text(S[k], x + 268, row(i + 1) + 12, { width: 140, align: 'center' });
-      if (ui.button(k + '+', x + 412, row(i + 1), 44, 44, '+')) { S[k] = Math.min(100, S[k] + 10); TF.saveSettings(); }
+      const lx = col(i + 1) + 150, ly = row(i + 1);
+      label(i + 1, k);
+      if (ui.button(k + '-', lx, ly, 44, 44, '-')) { S[k] = Math.max(0, S[k] - 10); TF.saveSettings(); }
+      ui.text(S[k], lx + 44, ly + 12, { width: w - 238, align: 'center' });
+      if (ui.button(k + '+', lx + w - 194, ly, 44, 44, '+')) { S[k] = Math.min(100, S[k] + 10); TF.saveSettings(); }
     });
-    ui.text(t('ui.lights'), x + 24, row(4) + 12);
-    if (ui.button('lights', x + 220, row(4), 236, 44, t(S.lights ? 'ui.on' : 'ui.off'), { color: S.lights ? TF.theme.good : undefined })) { S.lights = !S.lights; TF.saveSettings(); }
-    ui.text(t('ui.size'), x + 24, row(5) + 12);
-    const sizes = ['auto', 'normal', 'large'];
-    if (ui.button('size', x + 220, row(5), 236, 44, t('ui.size.' + S.size))) { S.size = sizes[(sizes.indexOf(S.size) + 1) % 3]; TF.saveSettings(); }
-    return ui.button('back', x + 24, row(6), 432, 44, t('ui.back'), { sound: 'ui.back' });
+    ['lights', 'cinematics'].forEach((k, i) => pick(4 + i, k, t(S[k] ? 'ui.on' : 'ui.off'), S[k], () => { S[k] = !S[k]; }));
+    pick(6, 'size', t('ui.size.' + S.size), false, () => { S.size = sizes[(sizes.indexOf(S.size) + 1) % 3]; });
+    const full = gdjs.evtTools.window.isFullScreen(scene);
+    pick(7, 'fullscreen', t(full ? 'ui.on' : 'ui.off'), full, () => gdjs.evtTools.window.setFullScreen(scene, !full, true));
+    return ui.button('back', x + 20, y + 68 + 4 * step, W - 40, 44, t('ui.back'), { sound: 'ui.back' });
   };
 
   const start = function (ctx, slot, setup) {
@@ -61,15 +59,8 @@
       });
       if (ui.button('back', ui.width / 2 - 120, 556 - up - (up ? 20 : 0), 240, 44, t('ui.back'), { sound: 'ui.back' })) { if (s.confirm) s.confirm = 0; else s.view = 'main'; }
     },
-    // La historia del perfil (profile.create.story), una página cada vez.
-    story(ctx) {
-      const { ui, s, rt } = ctx, list = rt.profile.create.story, page = list[s.page], x = ui.width / 2 - 320, up = ui.compact ? 170 : 0;
-      ui.panel(x, 200 - up, 640, 380);
-      if (page.art) ui.sprite('story' + s.page, page.art, x + 256, 230 - up, { scale: 4 });
-      ui.text(t(page.text), x + 40, 390 - up, { size: 18, width: 560, align: 'center' });
-      if (ui.button('skip', x + 40, 510 - up, 200, 48, t('ui.skip'))) s.view = 'create';
-      if (ui.button('next', x + 400, 510 - up, 200, 48, t('ui.next'), { color: TF.theme.good }) && ++s.page >= list.length) s.view = 'create';
-    },
+    // La historia del perfil: profile.create.story es el id de una cinemática.
+    story(ctx) { TF.movie.update(ctx); TF.movie.draw(ctx); },
     // Creación del negocio: solo aparecen las opciones de los módulos activos.
     create(ctx) {
       const { ui, s, rt } = ctx, c = s.setup, data = rt.content, on = (id) => rt.profile.modules[id] && rt.profile.modules[id].enabled !== false;
@@ -124,9 +115,12 @@
     },
   };
   const ACCENT = TF.theme.accent; // el color del negocio la sustituye durante la partida
-  const create = function ({ s, rt }, slot) {
+  const create = function (ctx, slot) {
+    const { s, rt } = ctx;
     const first = (type) => Object.keys(rt.content[type] || {})[0], cfg = (rt.profile.modules.Company || {}).config || {};
-    Object.assign(s, { slot, confirm: 0, page: 0, step: 0, view: ((rt.profile.create || {}).story || []).length ? 'story' : 'create' });
+    Object.assign(s, { slot, confirm: 0, page: 0, step: 0, view: 'create' });
+    const story = (rt.profile.create || {}).story;
+    if (story && rt.settings.cinematics) { s.view = 'story'; TF.movie.play(ctx, story, {}, () => { s.view = 'create'; }); }
     s.setup = { name: t('ui.default_name'), owner: '', role: first('roles'), look: first('looks'), logo: (cfg.logos || [])[0], color: (cfg.colors || [])[0], difficulty: first('difficulties') };
   };
 
@@ -143,7 +137,7 @@
       TF.audio.music(scene, rt.profile.music.menu);
       const fill = Math.max(W / 640, ui.height / 360); // el fondo mide 640x360 y cubre toda la pantalla
       ui.sprite('bg', rt.profile.menuBackground, Math.round((W - 640 * fill) / 2), Math.round((ui.height - 360 * fill) / 2), { scale: fill });
-      if (s.view !== 'create' && !(ui.compact && (s.view === 'story' || s.view === 'options'))) {
+      if (s.view !== 'create' && s.view !== 'story' && !(ui.compact && s.view === 'options')) {
         ui.text(t('game.title'), 0, ui.compact ? 22 : 90, { size: ui.compact ? 46 : 64, width: W, align: 'center', color: TF.theme.accent });
         ui.text(t('game.subtitle'), 0, ui.compact ? 78 : 168, { size: ui.compact ? 14 : 18, width: W, align: 'center' });
         ui.text('Solarin Studios', 0, ui.height - 32, { size: 14, width: W - 16, align: 'right', color: TF.theme.text });

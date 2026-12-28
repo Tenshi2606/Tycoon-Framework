@@ -38,6 +38,10 @@
       Jobs: (a, m) => m.state.jobs,
       CanStart: (recipe, m) => canStart(m, recipe),
       InStock: (recipe, m) => m.query('Inventory.Has', m.data('recipes')[recipe].ingredients),
+      // Cuántas se pueden preparar con lo que hay en el almacén.
+      Servings: (recipe, m) => { const need = m.data('recipes')[recipe].ingredients; return Math.min(...Object.keys(need).map((id) => Math.floor(m.query('Inventory.Count', id) / need[id]))); },
+      // Lo que falta para preparar una: { item: cantidad }
+      Missing: (recipe, m) => { const need = m.data('recipes')[recipe].ingredients, out = {}; Object.keys(need).forEach((id) => { const n = need[id] - m.query('Inventory.Count', id); if (n > 0) out[id] = n; }); return out; },
       FreeStations: (recipe, m) => free(m, m.data('recipes')[recipe].station),
       Menu: (a, m) => Object.keys(m.data('recipes')).filter((id) => m.allowed(m.data('recipes')[id]) && m.query('Building.Stations', m.data('recipes')[id].station).length),
     },

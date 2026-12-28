@@ -558,7 +558,8 @@ const tests = {
   },
   'una partida de la 0.4 con personal se carga con ánimo, sueldo y rasgos'() {
     const old = copy(fullApp(5, { role: 'role.director' }).snapshot());
-    ['Market', 'Demand', 'Rivals', 'Finance', 'Hiring', 'Lighting'].forEach((id) => { delete old.modules[id]; });
+    ['Market', 'Demand', 'Rivals', 'Finance', 'Hiring', 'Lighting', 'Regulars', 'Cinematics', 'Achievements'].forEach((id) => { delete old.modules[id]; });
+    old.modules.Customers.version = 3;
     old.modules.Employees.version = 2;
     old.modules.Employees.state.list.forEach((e) => { ['traits', 'wage', 'mood', 'walking'].forEach((k) => { delete e[k]; }); });
     const app = fullApp(6);
@@ -578,7 +579,7 @@ const tests = {
         () => ['Business.Open'], () => (r(20) ? ['Business.Open'] : ['Business.Close']), () => ['Suppliers.Buy', { item: keys('items') }], () => ['Suppliers.SetRule', { item: keys('items'), min: r(20) }],
         () => ['Building.Place', { def: keys('placeables'), rot: r(2), ...cell() }], () => ['Building.Move', { id: (any(q('Building.Objects')) || {}).id, rot: r(2), ...cell() }], () => (r(6) ? ['Clock.SetSpeed', { speed: 1 }] : ['Building.Remove', { id: (any(q('Building.Objects')) || {}).id }]),
         () => ['Hiring.Hire', { id: (any(q('Hiring.List')) || {}).id }], () => (r(5) ? ['Employees.Raise', { id: who() }] : ['Employees.Fire', { id: who() }]), () => ['Employees.SetZone', { id: who(), zone: r(2) ? [r(10), r(5), 5, 4] : null }], () => ['Employees.SetAuto', { id: who(), auto: r(4) > 0 }],
-        () => ['Employees.Train', { id: who() }], () => ['Owner.Walk', cell()], () => ['Upgrades.Buy', { id: keys('upgrades') }], () => ['Expansion.Buy', { id: keys('areas') }], () => ['Menu.SetPrice', { recipe: keys('recipes'), price: 1 + r(25) }], () => ['Menu.SetEnabled', { recipe: keys('recipes'), enabled: r(4) > 0 }],
+        () => ['Employees.Train', { id: who() }], () => ['Building.Undo'], () => ['Cinematics.Finish'], () => ['Owner.Walk', cell()], () => ['Upgrades.Buy', { id: keys('upgrades') }], () => ['Expansion.Buy', { id: keys('areas') }], () => ['Menu.SetPrice', { recipe: keys('recipes'), price: 1 + r(25) }], () => ['Menu.SetEnabled', { recipe: keys('recipes'), enabled: r(4) > 0 }],
         () => ['Campaigns.Start', { id: keys('campaigns') }], () => ['Loans.Take', { id: keys('loans') }], () => ['Loans.Repay'], () => ['Contracts.Accept', { id: any(q('Contracts.Offers')) }], () => ['Research.Unlock', { id: keys('research') }], () => ['Company.SetStyle', { id: keys('styles') }], () => ['Rivals.Buy', { id: keys('rivals') }],
         () => { const o = any(q('Orders.List')); return ['Owner.Order', { task: r(2) ? 'prepare' : 'serve', ref: o && o.id }]; }, () => { const p = q('Incidents.Pending'); return ['Incidents.Choose', { option: p && any(content.incidents[p].options).id }]; },
       ];
@@ -594,6 +595,127 @@ const tests = {
       assert(q('Clock.Day') > 2, 'avanza: día ' + q('Clock.Day'));
       assert.strictEqual(TF.log.errors, errors, (TF.log.entries.filter((e) => e.level === 'error').pop() || {}).text);
     }
+  },
+  'los muebles caben en bordes y esquinas; un asiento sin paso no se usa'() {
+    const app = rich(), put = (def, x, y, rot) => code(app, 'Building.Place', { def, x, y, rot });
+    app.call('Progression.AddXp', { amount: 60 });
+    app.query('Building.Objects').filter((o) => /table|plant/.test(o.def)).forEach((o) => app.call('Building.Remove', { id: o.id }));
+    assert.strictEqual(put('placeable.table_four', 13, 5), 'OK', 'mesa grande en la esquina');
+    assert.strictEqual(put('placeable.plant', 15, 7), 'OK', 'su esquina queda libre');
+    [0, 1, 2].forEach((y) => assert.strictEqual(put('placeable.table_two', 0, y), 'OK', 'mesas seguidas junto a la pared'));
+    const at = (x, y) => app.query('Building.Seats').some((s) => s.x === x && s.y === y);
+    assert(!at(0, 1) && at(2, 1), 'el asiento encerrado no cuenta y el otro sí');
+    const check = app.query('Building.Check', { def: 'placeable.table_two', x: 0, y: 3 }), rev = app.query('World.Rev');
+    assert.strictEqual(check.code, 'OK');
+    app.query('Building.Check', { def: 'placeable.stool', x: 99, y: 3 });
+    assert.strictEqual(app.query('World.Rev'), rev, 'probar no cambia nada');
+    for (let i = 0; i < 2; i++) day(app, (a, n) => { a.query('Customers.List').forEach((c) => assert(!c.seat || c.seat.x !== 0 || c.seat.y !== 1)); play(a, n); });
+  },
+  'con el local abierto no se le quita el paso a un asiento que se puede usar'() {
+    const app = rich();
+    app.call('Business.Open');
+    assert.strictEqual(code(app, 'Building.Place', { def: 'placeable.wall', x: 2, y: 3 }), 'OK');
+    assert.strictEqual(code(app, 'Building.Place', { def: 'placeable.wall', x: 3, y: 2 }), 'OK');
+    assert.strictEqual(code(app, 'Building.Place', { def: 'placeable.wall', x: 3, y: 4 }), 'ERR_BLOCKS_PATH');
+  },
+  'deshacer devuelve todo lo pagado hasta que se abre'() {
+    const app = rich(), cash = () => app.query('Economy.Cash'), start = cash();
+    app.call('Building.Place', { def: 'placeable.stool', x: 12, y: 6 });
+    const id = app.call('Building.Place', { def: 'placeable.shelf', x: 15, y: 0 }).value;
+    app.call('Building.Move', { id: app.query('World.At', [12, 6]), x: 12, y: 5 });
+    assert.strictEqual(code(app, 'Building.Undo'), 'OK');
+    assert(!app.query('Building.Get', id), 'quita lo último colocado');
+    app.call('Building.Undo');
+    assert.strictEqual(cash(), start);
+    assert.strictEqual(code(app, 'Building.Undo'), 'ERR_NOTHING');
+    app.call('Building.Place', { def: 'placeable.shelf', x: 15, y: 0 });
+    app.call('Business.Open'); app.call('Business.Close');
+    ticks(app, 5);
+    assert.strictEqual(app.query('Building.CanUndo'), false);
+    assert.strictEqual(app.query('Building.Value', app.query('World.At', [15, 0])), 30);
+  },
+  'la gente entra y sale por la calle, y nadie construye ni se queda en ella'() {
+    const app = rich(3), entry = app.query('World.Entry');
+    assert.deepStrictEqual([...entry], [-2, 5]);
+    assert.strictEqual(code(app, 'Building.Place', { def: 'placeable.plant', x: -1, y: 5 }), 'ERR_OUT_OF_BOUNDS');
+    const id = hire(app, 'employee.porter'), a = app.query('Agents.Get', id);
+    assert.strictEqual(a.x, -2);
+    ticks(app, 60);
+    assert(app.query('World.Inside', [Math.round(a.x), Math.round(a.y)]), 'entra');
+    let first = null;
+    day(app, (g, i) => { const c = g.query('Agents.List').find((o) => o.id !== id); if (!first && c) first = c.x; play(g, i); });
+    assert(first !== null && first < 0);
+    const flat = newApp(1, (p) => { p.modules.World.config.porch = 0; });
+    assert.deepStrictEqual([...flat.query('World.Entry')], [0, 5]);
+    day(flat, play);
+  },
+  'una cinemática sale una vez, en su momento, y se guarda que ya se vio'() {
+    const app = newApp(1, (p) => { p.modules.Progression.config.xp = {}; }), now = () => (app.query('Cinematics.Pending') || {}).id;
+    assert.strictEqual(now(), 'cinematic.welcome');
+    assert.strictEqual(code(app, 'Cinematics.Finish'), 'OK');
+    assert.strictEqual(now(), undefined);
+    app.emit('Expansion.Bought', { id: 'area.terrace' }); app.flush();
+    assert.strictEqual(app.query('Cinematics.Pending').data.id, 'area.terrace');
+    app.call('Cinematics.Finish');
+    app.emit('Expansion.Bought', { id: 'area.hall' }); app.flush();
+    assert.strictEqual(now(), 'cinematic.expansion', 'repeat');
+    app.call('Cinematics.Finish');
+    app.emit('Incidents.Happened', { id: 'incident.band' }); app.flush();
+    assert.strictEqual(now(), undefined, 'match');
+    [1, 2].forEach(() => { app.emit('Rivals.Opened', { id: 'rival.tavern' }); app.flush(); });
+    const b = newApp(5);
+    b.restore(copy(app.snapshot()));
+    assert.strictEqual(b.query('Cinematics.Pending').id, 'cinematic.rival');
+    b.call('Cinematics.Finish');
+    b.emit('Rivals.Opened', { id: 'rival.cafe' }); b.flush();
+    assert.strictEqual(b.query('Cinematics.Pending'), null);
+    assert(TF.validateContent({ cinematics: { 'cinematic.x': { steps: [{ texto: 'a' }] } } })[0].includes('texto'));
+  },
+  'los clientes contentos se hacen fieles, vuelven y dejan más propina'() {
+    const app = rich(2, (p) => { p.modules.Regulars.config.chance = 1; p.modules.Regulars.config.happy = 60; p.modules.Regulars.config.visit = 1; }), back = new Set();
+    app.call('Suppliers.SetRule', { item: 'item.beer', min: 20 });
+    day(app, play);
+    const list = () => app.query('Regulars.List');
+    assert(list().length > 2, 'fieles: ' + list().length);
+    assert.strictEqual(new Set(list().map((p) => p.name)).size, list().length, 'sin nombres repetidos');
+    for (let i = 0; i < 2; i++) day(app, (a, n) => { a.query('Customers.List').forEach((c) => { if (c.person) back.add(c.person); }); play(a, n); });
+    assert(back.size > 2 && list().some((p) => p.trust > 1), 'vuelven');
+    const p = list().find((q) => q.trust === 1) || list()[0];
+    for (let i = 0; i < 6; i++) { app.emit('Customers.Finished', { person: p.id, reason: 'impatient', satisfaction: 0 }); app.flush(); }
+    assert(!app.query('Regulars.Get', p.id), 'maltratado, no vuelve');
+  },
+  'los logros se siguen todos a la vez y se consiguen una sola vez'() {
+    const app = newApp();
+    assert.strictEqual(app.query('Achievements.Active').length, Object.keys(content.achievements).length);
+    for (let i = 0; i < 120; i++) app.emit('Orders.Served', { recipe: 'recipe.mojito' });
+    app.flush();
+    same(app.query('Achievements.Done'), ['achievement.served_100', 'achievement.mojitos']);
+    assert.strictEqual(app.query('Achievements.Active').find((o) => o.id === 'achievement.served_500').value, 120);
+  },
+  'la ficha de una receta dice cuánto falta y cuántas salen'() {
+    const app = rich();
+    same(app.query('Production.Missing', 'recipe.lemonade'), { 'item.lemon': 2, 'item.sugar': 1 });
+    app.call('Inventory.Add', { item: 'item.lemon', qty: 5 }); app.call('Inventory.Add', { item: 'item.sugar', qty: 9 });
+    assert.strictEqual(app.query('Production.Servings', 'recipe.lemonade'), 2);
+    same(app.query('Production.Missing', 'recipe.lemonade'), {});
+  },
+  'el clic derecho suelta la herramienta sin fallar'() {
+    const app = newApp(), no = () => {}, ui = { rightReleased: true, mouseX: 0, mouseY: 0, enabled: true, down: false, clicked: false, key: () => false, held: () => false, tip: no };
+    Object.assign(TF.camera, { cell: () => 32, toCell: () => [1, 1], view: () => ({ x: 0, y: 0, w: 1, h: 1 }) });
+    const s = { cam: {}, tool: { kind: 'place', def: 'placeable.stool', rot: 0 }, press: { right: true, moved: false } };
+    TF.venue.input({ ui, s, rt: { app, content } }, true);
+    assert.strictEqual(s.tool, null);
+  },
+  'el barrio no invade el local, sus ampliaciones ni la acera'() {
+    const rects = [[0, 0, 16, 8], [16, 0, 6, 11]], street = { dir: [-1, 0], entry: [-2, 5] }, seen = {};
+    for (let x = -30; x < 45; x++) for (let y = -30; y < 40; y++) {
+      const c = TF.scenery.at(profile.scenery, rects, street, x, y);
+      if (x === -2 || x === -3) assert.strictEqual(c, null, 'acera');
+      if (rects.some(([rx, ry, w, h]) => x >= rx - 1 && x <= rx + w && y >= ry - 2 && y <= ry + h)) assert.strictEqual(c, null, x + ',' + y);
+      if (c && c.house) for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) assert(rects.every(([rx, ry, w, h]) => x + i < rx - 1 || x + i > rx + w || y + j < ry - 2 || y + j > ry + h), 'casa en ' + x + ',' + y);
+      if (c) seen[Object.keys(c)[0]] = true;
+    }
+    same(Object.keys(seen).sort(), ['house', 'pavement', 'plant', 'road']);
   },
   'el reloj respeta pausa y velocidad'() {
     const app = newApp();

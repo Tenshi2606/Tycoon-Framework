@@ -25,10 +25,10 @@
     c.status = 'leaving';
     c.seat = null;
     m.state.reputation += (c.satisfaction - m.state.reputation) * m.cfg.reputationWeight;
-    m.emit('Finished', { id: c.id, type: c.type, reason, satisfaction: c.satisfaction, seat });
+    m.emit('Finished', { id: c.id, type: c.type, reason, satisfaction: c.satisfaction, seat, recipe: c.recipe, person: c.person });
     if (reason === 'paid') m.emit('Paid', { id: c.id, amount: c.paid });
     else m.emit('Left', { id: c.id, reason });
-    const [x, y] = m.query('World.Door');
+    const [x, y] = m.query('World.Entry');
     if (!m.call('Agents.MoveTo', { id: c.id, goals: [[x, y]] }).ok) remove(m, c.id);
   };
   const remove = (m, id) => { m.state.list = m.state.list.filter((c) => c.id !== id); m.call('Agents.Remove', { id }); };
@@ -48,9 +48,10 @@
     if (!free.length) return;
     const defs = m.data('customers'), weights = {};
     Object.keys(defs).filter((id) => m.allowed(defs[id])).forEach((id) => { weights[id] = defs[id].weight; });
-    const type = pick(m, weights), seat = free[Math.floor(m.random() * free.length)], [x, y] = m.query('World.Door');
+    const known = m.active('Regulars') ? m.call('Regulars.Visit').value : null;
+    const type = known ? known.type : pick(m, weights), seat = free[Math.floor(m.random() * free.length)], [x, y] = m.query('World.Entry');
     const id = m.call('Agents.Spawn', { look: type, x, y }).value;
-    m.state.list.push({ id, type, status: 'arriving', seat, left: 0, total: 0, order: 0, recipe: '', price: 0, paid: 0, satisfaction: 0 });
+    m.state.list.push({ id, type, status: 'arriving', seat, left: 0, total: 0, order: 0, recipe: '', price: 0, paid: 0, satisfaction: 0, person: known ? known.id : 0 });
     if (!m.call('Agents.MoveTo', { id, goals: [[seat.x, seat.y]] }).ok) { remove(m, id); return; }
     m.emit('Arrived', { id, type });
   };
@@ -59,9 +60,9 @@
   TF.module({
     id: 'Customers',
     requires: ['Clock', 'World', 'Building', 'Agents', 'Production', 'Orders', 'Economy'],
-    optional: ['Menu', 'Cleaning', 'Trends', 'Weather', 'Expansion', 'Demand', 'Lighting'],
-    version: 3,
-    migrations: { 3: (s) => { s.list.forEach((c) => { c.paid = 0; }); return s; }, 2: (s) => { s.list.forEach((c) => { c.price = 0; }); return s; } },
+    optional: ['Menu', 'Cleaning', 'Trends', 'Weather', 'Expansion', 'Demand', 'Lighting', 'Regulars'],
+    version: 4,
+    migrations: { 4: (s) => { s.list.forEach((c) => { c.person = 0; }); return s; }, 3: (s) => { s.list.forEach((c) => { c.paid = 0; }); return s; }, 2: (s) => { s.list.forEach((c) => { c.price = 0; }); return s; } },
     defaults: { spawnSeconds: 8, chooseSeconds: 2, startReputation: 50, reputationWeight: 0.08, ambienceMax: 20 },
     state: (m) => ({ list: [], open: false, spawnLeft: 0, reputation: m.cfg.startReputation }),
     restored(m) {
@@ -118,8 +119,8 @@
         if (c.status === 'choosing') {
           const menu = menuOf(m);
           if (!menu.length) { leave(m, c, 'no_menu'); return; }
-          const weights = {};
-          menu.forEach((id) => { weights[id] = (1 + ((def.likes || {})[id] || 0) + (((weather(m) || {}).likes || {})[id] || 0)) * trend(m, id) * (m.active('Demand') ? m.query('Demand.Appetite', id) : 1) * Math.pow(valueOf(m, id), 2); });
+          const weights = {}, known = c.person ? m.query('Regulars.Get', c.person) : null;
+          menu.forEach((id) => { weights[id] = (1 + ((def.likes || {})[id] || 0) + (((weather(m) || {}).likes || {})[id] || 0)) * trend(m, id) * (m.active('Demand') ? m.query('Demand.Appetite', id) : 1) * Math.pow(valueOf(m, id), 2) * (known && known.favourite === id ? 6 : 1); });
           c.recipe = pick(m, weights);
           // A partir de un 25 % más caro de lo que piensa gastar, algunos se van sin pedir.
           if (m.random() < 1 / (valueOf(m, c.recipe) * (def.budget || 1) * effect(m, 'customers.budget')) - 1.25) { leave(m, c, 'expensive'); return; }
@@ -130,7 +131,7 @@
         } else if (c.status === 'waiting') leave(m, c, 'impatient');
         else {
           const price = (c.price || m.data('recipes')[c.recipe].price) * effect(m, 'sales.price');
-          c.paid = Math.round(price * (1 + (def.tip * c.satisfaction) / 100));
+          c.paid = Math.round(price * (1 + ((def.tip + (c.person ? m.query('Regulars.Tip', c.person) : 0)) * c.satisfaction) / 100));
           m.call('Economy.Credit', { amount: c.paid, reason: 'sales' });
           leave(m, c, 'paid');
         }

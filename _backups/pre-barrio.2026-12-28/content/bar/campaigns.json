@@ -1,0 +1,21 @@
+{
+  "campaigns": {
+    "campaign.flyers": { "price": 60, "days": 2, "effects": { "customers.rate": 0.2 } },
+    "campaign.happy_hour": { "price": 40, "days": 1, "effects": { "customers.rate": 0.5, "sales.price": -0.2 } },
+    "campaign.radio": { "price": 180, "days": 3, "effects": { "customers.rate": 0.35 }, "level": 2 },
+    "campaign.influencer": { "price": 350, "days": 3, "effects": { "customers.rate": 0.45, "sales.price": 0.1 }, "research": "research.brand" }
+  },
+  "loans": {
+    "loan.small": { "amount": 300, "interest": 0.1, "days": 6 },
+    "loan.medium": { "amount": 900, "interest": 0.15, "days": 10, "level": 2 },
+    "loan.large": { "amount": 2500, "interest": 0.2, "days": 15, "level": 4 }
+  },
+  "contracts": {
+    "contract.beers": { "event": "Orders.Served", "match": { "recipe": "recipe.beer" }, "count": 25, "days": 2, "cash": 90, "xp": 15, "reputation": 3, "penalty": 5 },
+    "contract.coffees": { "event": "Orders.Served", "match": { "recipe": "recipe.coffee" }, "count": 15, "days": 2, "cash": 80, "xp": 15, "reputation": 3, "penalty": 5 },
+    "contract.mojitos": { "event": "Orders.Served", "match": { "recipe": "recipe.mojito" }, "count": 15, "days": 3, "cash": 160, "xp": 25, "reputation": 4, "penalty": 6 },
+    "contract.crowd": { "event": "Orders.Served", "count": 45, "days": 2, "cash": 130, "xp": 20, "reputation": 4, "penalty": 5 },
+    "contract.sales": { "event": "Economy.Changed", "match": { "reason": "sales" }, "field": "amount", "count": 600, "days": 3, "cash": 180, "xp": 25, "reputation": 5, "penalty": 6, "level": 2 },
+    "contract.spotless": { "event": "Cleaning.Cleaned", "count": 15, "days": 2, "cash": 60, "xp": 10, "reputation": 5, "penalty": 4 }
+  }
+}

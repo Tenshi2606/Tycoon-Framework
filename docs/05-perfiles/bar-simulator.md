@@ -8,7 +8,7 @@
 
 ## Cómo se empieza
 
-1. Se elige una de las tres partidas. Una corta historia, que se puede saltar, presenta el negocio.
+1. Se elige una de las tres partidas. Una cinemática, que se puede saltar, presenta el negocio.
 2. Se escribe el nombre del negocio y se eligen papel, dificultad, logo y color.
 3. **Soy el dueño:** un personaje con tu nombre y aspecto hace el trabajo. En automático busca qué hacer; en manual solo hace lo que pulsas. Mejora trabajando.
 4. **Solo dirijo:** no hay personaje. Se empieza con un barman, un camarero y $100 más.
@@ -29,6 +29,8 @@ La satisfacción depende de la espera, el precio y el ambiente. La reputación i
 | Arrastrar, WASD o flechas | Mover la cámara |
 | Rueda | Zoom |
 | R | Girar lo que se coloca |
+| Ctrl+Z | Deshacer lo último colocado, hasta abrir |
+| C | Centrar la cámara |
 | Clic derecho o Escape | Soltar lo que tienes en la mano |
 | Supr | Vender el mueble elegido |
 | Clic en el suelo | Mandar al dueño a ese sitio |
@@ -39,6 +41,10 @@ La satisfacción depende de la espera, el precio y el ambiente. La reputación i
 
 **Muros:** en Construir, categoría Muros. Se arrastra para poner varios. No se puede dejar un asiento sin camino: hace falta una puerta.
 
+**Recetas:** en Carta, cada receta enseña sus ingredientes, en verde los que hay y en rojo los que faltan. Al pulsarla sale su ficha, con el coste, la ganancia y un botón para comprar lo necesario.
+
+**Clientes fieles:** quien se va muy contento puede volver otro día con nombre, bebida favorita y más propina. Si se le trata mal varias veces, no vuelve.
+
 **Energía:** el personal se cansa y trabaja lento. Se recupera al acabar el día o en un sofá de personal.
 
 **Oficina:** encargos con plazo, campañas, préstamos y noticias con la previsión del tiempo y la bebida de moda.
@@ -47,7 +53,7 @@ La satisfacción depende de la espera, el precio y el ambiente. La reputación i
 
 ## Contenido
 
-8 productos, 6 recetas, 20 muebles, 4 tipos de cliente, 4 empleados y el dueño con 6 aspectos, 8 mejoras, 3 ampliaciones, 12 objetivos, 9 estilos, 3 dificultades, 6 tipos de tiempo, 4 estaciones, 4 campañas, 3 préstamos, 6 encargos, 7 sucesos, 5 investigaciones, 12 efectos visuales y 2 idiomas.
+8 productos, 6 recetas, 20 muebles, 4 tipos de cliente, 4 empleados y el dueño con 6 aspectos, 8 mejoras, 3 ampliaciones, 12 objetivos, 12 logros, 8 cinemáticas, 9 estilos, 3 dificultades, 6 tipos de tiempo, 4 estaciones, 4 campañas, 3 préstamos, 6 encargos, 7 sucesos, 5 investigaciones, 12 efectos visuales y 2 idiomas.
 
 ## Estado de los recursos
 
@@ -55,6 +61,7 @@ La satisfacción depende de la espera, el precio y el ambiente. La reputación i
 |---|---|---|
 | Los dibujos de `assets/sprites/` | Placeholders dibujados por `tools/placeholders.js`. **No son arte generado con IA** | Arte definitivo; los personajes solo tienen vista frontal y no hay pose sentada |
 | Intro de Solarin Studios | Copiada de Lost Signal | Nada |
+| `door.wav` | Generado con código para este proyecto | Nada |
 | 9 sonidos de `assets/sounds/` | Copiados de Lost Signal | Música de juego y sonidos propios de bar |
 | Fuente `VCR_OSD_MONO_1.001.ttf` | Copiada de Lost Signal | **Comprobar su licencia antes de publicar** |
 

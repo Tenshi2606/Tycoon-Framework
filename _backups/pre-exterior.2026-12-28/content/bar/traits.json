@@ -1,0 +1,16 @@
+{
+  "traits": {
+    "trait.fast": { "speed": 0.2, "wage": 0.15, "against": ["trait.slow"] },
+    "trait.slow": { "speed": -0.15, "wage": -0.2 },
+    "trait.tireless": { "effort": -0.4, "wage": 0.1, "against": ["trait.sleepy"] },
+    "trait.sleepy": { "effort": 0.5, "wage": -0.15 },
+    "trait.learner": { "learn": 1, "wage": 0.05 },
+    "trait.charming": { "effects": { "customers.patience": 0.06, "ambience": 1 }, "wage": 0.15, "against": ["trait.grumpy"] },
+    "trait.tidy": { "effects": { "cleaning.dirt": -0.15 }, "wage": 0.05, "against": ["trait.clumsy"] },
+    "trait.clumsy": { "effects": { "cleaning.dirt": 0.15 }, "wage": -0.15 },
+    "trait.cheerful": { "mood": 4, "wage": 0.05, "against": ["trait.grumpy"] },
+    "trait.grumpy": { "mood": -5, "speed": 0.05, "wage": -0.15 },
+    "trait.haggler": { "effects": { "suppliers.discount": 0.04 }, "wage": 0.1 },
+    "trait.ambitious": { "learn": 0.5, "speed": 0.1, "mood": -4 }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "cinematics": {
+    "cinematic.story": { "steps": [
+      { "dark": 235, "picture": "tile.door_front", "text": "story.1" },
+      { "picture": "placeable.beer_tap", "text": "story.2" },
+      { "picture": "employee.waiter.idle", "text": "story.3" }
+    ] },
+    "cinematic.welcome": { "on": "start", "steps": [
+      { "camera": "door", "zoom": 2, "fade": [255, 0], "seconds": 1.4 },
+      { "title": "movie.company", "seconds": 2 },
+      { "camera": "owner", "who": "owner", "art": "owner", "text": "movie.welcome.1" },
+      { "camera": [7, 1], "who": "owner", "art": "owner", "text": "movie.welcome.2" },
+      { "camera": [5, 3], "who": "owner", "art": "owner", "text": "movie.welcome.3" },
+      { "camera": "center", "zoom": 1.5, "who": "owner", "art": "owner", "text": "movie.welcome.4" }
+    ] },
+    "cinematic.first_open": { "on": "Business.Opened", "match": { "day": 1 }, "steps": [
+      { "camera": "door", "zoom": 2, "actor": { "id": "guest", "look": "customer.regular", "from": "entry", "to": [2, 5] } },
+      { "who": "customer.regular", "art": "customer.regular.idle", "text": "movie.first_open.1" },
+      { "camera": "center", "zoom": 1.5, "text": "movie.first_open.2" },
+      { "actor": { "id": "guest", "to": "entry", "remove": true } }
+    ] },
+    "cinematic.level_two": { "on": "Progression.LevelUp", "match": { "level": 2 }, "steps": [
+      { "camera": "owner", "zoom": 2, "vfx": "vfx.celebrate", "title": "movie.level_two.title", "seconds": 2 },
+      { "text": "movie.level_two.1" }
+    ] },
+    "cinematic.rival": { "on": "Rivals.Opened", "steps": [
+      { "camera": "door", "zoom": 2, "actor": { "id": "rival", "look": "look.six", "from": "entry", "to": [2, 5] } },
+      { "who": "movie.rival.name", "art": "look.six.idle", "text": "movie.rival.1" },
+      { "who": "movie.rival.name", "art": "look.six.idle", "text": "movie.rival.2" },
+      { "actor": { "id": "rival", "to": "entry", "remove": true } }
+    ] },
+    "cinematic.critic": { "on": "Incidents.Happened", "match": { "id": "incident.critic" }, "steps": [
+      { "camera": "door", "zoom": 2, "actor": { "id": "critic", "look": "customer.office", "from": "entry", "to": [3, 5] } },
+      { "who": "movie.critic.name", "art": "customer.office.idle", "text": "movie.critic.1" }
+    ] },
+    "cinematic.expansion": { "on": "Expansion.Bought", "repeat": true, "steps": [
+      { "fade": [255, 0], "camera": "event", "zoom": 1.5, "vfx": "vfx.celebrate", "title": "movie.expansion", "seconds": 2.2 }
+    ] },
+    "cinematic.branch": { "on": "Rivals.Bought", "steps": [
+      { "camera": "owner", "zoom": 2, "vfx": "vfx.celebrate", "title": "movie.branch.title", "seconds": 2 },
+      { "who": "owner", "art": "owner", "text": "movie.branch.1" }
+    ] }
+  }
+}

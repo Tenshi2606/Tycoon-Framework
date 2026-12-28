@@ -9,8 +9,8 @@
     accent: '232;163;61', good: '94;168;92', bad: '201;76;76', text: '244;234;216', dim: '170;156;178', dark: '24;20;32',
   };
 
-  // Se crean aquí para que view.js, camera.js, venue.js y los paneles se puedan cargar en cualquier orden.
-  TF.view = {}; TF.camera = {}; TF.venue = {};
+  // Se crean aquí para que view.js, camera.js, venue.js, shell.js, movie.js y los paneles se puedan cargar en cualquier orden.
+  TF.view = {}; TF.camera = {}; TF.venue = {}; TF.shell = {}; TF.movie = {};
   // Un panel lateral nuevo es un archivo con TF.panel(id, { icon, needs, draw(ctx, x, y) }) y su texto "ui.tab.<id>".
   // needs: módulos que tienen que estar activos para que aparezca.
   TF.panels = {};

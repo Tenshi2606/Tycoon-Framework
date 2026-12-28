@@ -2045,6 +2045,272 @@
         "name": "assets/sprites/weather.wind.png",
         "userAdded": true,
         "smoothed": false
+      },
+      {
+        "file": "src/modules/achievements.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/achievements.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/modules/cinematics.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/cinematics.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/modules/regulars.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/modules/regulars.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/presentation/movie.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/presentation/movie.js",
+        "userAdded": true
+      },
+      {
+        "file": "src/presentation/shell.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/presentation/shell.js",
+        "userAdded": true
+      },
+      {
+        "file": "content/bar/achievements.json",
+        "kind": "json",
+        "metadata": "",
+        "name": "content/bar/achievements.json",
+        "userAdded": true
+      },
+      {
+        "file": "content/bar/cinematics.json",
+        "kind": "json",
+        "metadata": "",
+        "name": "content/bar/cinematics.json",
+        "userAdded": true
+      },
+      {
+        "file": "assets/sounds/door.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "assets/sounds/door.wav",
+        "userAdded": true,
+        "preloadAsMusic": false,
+        "preloadAsSound": true,
+        "preloadInCache": false
+      },
+      {
+        "file": "assets/sprites/placeable.door.closed.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/placeable.door.closed.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.door_front.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.door_front.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.door_front_open.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.door_front_open.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.door_low.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.door_low.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.door_low_open.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.door_low_open.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.door_side.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.door_side.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.door_side_open.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.door_side_open.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.fence_side.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.fence_side.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.path.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.path.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.wall_corner.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.wall_corner.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.wall_low.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.wall_low.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.wall_side.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.wall_side.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.window.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.window.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "src/presentation/scenery.js",
+        "kind": "javascript",
+        "metadata": "",
+        "name": "src/presentation/scenery.js",
+        "userAdded": true
+      },
+      {
+        "file": "assets/sprites/scenery.bush.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.bush.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.flowers.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.flowers.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.house_blue.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.house_blue.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.house_green.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.house_green.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.house_red.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.house_red.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.lamppost.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.lamppost.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.pine.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.pine.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.rock.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.rock.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/scenery.tree.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/scenery.tree.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.road.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.road.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.road_h.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.road_h.png",
+        "userAdded": true,
+        "smoothed": false
+      },
+      {
+        "file": "assets/sprites/tile.road_v.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/sprites/tile.road_v.png",
+        "userAdded": true,
+        "smoothed": false
       }
     ]
   },
@@ -6026,6 +6292,731 @@
               ]
             }
           ]
+        },
+        {
+          "name": "placeable.door.closed",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/placeable.door.closed.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.door_front",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.door_front.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.door_front_open",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.door_front_open.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.door_low",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.door_low.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.door_low_open",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.door_low_open.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.door_side",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.door_side.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.door_side_open",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.door_side_open.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.fence_side",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.fence_side.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.path",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.path.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.wall_corner",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.wall_corner.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.wall_low",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.wall_low.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.wall_side",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.wall_side.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.window",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.window.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.bush",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.bush.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.flowers",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.flowers.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.house_blue",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.house_blue.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.house_green",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.house_green.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.house_red",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.house_red.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.lamppost",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.lamppost.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.pine",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.pine.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.rock",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.rock.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "scenery.tree",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/scenery.tree.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.road",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.road.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.road_h",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.road_h.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tile.road_v",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/sprites/tile.road_v.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -7448,6 +8439,18 @@
           "includePosition": "last"
         },
         {
+          "resourceName": "src/modules/achievements.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/modules/cinematics.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/modules/regulars.js",
+          "includePosition": "last"
+        },
+        {
           "resourceName": "src/presentation/ui.js",
           "includePosition": "last"
         },
@@ -7533,6 +8536,18 @@
         },
         {
           "resourceName": "src/presentation/panels/market.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/presentation/movie.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/presentation/shell.js",
+          "includePosition": "last"
+        },
+        {
+          "resourceName": "src/presentation/scenery.js",
           "includePosition": "last"
         }
       ]

@@ -1,0 +1,16 @@
+{
+  "achievements": {
+    "achievement.served_100": { "event": "Orders.Served", "count": 100, "xp": 20 },
+    "achievement.served_500": { "event": "Orders.Served", "count": 500, "xp": 60 },
+    "achievement.mojitos": { "event": "Orders.Served", "match": { "recipe": "recipe.mojito" }, "count": 100, "xp": 40 },
+    "achievement.regulars": { "event": "Regulars.Joined", "count": 5, "xp": 30 },
+    "achievement.days_7": { "event": "Business.DayEnded", "count": 7, "xp": 20 },
+    "achievement.days_30": { "event": "Business.DayEnded", "count": 30, "xp": 80 },
+    "achievement.sales": { "event": "Economy.Changed", "match": { "reason": "sales" }, "field": "amount", "count": 10000, "xp": 80 },
+    "achievement.reputation": { "query": "Customers.Reputation", "count": 95, "xp": 50 },
+    "achievement.contracts": { "event": "Contracts.Completed", "count": 10, "xp": 50 },
+    "achievement.clean": { "event": "Cleaning.Cleaned", "count": 200, "xp": 30 },
+    "achievement.team": { "query": "Employees.Staff", "count": 6, "xp": 40 },
+    "achievement.incidents": { "event": "Incidents.Resolved", "count": 10, "xp": 30 }
+  }
+}
