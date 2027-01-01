@@ -33,9 +33,7 @@
         c.fillRect(px - edge, py, rw * unit + edge * 2, (rh + 1) * unit + edge);
       });
       c.globalCompositeOperation = 'lighter';
-      s.lightTime = (s.lightTime || 0) + (app.paused ? 0 : dt);
-      app.query('Lighting.Sources').forEach((o) => {
-        const [px, py] = at(o.x, o.y), r = o.radius * unit * (1 + 0.03 * Math.sin(s.lightTime * 5 + o.id)), color = o.color.split(';').join(',');
+      const shine = (px, py, r, color) => {
         if (px + r < 0 || py + r < 0 || px - r > w || py - r > h) return;
         const glow = c.createRadialGradient(px, py, 0, px, py, r);
         glow.addColorStop(0, 'rgba(' + color + ',0.75)');
@@ -43,6 +41,13 @@
         glow.addColorStop(1, 'rgba(' + color + ',0)');
         c.fillStyle = glow;
         c.fillRect(px - r, py - r, r * 2, r * 2);
+      };
+      // Farolas y ventanas del barrio (scenery.js)
+      (s.glows || []).forEach(([x, y, r]) => { const [px, py] = at(x, y); shine(px, py, r * unit, '255,205,130'); });
+      s.lightTime = (s.lightTime || 0) + (app.paused ? 0 : dt);
+      app.query('Lighting.Sources').forEach((o) => {
+        const [px, py] = at(o.x, o.y), r = o.radius * unit * (1 + 0.03 * Math.sin(s.lightTime * 5 + o.id)), color = o.color.split(';').join(',');
+        shine(px, py, r, color);
       });
       texture.baseTexture.update();
       if (!s.light) { s.light = new PIXI.Sprite(texture); s.light.blendMode = PIXI.BLEND_MODES.MULTIPLY; }

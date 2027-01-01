@@ -16,6 +16,9 @@
         if (edge || (!outdoor(x, y) && outdoor(x + ox, y + oy))) list.push({ x, y, side, edge, outdoor: outdoor(x, y), door: x === dx && y === dy && ox === out[0] && oy === out[1] });
       });
     });
+    // Qué celdas tienen muro arriba o abajo, para las esquinas: se busca aquí una vez y no en cada fotograma.
+    const has = (side, e) => list.some((o) => o.side === side && o.edge && !o.outdoor && o.x === e.x && o.y === e.y);
+    list.forEach((e) => { e.up = has('top', e); e.down = has('bottom', e); });
     s.shell = { key, list };
     return list;
   };
@@ -70,8 +73,8 @@
         }
         ui.sprite(k, 'tile.wall_side', wx, py, { scale: one, color, flip: !left });
         // Esquinas: arriba tapa el canto de la pared del fondo y abajo une con el muro bajo.
-        if (list.some((o) => o.side === 'top' && o.edge && !o.outdoor && o.x === e.x && o.y === e.y)) ui.sprite(k + 't', 'tile.wall_side', wx, py - C32, { scale: one, color, flip: !left });
-        if (list.some((o) => o.side === 'bottom' && o.edge && !o.outdoor && o.x === e.x && o.y === e.y)) ui.sprite(k + 'b', 'tile.wall_corner', wx, py + C32, { scale: one, color });
+        if (e.up) ui.sprite(k + 't', 'tile.wall_side', wx, py - C32, { scale: one, color, flip: !left });
+        if (e.down) ui.sprite(k + 'b', 'tile.wall_corner', wx, py + C32, { scale: one, color });
       });
     },
     // ¿Hay alguien pasando por la entrada? Suena al abrirse.

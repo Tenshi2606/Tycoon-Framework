@@ -1,5 +1,6 @@
 // El barrio alrededor del local: calzada, acera de enfrente, casas, árboles y plantas. Solo es dibujo.
-// Qué se dibuja sale de profile.scenery: { houses: [ids], plants: { id: peso }, lamp: id, density: 0 a 1 }. Sin él solo hay césped.
+// Qué se dibuja sale de profile.scenery: { houses: [ids], plants: { id: peso }, lamp: id, density: 0 a 1,
+//   glow: { id: [[x, y, radio]] } }: puntos del dibujo (en sus píxeles) que alumbran de noche, con su radio en celdas. Sin él solo hay césped.
 // El reparto depende solo de la celda, así que no cambia al mover la cámara ni al cargar.
 (function () {
   'use strict';
@@ -10,12 +11,13 @@
   TF.scenery = {
     hash,
     // Qué hay en una celda. rects: [x, y, ancho, alto] del terreno que hay que respetar. street: { dir, entry } o null.
-    // -> { road: 'h' | 'v' | '' } | { pavement, lamp } | { house: id } | { plant: id } | null
+    // -> { road: 'h' | 'v' | '', lamp } | { pavement, lamp } | { house: id } | { plant: id } | null
     at(cfg, rects, street, x, y) {
       // Distancia a la acera, hacia la calle
       const far = (cx, cy) => (street ? (cx - street.entry[0]) * street.dir[0] + (cy - street.entry[1]) * street.dir[1] : -99);
       const k = far(x, y), across = street && street.dir[0] ? y : x;
-      if (k >= 2 && k < FAR) return { road: k === 3 ? (street.dir[0] ? 'v' : 'h') : '' };
+      // Las farolas se alternan: a un lado de la calzada y al otro.
+      if (k >= 2 && k < FAR) return { road: k === 3 ? (street.dir[0] ? 'v' : 'h') : '', lamp: k === 2 && ((across % 5) + 5) % 5 === 2 ? cfg.lamp : undefined };
       if (k === FAR) return { pavement: true, lamp: across % 5 === 0 ? cfg.lamp : undefined };
       // Margen libre junto al local; arriba más, por el rótulo.
       const clear = (cx, cy) => rects.every(([rx, ry, w, h]) => cx < rx - 1 || cx > rx + w || cy < ry - 2 || cy > ry + h) && (far(cx, cy) < 0 || far(cx, cy) > FAR);
@@ -39,13 +41,26 @@
       if (s.tab === 'local' && app.isActive('Expansion')) app.query('Expansion.ForSale').forEach((id) => rects.push(rt.content.areas[id].rect));
      
       const [x0, y0] = K.toCell(s.cam, ui, view.x, view.y).map(Math.floor), [x1, y1] = K.toCell(s.cam, ui, view.x + view.w, view.y + view.h).map(Math.floor);
-      const draw = (key, id, x, y, up, side) => { const [px, py] = at(x, y); ui.sprite(key, id, px - (side || 0) * z, py - up * z, { scale: one }); };
+      // Lo de cada celda no cambia mientras no cambie el terreno: se calcula una vez.
+      const terrain = JSON.stringify([rects, street]);
+      if (!s.blocks || s.blocks.terrain !== terrain) s.blocks = { terrain, cells: new Map() };
+      const cells = s.blocks.cells, glows = (s.glows = []); // [x, y, radio] en celdas; lo usa lights.js
+      const draw = (key, id, x, y, up) => {
+        const [px, py] = at(x, y);
+        ui.sprite(key, id, px, py - up * z, { scale: one });
+        ((cfg.glow || {})[id] || []).forEach(([gx, gy, r]) => glows.push([x + gx / 32, y + (gy - up) / 32, r]));
+      };
       // De arriba abajo, para que lo de delante tape a lo de detrás; las casas asoman 3 celdas fuera de la vista.
       for (let y = y0 - 3; y <= y1 + 2; y++) {
         for (let x = x0 - 3; x <= x1 + 1; x++) {
-          const c = TF.scenery.at(cfg, rects, street, x, y), key = 'sc' + x + ',' + y;
+          const key = 'sc' + x + ',' + y;
+          let c = cells.get(key);
+          if (c === undefined) cells.set(key, (c = TF.scenery.at(cfg, rects, street, x, y)));
           if (!c) continue;
-          if (c.road !== undefined) draw(key, c.road === 'v' ? 'tile.road_v' : c.road === 'h' ? 'tile.road_h' : 'tile.road', x, y, 0);
+          if (c.road !== undefined) {
+            draw(key, c.road === 'v' ? 'tile.road_v' : c.road === 'h' ? 'tile.road_h' : 'tile.road', x, y, 0);
+            if (c.lamp) draw(key + 'l', c.lamp, x, y, 32);
+          }
           else if (c.pavement) { draw(key, 'tile.path', x, y, 0); if (c.lamp) draw(key + 'l', c.lamp, x, y, 32); }
           else if (c.house) draw(key, c.house, x, y, 0);
           else draw(key, c.plant, x, y, 24);

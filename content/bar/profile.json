@@ -19,6 +19,12 @@
     "houses": ["scenery.house_red", "scenery.house_blue", "scenery.house_green"],
     "plants": { "scenery.tree": 3, "scenery.pine": 2, "scenery.bush": 3, "scenery.flowers": 3, "scenery.rock": 1 },
     "lamp": "scenery.lamppost",
+    "glow": {
+      "scenery.lamppost": [[16, 9, 1.3], [16, 54, 3.2]],
+      "scenery.house_red": [[26, 64, 1.1], [72, 64, 1.1]],
+      "scenery.house_blue": [[26, 64, 1.1], [72, 64, 1.1]],
+      "scenery.house_green": [[26, 64, 1.1], [72, 64, 1.1]]
+    },
     "density": 0.16
   },
   "menuBackground": "bg.menu",

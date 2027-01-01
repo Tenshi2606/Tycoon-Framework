@@ -96,7 +96,7 @@ Si has añadido archivos (dibujos, sonidos, JSON o JavaScript), regístralos ant
 
 ## El barrio
 
-`scenery` en `profile.json` dice qué se dibuja alrededor del local: `houses` (dibujos de 96x96), `plants` (dibujo de 32x56 y su peso), `lamp` (32x64) y `density` (de 0 a 1). Sin `scenery` solo hay césped.
+`scenery` en `profile.json` dice qué se dibuja alrededor del local: `houses` (dibujos de 96x96), `plants` (dibujo de 32x56 y su peso), `lamp` (32x64) `density` (de 0 a 1) y `glow` (puntos de cada dibujo que alumbran de noche: `[x, y, radio]`). Sin `scenery` solo hay césped.
 
 ## Efectos visuales
 
